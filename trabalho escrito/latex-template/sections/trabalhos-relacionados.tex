@@ -1,0 +1,147 @@
+%=================== TRABALHOS RELACIONADOS ===================
+% Escrito a partir da matriz de extração (matriz_extracao.md), com os 8
+% artigos da base e os 12 complementares (leitura dirigida).
+\section{Trabalhos relacionados}
+\label{sec:relacionados}
+
+Esta seção apresenta os estudos mais próximos deste trabalho, selecionados na
+revisão de literatura descrita na Seção~\ref{sec:revisao}: os oito artigos
+da base, lidos por completo, e os doze complementares, lidos de forma
+dirigida, todos extraídos na matriz. A Tabela~\ref{tab:relacionados}
+resume, para cada estudo, a população investigada, o método, os construtos
+medidos e a relação com este trabalho.
+
+\textcite{feng2026junior} é o estudo mais próximo da pergunta deste trabalho.
+Com 20 engenheiros, os autores mostram que os seniores mantêm o controle com
+uma delegação detalhada, enquanto os juniores oscilam entre a dependência
+excessiva e a resistência defensiva quando a tarefa é desconhecida. A
+confiança dos juniores em programar sem IA caiu depois de uma única tarefa
+com um agente. O estudo, porém, é qualitativo, tem amostra pequena e não
+mede a delegação por tipo de tarefa. Entre estudantes, padrão semelhante
+aparece com o ChatGPT: os novatos usaram a ferramenta sobretudo para concluir
+a tarefa e não perceberam respostas erradas da IA, que só os mais experientes
+notaram, passando de adotar a resposta a supervisioná-la
+\parencite{tahrisqalli2025eyes}.
+
+\textcite{seo2026whose} e \textcite{ferino2026appropriate} oferecem as bases
+para medir a profundidade da delegação: o primeiro, com três níveis de
+autonomia da IA, mostra que a posse e a responsabilidade percebidas caem à
+medida que a IA contribui mais, mas a percepção de controle não muda; o
+segundo organiza a dependência e o controle em duas dimensões.
+\textcite{alakmeh2026grasping} acrescentam as etapas da tarefa (entender,
+planejar e executar) e mostram que só os participantes autossuficientes
+conseguiram concluir uma tarefa semelhante sem IA.
+
+Para o instrumento, \textcite{merler2026usage} revisaram 35
+\textit{surveys} com usuários de assistentes e fornecem itens sobre
+frequência, tipos de ajuda e fração do código mantido, e
+\textcite{shah2025evolution} aplicaram uma escala de confiança de seis itens
+a estudantes. \textcite{sergeyuk2026evolving} mostram o limite do
+autorrelato, ao comparar as percepções de profissionais com dois anos de
+telemetria. Por fim, a revisão sistemática de \textcite{ferino2026novice}
+mapeia o que já se sabe sobre iniciantes e lista as lacunas que este trabalho
+retoma.
+
+Entre os complementares, quatro ajudaram a ajustar o instrumento para os
+agentes. \textcite{chen2026code} definem o agente e
+mostram que ele amplia o que a pessoa consegue fazer, mas reduz o quanto ela
+entende do resultado. \textcite{tang2026programming} e
+\textcite{watanabe2026use} descrevem, com dados de uso real, o que se pede e o
+que se entrega à IA, e serviram para enxugar a lista de tarefas e conferir se
+ela cobre o que é delegado a agentes. \textcite{ulloa2026product} trazem a
+distinção entre delegar e usar e os motivos que levam as pessoas a não
+delegar. Nenhum dos quatro mede autonomia percebida sem IA: dois analisam
+artefatos e mensagens, sem perguntar às pessoas, e os outros dois estudam
+iniciantes em agentes ou gerentes de produto. Além disso,
+\textcite{tang2026programming} excluíram os agentes de terminal da análise.
+
+Outros complementares tratam da compreensão e da aprendizagem. Com agentes, a
+aprendizagem que vinha como subproduto do esforço de resolver problemas pode
+se perder, acumulando uma ``dívida de conhecimento'' \parencite{mehra2026agents}.
+Estudantes que só recebiam o código pronto da IA tiveram pior desempenho sem
+ela, e sua capacidade percebida não acompanhou a real
+\parencite{kazemitabaar2025exploring}. Em disciplinas de projeto, sistemas que
+funcionavam muitas vezes não eram explicados pelos próprios autores
+\parencite{jin2026deliverables}, e os estudantes que mais usavam IA tiveram
+código menos original e menos consciência da própria dependência
+\parencite{dao2026integrating}. Observando o uso real, estudantes delegaram
+sobretudo depois de travar e raramente pediram explicações
+\parencite{rahe2025programming}.
+
+Dois complementares tratam do contexto profissional. Na implantação do GitHub
+Copilot em uma empresa de software, a habilidade percebida aumentou sem
+mudança na produção medida \parencite{liu2026hype}. Em grandes empresas com
+políticas que tornam a IA o modo padrão de trabalho, os profissionais relatam
+pressão para usá-la, e a verificação da saída se concentra nos mais
+experientes \parencite{jeong2026everyday}. Esses estudos reforçam a
+limitação do autorrelato e a importância de comparar grupos, mas nenhum mede
+a autonomia percebida sem IA em usuários de agentes.
+
+\begin{table}[htbp]
+\centering
+\caption{Síntese dos trabalhos relacionados.}
+\label{tab:relacionados}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Estudo} & \textbf{População e método} & \textbf{Construtos} & \textbf{Relação com este trabalho} \\
+\midrule
+\textcite{feng2026junior} & 20 engenheiros (10 juniores, 10 seniores); tarefa com agente, entrevistas e \textit{survey} & Alocação de agência; confiança em programar sem IA & Compara juniores e seniores; item de confiança sem IA (bloco 4) \\
+\addlinespace
+\textcite{seo2026whose} & 30 estudantes; experimento com três níveis de autonomia & Propriedade psicológica; responsabilidade; controle & Níveis de delegação (bloco 2); não chega aos agentes \\
+\addlinespace
+\textcite{ferino2026appropriate} & 22 entrevistas com profissionais; teoria fundamentada & Dependência apropriada; controle & Definição de dependência; separa níveis de agente \\
+\addlinespace
+\textcite{alakmeh2026grasping} & 21 estudantes; experimento com e sem ChatGPT & Terceirização por etapa; dívida de compreensão; personas & Etapas delegadas (bloco 2); itens de dependência (bloco 4) \\
+\addlinespace
+\textcite{merler2026usage} & Revisão de 35 \textit{surveys} + \textit{survey} com 57 profissionais & Uso; produtividade percebida; tipos de ajuda & Itens de perfil, tarefas e mudança; lacuna sobre agentes \\
+\addlinespace
+\textcite{shah2025evolution} & 71 estudantes; três medições ao longo de 10 dias & Confiança como atitude & Escala de confiança de 6 itens (bloco 6) \\
+\addlinespace
+\textcite{sergeyuk2026evolving} & Telemetria de 800 usuários + \textit{survey} com 62 profissionais & Mudança no fluxo de trabalho; dependência & Formato dos itens de mudança (bloco 5); limite do autorrelato \\
+\addlinespace
+\textcite{ferino2026novice} & Revisão sistemática de 80 estudos com iniciantes & Tarefas, vantagens e desafios do uso de LLMs & Lista de tarefas (bloco 3); lacunas; definição de júnior \\
+\midrule
+\multicolumn{4}{l}{\textit{Complementares (leitura dirigida)}} \\
+\addlinespace
+\textcite{chen2026code} & 20 estudantes; \textit{copilot} × agente & Espectro de automação; compreensão do resultado & Definição de agente; níveis 4 e 5 (bloco 2); itens 4.4 e 4.5 \\
+\addlinespace
+\textcite{tang2026programming} & 74.998 mensagens de 899 desenvolvedores no Cursor e no Copilot & Taxonomia de intenções; perfis de sessão & Agrupamento das tarefas (bloco 3); itens de controle do agente (bloco 2) \\
+\addlinespace
+\textcite{watanabe2026use} & 567 \textit{pull requests} do Claude Code × 567 humanos & Propósito, aceitação e revisão dos PRs de agente & Confere as tarefas do bloco 3; arquivo de regras (bloco 2) \\
+\addlinespace
+\textcite{ulloa2026product} & 885 gerentes de produto; \textit{survey}, telemetria e entrevistas & Delegação × uso; delegação seletiva & Definição de delegação; motivos para não delegar (bloco 2) \\
+\addlinespace
+\textcite{mehra2026agents} & Artigo de posição sobre agentes e aprendizagem & Aprendizagem incidental; dívida de conhecimento & Item 5.4; item 4.4 \\
+\addlinespace
+\textcite{kazemitabaar2025exploring} & Estudantes; experimento com técnicas de engajamento & Ilusão de aprendizagem; capacidade percebida × real & Itens 2.5 e 4.4; limitação do autorrelato \\
+\addlinespace
+\textcite{rahe2025programming} & 37 estudantes; comportamento registrado com chatbot opcional & Delegação depois de travar; pedidos de explicação & Itens 2.1 e 2.5; hipótese de frequência × delegação \\
+\addlinespace
+\textcite{liu2026hype} & 95 engenheiros; \textit{survey} + métricas de engenharia & Eficiência individual × produção & Item 5.3 (``sem ajuda de IA''); validade do autorrelato \\
+\addlinespace
+\textcite{tahrisqalli2025eyes} & 26 estudantes; rastreamento ocular com ChatGPT & Pensamento crítico; novatos × experientes & Hipótese sobre confiança; comparação por experiência \\
+\addlinespace
+\textcite{dao2026integrating} & 35 estudantes; quase-experimento com agente em disciplina & Autoeficácia; frequência de uso × resultados & Item 4.6 (autoeficácia); análise por faixas de frequência \\
+\addlinespace
+\textcite{jin2026deliverables} & 409 respostas em duas disciplinas; intervenção pedagógica & Entregável × compreensão; verificação & Itens 4.4 e 6.4; alerta de fadiga \\
+\addlinespace
+\textcite{jeong2026everyday} & 18 entrevistas + \textit{survey} com 42 profissionais & Políticas \textit{AI-first}; validação; pressão normativa & Itens 2.9 e 7.5; checagem de atenção \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nenhum desses estudos combina os três elementos deste trabalho: agentes que
+editam e executam código, a delegação descrita por tipo de tarefa e a
+comparação entre estudantes e profissionais quanto à autonomia percebida para
+programar sem IA. Os estudos com medidas de autonomia ou dependência usam
+amostras pequenas e ferramentas anteriores aos agentes
+\parencite{feng2026junior,seo2026whose,alakmeh2026grasping}; os
+\textit{surveys} maiores não tratam de agentes nem comparam grupos
+\parencite{merler2026usage}; e os estudos com estudantes em disciplinas não
+comparam com profissionais
+\parencite{rahe2025programming,dao2026integrating,jin2026deliverables}. É
+essa combinação que o presente trabalho investiga.

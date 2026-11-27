@@ -1,0 +1,10 @@
+# Artigos de terceiros (direitos autorais): ficam só na máquina
+trabalho escrito/artigos baixados/
+
+# Arquivo temporário do LaTeX Workshop
+*.synctex(busy)
+*.synctex.gz
+
+# Sistema/editor
+.DS_Store
+Thumbs.db

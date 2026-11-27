@@ -1,0 +1,126 @@
+%========================= INTRODUÇÃO =========================
+% RASCUNHO. As afirmações sobre a literatura foram tiradas dos resumos dos
+% artigos; confirme cada uma na leitura do texto completo.
+\section{Introdução}
+
+\subsection{Contexto}
+
+As ferramentas de inteligência artificial (IA) para programação passaram por uma
+mudança de natureza nos últimos anos. Os primeiros assistentes baseados em
+modelos de linguagem completavam linhas ou funções a partir do que o
+desenvolvedor estava digitando. Os agentes de programação atuais, como Claude
+Code, OpenAI Codex e Cursor, recebem objetivos escritos em linguagem natural,
+decompõem esses objetivos em tarefas, escrevem e executam código com pouca
+intervenção humana \parencite{chatlatanagulchai2026agent}. Em vez de sugerir o
+próximo trecho, o agente passa a decidir \emph{o que} escrever e \emph{como}
+escrever, cabendo à pessoa definir a tarefa, supervisionar e aceitar ou
+rejeitar o resultado.
+
+Essa forma de trabalho já é comum. Um estudo com 128.018 projetos no GitHub
+estimou que, em fevereiro de 2026, entre 22,2\% e 28,7\% deles já usavam agentes
+de programação, uma taxa alta para uma tecnologia com poucos meses de existência
+\parencite{robbes2026agentic}. Em comparação com assistentes do tipo
+\textit{copilot}, agentes conseguem concluir tarefas que os próprios
+participantes talvez não concluíssem e reduzem o esforço necessário, mas
+introduzem o desafio de garantir que as pessoas entendam adequadamente o
+comportamento do agente
+\parencite{chen2026code}.
+
+\subsection{Problema}
+
+Quando a escrita e a escolha do código são delegadas, muda também a forma como
+quem programa exercita e desenvolve as próprias habilidades. Parte da
+literatura argumenta que o conhecimento informal, antes adquirido pelo esforço
+de resolver problemas, deixa de ser praticado quando o agente assume essas
+tarefas, o que poderia levar à atrofia silenciosa de habilidades e ao acúmulo
+de uma ``dívida de conhecimento'' sobre mudanças que o desenvolvedor não
+compreende por completo \parencite{mehra2026agents}. Ao mesmo tempo, em um
+experimento com 69 iniciantes de 10 a 17 anos, o acesso a um gerador de código
+melhorou o desempenho na escrita de código sem piorar o desempenho em tarefas de
+modificação feitas sem IA \parencite{kazemitabaar2023studying}. A relação entre
+delegar e perder (ou não) a capacidade de programar sem ajuda, portanto, não é
+simples.
+
+Os estudos também sugerem que essa relação depende de \emph{como} se delega e de
+\emph{quem} delega. Em um estudo com desenvolvedores juniores e seniores, os
+mais experientes mantinham o controle por meio de uma delegação detalhada,
+enquanto os iniciantes oscilavam entre a dependência excessiva e a evitação
+cautelosa da ferramenta \parencite{feng2026junior}. Propostas recentes tratam a
+dependência como algo a ser calibrado: tanto o excesso quanto a falta de
+confiança na IA trazem prejuízos \parencite{ferino2026appropriate}.
+
+Há indícios de que delegar mais está ligado a se sentir menos capaz de
+programar sem ajuda, mas eles vêm de amostras pequenas e de ferramentas
+anteriores aos agentes. Entre juniores, a confiança em concluir tarefas sem IA
+caiu de 3,9 para 3,3 (em 5) depois de uma única tarefa feita com um agente
+\parencite{feng2026junior}. Em um experimento com 21 estudantes, nenhum dos
+participantes cujo trabalho foi conduzido pela IA conseguiu concluir, sem IA,
+uma tarefa semelhante à que haviam acabado de fazer \parencite{alakmeh2026grasping}.
+E, quando a IA passa a escrever todo o código, a percepção de controle sobre ele
+não diminui \parencite{seo2026whose}.
+
+A literatura deixa três lacunas que este trabalho procura cobrir. A primeira
+é a falta de estudos sobre agentes: uma revisão de 35 \textit{surveys} com
+usuários de assistentes de programação aponta a ``ausência notável'' de
+análises de fluxos agênticos \parencite{merler2026usage}, os níveis de
+autonomia estudados por \textcite{seo2026whose} param na geração da solução
+completa por conversa, e uma revisão sistemática de 80 estudos com
+desenvolvedores iniciantes não encontrou estudos sobre \textit{vibe coding}
+até meados de 2025 \parencite{ferino2026novice}. Mesmo um estudo de campo
+recente, que estudou só autocompletar e conversa, conclui que recursos mais
+avançados ``merecem investigação separada'' \parencite{liu2026hype}. A segunda é a falta de
+comparações entre grupos: a maior parte dos estudos é feita só com estudantes
+\parencite{ferino2026novice}, e nenhum dos 35 \textit{surveys} revisados
+compara grupos \parencite{merler2026usage}. A terceira é um pedido explícito da
+própria literatura para estudar quais tarefas os iniciantes se sentiriam
+confortáveis em terceirizar aos modelos de linguagem e os efeitos disso sobre a
+confiança na própria intuição \parencite{ferino2026novice}.
+
+\subsection{Pergunta de pesquisa}
+
+Diante desse cenário, este trabalho busca responder à seguinte pergunta:
+
+\begin{quote}
+\itshape Como o tipo e a profundidade da delegação a agentes, em diferentes
+tarefas de programação, se relacionam com a autonomia percebida para trabalhar
+sem IA, e como estudantes e profissionais percebem mudanças nessa autonomia?
+\end{quote}
+
+\subsection{Justificativa}
+
+Do ponto de vista prático, a adoção de agentes cresce rapidamente na
+indústria \parencite{robbes2026agentic}, muitas vezes empurrada pelas próprias
+empresas: em um estudo com 20 engenheiros, 16 disseram que a empresa incentiva
+o uso de IA, e essa política limitava a forma de delegar antes mesmo da
+preferência individual \parencite{feng2026junior}. Saber que tipo de delegação
+está associado a uma menor autonomia percebida ajuda profissionais e equipes a
+decidir o que vale a pena delegar e o que convém continuar fazendo à mão.
+
+Do ponto de vista educacional, os cursos de computação precisam decidir como
+incorporar essas ferramentas sem comprometer a formação de habilidades
+fundamentais. Estudantes que usaram um assistente por dez dias concluíram que
+a ferramenta ``exige um programador competente'', e os autores recomendam
+garantir que eles consigam entender, depurar e testar código sem assistentes
+\parencite{shah2025evolution}. Revisões com iniciantes apontam a perda de
+oportunidades de aprendizagem como um dos desafios mais citados
+\parencite{ferino2026novice}.
+
+Do ponto de vista científico, o trabalho responde às lacunas descritas acima:
+estuda agentes, e não só assistentes de autocompletar ou de conversa; compara
+estudantes e profissionais com o mesmo instrumento; e pergunta \emph{o que} se
+delega em cada tarefa, e não apenas \emph{quanto} se usa a IA. Na triagem
+realizada para este trabalho, 221 dos 491 registros excluídos tratavam apenas
+do desempenho técnico dos modelos, sem envolver pessoas, o que reforça que a
+percepção de quem delega ainda é pouco estudada. Por fim, o estudo é viável
+porque o autor tem acesso aos dois grupos e o método, um questionário aplicado
+uma vez, não exige acompanhamento ao longo do tempo.
+
+\subsection{Estrutura do trabalho}
+
+Além desta introdução, a Seção~\ref{sec:objetivos} apresenta os objetivos. A
+Seção~\ref{sec:referencial} reúne os conceitos que fundamentam o estudo. A
+Seção~\ref{sec:relacionados} discute os trabalhos relacionados identificados na
+revisão da literatura. A Seção~\ref{sec:metodologia} descreve o método, tanto da
+revisão quanto do questionário. A Seção~\ref{sec:resultados} apresenta os
+resultados e a Seção~\ref{sec:conclusao} traz as conclusões, as limitações e os
+trabalhos futuros.

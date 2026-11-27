@@ -1,0 +1,132 @@
+%=========================================================
+% TRABALHO DE CONCLUSÃO DE CURSO
+% Faculdade Nova Roma — Ciência da Computação
+%
+% Documento mestre. O texto está dividido em sections/.
+% Referências em referencias.bib (chaves em chaves-citacao.md).
+%
+% Compilar (ou salvar no Kiro com a extensão LaTeX Workshop):
+%   pdflatex main.tex
+%   biber main
+%   pdflatex main.tex
+%   pdflatex main.tex
+%=========================================================
+\documentclass[a4paper,12pt]{extarticle}
+
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Fonte sem serifa (padrão visual do documento institucional)
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\usepackage{eso-pic}
+\usepackage[
+    a4paper,
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3cm,
+    right=3cm
+  ]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+% Referências no padrão ABNT (pacote biblatex-abnt, processado pelo biber)
+\usepackage{csquotes}
+\usepackage[style=abnt,backend=biber]{biblatex}
+\addbibresource{referencias.bib}
+
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+% Marca trechos pendentes em vermelho no PDF. Procure por \pendente para
+% encontrar tudo o que ainda precisa ser preenchido ou revisado.
+\newcommand{\pendente}[1]{\textcolor{red}{[#1]}}
+
+%--------------------------------------------------------
+% Dados do trabalho
+%--------------------------------------------------------
+\newcommand{\tccautor}{Carlos Henrique Camilo Ramos}
+\newcommand{\tcctitulo}{Delegação a agentes de programação e autonomia percebida para programar sem IA: um estudo com estudantes e profissionais}
+\newcommand{\tccorientador}{Prof.\ MSc.\ Henning Summer}
+% Sem coorientador. Se houver, defina \tcccoorientador aqui; a linha
+% aparece sozinha na folha de rosto.
+% \newcommand{\tcccoorientador}{Nome do coorientador}
+% Disciplina: use "I" para o projeto (TCC I) ou "II" para o trabalho final (TCC II).
+\newcommand{\tccdisciplina}{Trabalho de Conclusão de Curso~II}
+\newcommand{\tcclocal}{Recife}
+\newcommand{\tccano}{2026}
+
+%--------------------------------------------------------
+% Formatação de títulos (numerados, em negrito; seções em caixa alta)
+%--------------------------------------------------------
+\titleformat{\section}{\normalfont\bfseries}{\thesection.}{0.5em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\itshape}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.4\baselineskip}{0.7\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.1\baselineskip}{0.5\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{0.9\baselineskip}{0.4\baselineskip}
+
+% Espaçamento entrelinhas (1,5) e recuo de parágrafo
+\onehalfspacing
+\setlength{\parindent}{1.5cm}
+
+%--------------------------------------------------------
+% TIMBRE — aplicado a TODAS as páginas (papel timbrado institucional)
+%--------------------------------------------------------
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % Marca d'água lateral esquerda
+    \node[anchor=north west, inner sep=0, xshift=-10mm, yshift=10mm]
+      at (current page.north west) {\includegraphics{timbre/background-nr.png}};
+    % Logo superior direita
+    \node[anchor=north east, inner sep=1.3cm, yshift=5mm]
+      at (current page.north east) {\includegraphics{timbre/logo-nr.png}};
+  \end{tikzpicture}%
+}
+
+\begin{document}
+\pagenumbering{gobble}
+
+%=================== ELEMENTOS PRÉ-TEXTUAIS ===================
+\input{sections/capa}
+\input{sections/folha-rosto}
+\input{sections/folha-aprovacao}
+\input{sections/resumo}
+
+\newpage
+\tableofcontents
+\newpage
+
+%=================== ELEMENTOS TEXTUAIS ===================
+\pagenumbering{arabic}
+\input{sections/introducao}
+\input{sections/objetivos}
+\input{sections/referencial-teorico}
+\input{sections/trabalhos-relacionados}
+\input{sections/metodologia}
+
+% TCC I (projeto): usava o cronograma. No TCC II ele sai do documento;
+% descomente se a faculdade exigir.
+% \input{sections/cronograma}
+
+% TCC II (trabalho final)
+\input{sections/resultados}
+\input{sections/conclusao}
+
+%=================== ELEMENTOS PÓS-TEXTUAIS ===================
+\input{sections/referencias}
+
+\end{document}

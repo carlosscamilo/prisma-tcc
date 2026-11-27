@@ -1,0 +1,268 @@
+%===================== REFERENCIAL TEÓRICO =====================
+% RASCUNHO. Estrutura do capítulo e primeiros parágrafos escritos a partir
+% dos RESUMOS dos artigos. Na leitura completa: confirmar cada afirmação,
+% aprofundar as definições e acrescentar os demais estudos incluídos.
+\section{Referencial teórico}
+\label{sec:referencial}
+
+Esta seção apresenta os conceitos que sustentam o estudo: o que são agentes de
+programação, como a delegação a eles pode ser caracterizada, o que se entende
+por autonomia, autoeficácia e dependência no uso de IA, como o uso varia entre
+tipos de tarefa e o que a literatura relata sobre mudanças em habilidades e
+aprendizagem.
+
+%-------------------------------------------------------------
+\subsection{Dos assistentes aos agentes de programação}
+
+Os assistentes de programação do tipo \textit{copilot} sugerem código à medida
+que o desenvolvedor escreve. Os agentes, como Cursor, Claude Code e Codex,
+operam com alto grau de autonomia e podem gerar \textit{pull requests} completos
+a partir de uma descrição de tarefa fornecida pelo desenvolvedor
+\parencite{robbes2026agentic}. Um estudo controlado que comparou os dois tipos de
+ferramenta mostrou que os fluxos de trabalho mudam com os agentes: eles ajudam
+de formas que superam os \textit{copilots}, mas tornam mais difícil para o
+usuário compreender o comportamento do agente \parencite{chen2026code}.
+
+\textcite{chen2026code} descrevem um espectro de automação com três pontos: o
+humano programando sozinho; o humano com um \textit{copilot}, em que ``a IA
+programa \emph{com} o desenvolvedor''; e o humano com um agente, em que ``a IA
+programa \emph{para} o desenvolvedor''. Os \textit{copilots} ajudam, mas não
+estão no comando, e exigem entrada contínua da pessoa para avançar. Um agente,
+por sua vez, é um sistema baseado em modelo de linguagem capaz de usar
+ferramentas, executar comandos, observar o retorno do ambiente e planejar as
+próximas ações; em engenharia de software, ele pode executar sozinho o mesmo
+conjunto de ações que um desenvolvedor, a partir de uma descrição em linguagem
+natural \parencite{chen2026code}. Nesse cenário, o papel da pessoa se torna
+mais ``gerencial'': supervisionar, dirigir e corrigir o trabalho do agente.
+
+Neste trabalho, \emph{agente de programação} designa a ferramenta que edita
+arquivos, executa comandos ou conduz várias etapas de uma tarefa a partir de
+uma instrução, como Claude Code, Codex, Cursor e o modo agente do GitHub
+Copilot. \emph{Assistente} é o termo geral para as ferramentas de IA para
+programação, incluindo autocompletar e conversa. O \textit{vibe coding} é
+tratado como uma forma extrema de uso, em que a pessoa aceita o código sem ler
+as alterações e repassa os erros à IA sem diagnosticá-los
+\parencite{tang2026programming}.
+\pendente{Conferir a definição de \textit{vibe coding} nas fontes primárias
+(\#103, \#474).}
+
+%-------------------------------------------------------------
+\subsection{Delegação: tipos e profundidade}
+
+\textcite{feng2026junior} tratam a delegação como \emph{alocação de agência}:
+a definição de ``quem detém a autoridade de decisão e quem responde pelas
+razões em cada etapa da tarefa''. Nessa visão, delegar não é só passar o código
+para a IA, mas decidir quem escolhe, quem justifica e quem responde por cada
+parte do trabalho. \textcite{alakmeh2026grasping} chamam de
+\emph{terceirização} o deslocamento do trabalho cognitivo de uma etapa da
+tarefa (entender o sistema, planejar a mudança ou executá-la) da pessoa para o
+assistente.
+
+Delegar é ``transferir direitos e responsabilidades pela execução de uma
+tarefa ou decisão e pelos resultados associados'' a outro agente, seja um
+sistema de IA, seja uma pessoa; já o apoio é a ajuda na tarefa ou na decisão
+sem transferência significativa dessa responsabilidade
+\parencite[p.~3]{strunk2024delegate}, com base em Baird e Maruping (2021).
+\textcite{ulloa2026product} retomam essa definição para distinguir delegação
+de uso: a decisão de delegar vem \emph{antes} do uso, e usar é aplicar a IA
+depois que a decisão foi tomada. Essa distinção orienta o questionário: a frequência
+de uso é perguntada à parte, e os blocos sobre delegação perguntam \emph{o que}
+a pessoa entrega à IA e \emph{quem} faz cada etapa.
+
+Delegar a um agente envolve pelo menos duas decisões: quem inicia o trabalho e
+quem autoriza sua conclusão. Ao analisar 29.585 ciclos de vida de
+\textit{pull requests}, \textcite{chung2026collaborator} propõem um espectro
+entre ferramentas ``colaboradoras'', em que o agente toma a iniciativa e conduz
+o trabalho, e ``assistentes'', em que a direção da tarefa permanece com a
+pessoa; em ambos os casos, a autorização final do \textit{merge} continua quase
+sempre humana.
+
+A profundidade da delegação também se expressa na forma de especificar a tarefa.
+Em um estudo qualitativo com 16 profissionais, a delegação a um colega humano
+foi tratada como uma ``bússola'', com a intenção em alto nível, enquanto a
+delegação a uma IA se assemelhou a ``trilhos de trem'', com instruções rígidas e
+exaustivas para reduzir ambiguidade \parencite{petridis2026compass}. Em
+sessões reais de uso de IA em IDEs, os desenvolvedores controlavam o
+assistente com restrições explícitas (``só analise, não modifique o código'';
+``se encontrar um erro, pare e me pergunte''), com arquivos de plano e de
+contexto ou, no sentido oposto, entregando a decisão (``você decide'')
+\parencite{tang2026programming}. Na análise de \textit{pull requests} criados
+com o Claude Code, os autores recomendam manter um arquivo de regras do projeto
+para o agente, já que boa parte das revisões humanas corrigia estilo e padrões
+do projeto \parencite{watanabe2026use}.
+
+A decisão de não delegar também tem explicação. Em um estudo com 885 gerentes
+de produto da Microsoft, \textcite{ulloa2026product} propõem um modelo de
+\emph{delegação seletiva} com três valores, que atuam nos níveis individual,
+do time e da organização: a \emph{identidade} (tarefas centrais para o ofício
+são menos delegadas), a \emph{responsabilização} (a pessoa continua
+respondendo pelo resultado e precisa conseguir verificá-lo) e as
+\emph{dinâmicas pessoais e sociais} (normas do time, incentivo ou pressão da
+empresa).
+
+O nível de autonomia dado à IA afeta a relação da pessoa com o código. Em um
+experimento com três níveis de autonomia do assistente (baixa, média e alta), o
+sentimento de posse sobre o código diminuiu a cada aumento da contribuição da
+IA, e a responsabilidade percebida caiu da autonomia baixa para a média e a
+alta \parencite{seo2026whose}. Nesse estudo, os níveis correspondem a modos
+de interação: \emph{autocompletar} (a pessoa escreve quase tudo),
+\emph{seleção} (a pessoa escreve e pede à IA para completar ou melhorar
+trechos) e \emph{conversa} (a pessoa descreve a tarefa e recebe a solução
+completa). Os próprios autores observam que os três níveis ficam na faixa
+inferior do espectro de automação. O modelo de dependência e controle de
+\textcite{ferino2026appropriate} ajuda a ir além: nele, o modo agente
+editando vários arquivos ou abrindo \textit{pull requests} corresponde a
+entregar ou até perder o controle sobre a IA, enquanto o uso supervisionado
+corresponde a um controle equilibrado. Em sessões reais de uso de IA em IDEs,
+\textcite{tang2026programming} identificaram um perfil de ``delegação por
+continuação'', em que a pessoa define a tarefa e as restrições e depois só
+manda o assistente continuar.
+
+Com base nesses estudos, este trabalho opera a delegação em duas dimensões. A
+\emph{profundidade} é o modo de uso habitual, em cinco níveis: os três de
+\textcite{seo2026whose} (autocompletar, seleção e conversa) e dois níveis de
+agente, definidos a partir de \textcite{chen2026code}: o \emph{agente
+supervisionado}, que edita arquivos e executa comandos enquanto a pessoa
+acompanha e aprova cada passo, e o \emph{agente com autonomia}, a quem a pessoa
+passa a tarefa e as restrições e deixa seguir, revisando só no fim. O segundo
+corresponde ao perfil de delegação por continuação de
+\textcite{tang2026programming} e à entrega do controle descrita por
+\textcite{ferino2026appropriate}. O \emph{tipo} é a etapa delegada, seguindo
+\textcite{alakmeh2026grasping}: entender o código ou o problema, planejar a
+solução, escrever o código, depurar e verificar o resultado.
+\pendente{Validar os dois níveis de agente com o orientador e no piloto.}
+
+%-------------------------------------------------------------
+\subsection{Autonomia, autoeficácia e dependência}
+
+\pendente{Definir autonomia percebida e autoeficácia em programação, com
+referências clássicas da psicologia e da educação em computação (não vêm da
+busca na ACM; buscar à parte).}
+
+Neste trabalho, \emph{autonomia percebida para programar sem IA} é a
+capacidade que a pessoa acredita ter de entender, planejar, escrever e depurar
+código sem ajuda de IA. A definição segue as etapas usadas por
+\textcite{alakmeh2026grasping} para operacionalizar a dependência e o item de
+confiança em concluir tarefas de programação sem IA usado por
+\textcite{feng2026junior}.
+
+A dependência da IA não é, em si, positiva ou negativa: tanto o excesso quanto a
+falta de confiança trazem prejuízos. A dependência apropriada é definida como
+``depender da IA quando ela está certa e de si mesmo quando não está''
+\parencite{bo2025rely}. A
+partir de 22 entrevistas com desenvolvedores, \textcite{ferino2026appropriate}
+ampliam essa definição em duas dimensões: a dependência, que vai da
+autossuficiência à automação total, e o controle, que vai do autocontrole à
+perda de controle sobre a IA. O nível de controle exercido pela pessoa serve
+para identificar dependência excessiva e insuficiente. Em um estudo controlado com 21 participantes,
+\textcite{alakmeh2026grasping} identificaram três perfis de dependência:
+desenvolvedores autossuficientes, com compreensão profunda; desenvolvedores que
+mantêm a compreensão conceitual mas dependem da IA para executar; e
+desenvolvedores guiados pela IA, que concluem tarefas rapidamente sem
+compreensão significativa. Os autores alertam que ganhos de produtividade de
+curto prazo podem esconder uma ``dívida de compreensão'', isto é, a distância
+entre o código que a pessoa consegue produzir com IA e o que ela de fato
+entende. O sinal mais forte de dependência excessiva foi recorrer à IA antes de
+tentar entender o sistema.
+
+Delegar mais também muda o quanto a pessoa entende do resultado. Em um estudo
+com 20 estudantes, o agente permitiu concluir tarefas que os participantes
+consideravam não conseguir fazer sozinhos, mas 55\% deles entenderam melhor o
+que o \textit{copilot} havia feito do que o que o agente havia feito
+\parencite{chen2026code}. Esse contraste, entre o que se consegue fazer com a
+IA e o que se consegue explicar ou fazer sem ela, é o que o bloco de
+autonomia do questionário procura capturar.
+
+A calibração da autonomia concedida ao agente também é um problema prático: em
+uma pesquisa com 21 engenheiros que usam agentes, os participantes relataram
+frustração em calibrar essa autonomia e preferências de supervisão que mudam
+entre tarefas e ao longo do tempo \parencite{shukla2026hedwig}. Entre
+estudantes, a confiança no Copilot aumentou, em média, após dez dias de uso, mas
+os participantes passaram a considerar que a ferramenta exige um programador
+competente para concluir algumas tarefas manualmente
+\parencite{shah2025evolution}.
+
+%-------------------------------------------------------------
+\subsection{Tipos de tarefa}
+
+O uso de IA varia conforme a tarefa. Na análise de 567 \textit{pull requests}
+criados com Claude Code, comparados a \textit{pull requests} dos mesmos autores
+feitos sem o agente, correções de erros e novas funcionalidades apareceram na
+mesma proporção, mas o agente foi usado bem mais para testes (18,8\% contra
+4,5\%), refatoração (24,9\% contra 14,9\%) e documentação (22,1\% contra
+14,0\%), tarefas repetitivas e baseadas em regras \parencite{watanabe2026use}.
+Dos \textit{pull requests} do agente aceitos, 45,1\% ainda passaram por
+correções humanas, sobretudo de erros, documentação e estilo. Na
+indústria, ferramentas de GenAI aumentaram a produtividade em tarefas rotineiras,
+como refatoração e geração de Javadoc, mas tiveram dificuldades em atividades
+complexas e específicas do domínio \parencite{yu2025paradigm}. Em um
+\textit{hackathon}, o uso foi seletivo e concentrado em tarefas de menor risco,
+como código simples e refinamento de ideias \parencite{acharya2026shh}. Em
+uma empresa de software, engenheiros consideraram o GitHub Copilot mais útil
+para código repetitivo, consultas, arquivos de configuração e testes, e menos
+para lógica complexa e algoritmos \parencite{liu2026hype}.
+
+Entre desenvolvedores iniciantes, uma revisão sistemática encontrou o uso de
+modelos de linguagem principalmente para buscar informação, depurar e gerar
+código, com poucos estudos sobre arquitetura e projeto
+\parencite{ferino2026novice}. Juniores e seniores relatam delegar sobretudo
+tarefas ``chatas'' ou de baixo risco, como testes, renomeações, formatação e
+documentação, e a delegação muda conforme a familiaridade com o código
+\parencite{feng2026junior}. Em 11.579 sessões de uso de IA em IDEs, as
+mensagens se dividiram entre escrever código, relatar falhas, fazer perguntas,
+delegar operações, especificar contexto, controlar o fluxo e validar; os
+desenvolvedores passavam a relatar sintomas em vez de diagnosticar e a delegar
+a própria validação \parencite{tang2026programming}.
+
+O questionário deste trabalho partiu da lista de tipos de ajuda usada por
+\textcite{merler2026usage} e das tarefas mapeadas por
+\textcite{ferino2026novice}, com 14 tarefas. A lista foi reduzida a dez,
+agrupando-as pelas categorias de intenção de \textcite{tang2026programming}:
+entender o problema ou os requisitos; planejar a solução ou decidir a
+arquitetura; entender código existente; escrever código novo; modificar ou
+refatorar código, incluindo estilo e padrões do projeto; depurar e corrigir
+erros; escrever testes e verificar se o código funciona; configurar o ambiente
+e executar comandos; escrever documentação; e aprender um conceito ou uma
+tecnologia nova. A configuração do ambiente entrou porque executar comandos é
+o que distingue o agente \parencite{chen2026code}, e todas as categorias de
+\textit{pull requests} de agente descritas por \textcite{watanabe2026use}
+ficaram cobertas.
+
+%-------------------------------------------------------------
+\subsection{Habilidades, aprendizagem e mudança percebida}
+
+Uma preocupação recorrente é que delegar tarefas reduza a aprendizagem
+incidental que ocorria pelo esforço de resolver problemas, levando à atrofia de
+habilidades pouco praticadas \parencite{mehra2026agents}. Na educação, o uso de
+LLMs por iniciantes pode gerar engajamento superficial e uma ilusão de
+aprendizagem. Observando estudantes de programação introdutória com o GitHub
+Copilot e o ChatGPT, \textcite{prather2024widening} viram que quem já tinha bom
+desempenho usou a IA para acelerar, ignorando sugestões erradas, enquanto quem
+tinha dificuldade aceitou mais sugestões e terminou com uma ``ilusão de
+competência'', julgando ter ido melhor do que foi; \textcite{kazemitabaar2025exploring} avaliaram técnicas de
+engajamento cognitivo com código gerado por IA, medindo inclusive a capacidade
+de aplicar os conceitos em tarefas sem assistência. Uma revisão sistemática de
+80 estudos sobre desenvolvedores iniciantes (estudantes e profissionais com até
+dois anos de experiência) mapeou as tarefas em que eles usam LLMs e as vantagens
+e desafios relatados \parencite{ferino2026novice}.
+
+Entre os desafios mais citados nessa revisão estão a perda de oportunidades
+de aprendizagem e possíveis efeitos negativos na confiança dos iniciantes na
+própria intuição \parencite{ferino2026novice}.
+
+Sobre a mudança percebida ao longo do tempo, os resultados apontam em mais de
+uma direção. Entre estudantes, a confiança no Copilot aumentou em média depois
+de um projeto de dez dias, mas mais estudantes relataram queda depois do
+projeto do que depois da aula introdutória \parencite{shah2025evolution}.
+Entre profissionais, 61,3\% disseram que a própria dependência da IA aumentou
+desde que começaram a usá-la \parencite{sergeyuk2026evolving}. O mesmo estudo,
+porém, mostra o limite dessas percepções: cerca de metade dos participantes
+disse que nada havia mudado na forma de editar, reutilizar código e alternar
+entre janelas, enquanto dois anos de telemetria mostravam mudanças claras
+nesses comportamentos. Para os autores, a IA reorganiza o trabalho ``de formas
+que escapam à consciência dos desenvolvedores'' \parencite{sergeyuk2026evolving}.
+Esse achado orienta a interpretação deste trabalho: o que o questionário mede é
+a mudança \emph{percebida}.
+
+\pendente{Acrescentar os complementares do bloco D (\#38, \#538, \#550,
+\#192) após a leitura dirigida.}

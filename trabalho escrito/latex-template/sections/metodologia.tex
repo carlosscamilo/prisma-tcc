@@ -1,0 +1,374 @@
+%========================= METODOLOGIA =========================
+\section{Metodologia}
+\label{sec:metodologia}
+
+Este trabalho tem caráter exploratório e descritivo e se organiza em duas
+partes: (i) uma revisão da literatura, que fundamenta os conceitos e orienta a
+construção do instrumento, e (ii) um levantamento (\textit{survey}) transversal
+por meio de questionário aplicado uma única vez a estudantes e profissionais. A
+Figura~\ref{fig:etapas} apresenta as etapas do estudo.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  etapa/.style={draw, rounded corners, align=center, font=\small,
+                minimum height=1.1cm, text width=2.3cm, fill=gray!8},
+  seta/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node[etapa] (e1) {Critérios de\\ inclusão e exclusão};
+\node[etapa, right=0.5cm of e1] (e2) {Triagem por\\ título e resumo};
+\node[etapa, right=0.5cm of e2] (e3) {Leitura do\\ texto completo};
+\node[etapa, right=0.5cm of e3] (e4) {Matriz de\\ extração};
+\node[etapa, below=0.9cm of e4] (e5) {Construção do\\ questionário};
+\node[etapa, left=0.5cm of e5] (e6) {Aprovação ética\\ e piloto};
+\node[etapa, left=0.5cm of e6] (e7) {Aplicação do\\ questionário};
+\node[etapa, left=0.5cm of e7] (e8) {Análise dos\\ dados};
+\draw[seta] (e1) -- (e2);
+\draw[seta] (e2) -- (e3);
+\draw[seta] (e3) -- (e4);
+\draw[seta] (e4) -- (e5);
+\draw[seta] (e5) -- (e6);
+\draw[seta] (e6) -- (e7);
+\draw[seta] (e7) -- (e8);
+\end{tikzpicture}
+\caption{Etapas do estudo.}
+\label{fig:etapas}
+\end{figure}
+
+%-------------------------------------------------------------
+\subsection{Revisão da literatura}
+\label{sec:revisao}
+
+\subsubsection{Fonte e estratégia de busca}
+
+A busca foi realizada na ACM Digital Library em 26/10/2026, com os termos
+aplicados ao campo \textit{Anywhere} e sem filtros de ano ou tipo de publicação.
+\pendente{Informar se o escopo foi a ACM Full-Text Collection ou o ACM Guide to
+Computing Literature.} Foram usadas duas \textit{strings} de busca,
+complementares entre si.
+
+A primeira busca, voltada a agentes de programação e às formas de delegar ou
+supervisionar o agente, mais próxima do uso profissional, retornou 627
+resultados:
+
+\begin{small}
+\begin{verbatim}
+("coding agent" OR "AI coding agent" OR "AI coding assistant"
+ OR "agentic coding" OR "vibe coding")
+AND (programming OR "software development")
+AND (delegation OR autonomy OR reliance OR dependence
+ OR "self-efficacy" OR "code comprehension")
+\end{verbatim}
+\end{small}
+
+A segunda busca, voltada a código gerado por IA, engajamento cognitivo e
+transferência da aprendizagem, mais próxima da literatura educacional, retornou
+318 resultados:
+
+\begin{small}
+\begin{verbatim}
+("AI-generated code" OR "LLM-generated code")
+AND (programming OR "programming education")
+AND ("cognitive engagement" OR "code comprehension"
+ OR "learning transfer")
+\end{verbatim}
+\end{small}
+
+\subsubsection{Critérios de inclusão e exclusão}
+
+Foram incluídos os registros que atendessem a pelo menos um dos critérios de
+inclusão (IC):
+
+\begin{itemize}
+  \item \textbf{IC1:} descreve ou classifica formas, níveis ou profundidade de
+  delegação a assistentes ou agentes de IA em programação;
+  \item \textbf{IC2:} mede ou discute autonomia, autoeficácia, dependência ou
+  confiança de quem programa e/ou estuda programação com IA;
+  \item \textbf{IC3:} analisa o uso de IA em diferentes tipos de tarefa de
+  programação;
+  \item \textbf{IC4:} investiga estudantes ou profissionais e as mudanças
+  percebidas nas próprias habilidades e/ou conhecimentos de programação e
+  computação;
+  \item \textbf{IC5:} propõe ou usa um questionário ou escala aplicável ao
+  instrumento deste estudo.
+\end{itemize}
+
+Foram excluídos os registros que se enquadrassem em algum critério de exclusão
+(EC):
+
+\begin{itemize}
+  \item \textbf{EC1:} o registro não é um estudo (volume de anais, editorial,
+  prefácio, proposta de \textit{workshop}, relato de evento);
+  \item \textbf{EC2:} o foco é apenas o desempenho técnico do modelo
+  (\textit{benchmarks}, geração de código, segurança, correção), sem envolver
+  pessoas;
+  \item \textbf{EC3:} apresenta uma ferramenta ou sistema sem avaliar o uso por
+  pessoas;
+  \item \textbf{EC4:} não trata de programação.
+\end{itemize}
+
+Registros que não se enquadravam em nenhum critério de exclusão, mas também não
+atendiam a nenhum critério de inclusão, foram excluídos com a justificativa
+``não atende aos critérios de inclusão''.
+
+\subsubsection{Seleção dos estudos}
+
+As duas buscas somaram 946 registros exportados em formato BibTeX (627 e 319;
+o arquivo da segunda busca continha um registro a mais do que o número de
+resultados exibido). Foram removidas 84 duplicatas, identificadas pelo DOI e
+conferidas por comparação de títulos normalizados, restando 862 registros
+únicos. Desses, 217 eram volumes inteiros de anais (\textit{proceedings}), sem
+autor, páginas ou DOI de artigo, que aparecem nos resultados porque o campo
+\textit{Anywhere} indexa o texto do volume; esses registros foram removidos
+pelo critério EC1. Os 645 registros restantes passaram pela triagem por título
+e resumo. A Figura~\ref{fig:prisma} resume o processo.
+
+\pendente{Atualizar os números da triagem após a revisão do autor e completar
+com a leitura do texto completo. Os valores abaixo são da pré-classificação.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  caixa/.style={draw, align=center, font=\small, text width=6.2cm,
+                minimum height=1cm, fill=gray!8},
+  lateral/.style={draw, align=left, font=\small, text width=5.4cm,
+                  minimum height=1cm},
+  seta/.style={-{Stealth[length=2.5mm]}, thick},
+  node distance=0.8cm
+]
+\node[caixa] (id) {Registros identificados na ACM DL\\ (busca 1: 627; busca 2: 319)\\ $n = 946$};
+\node[caixa, below=of id] (uni) {Registros únicos\\ $n = 862$};
+\node[caixa, below=of uni] (tri) {Registros triados por título e resumo\\ $n = 645$};
+\node[caixa, below=of tri] (ful) {Registros incluídos ou duvidosos\\ (60 incluir + 94 talvez)\\ \pendente{$n = 154$, preliminar}};
+\node[caixa, below=of ful] (inc) {Estudos selecionados para leitura\\ (8 base + 12 complementares)\\ $n = 20$};
+
+\node[lateral, right=0.7cm of uni] (dup) {Duplicatas removidas: 84};
+\node[lateral, right=0.7cm of tri] (vol) {Volumes de anais removidos (EC1): 217};
+\node[lateral, right=0.7cm of ful] (exc) {Excluídos na triagem: \pendente{491}\\
+  EC1: 18; EC2: 221; EC3: 54\\ EC4: 61; sem IC: 137};
+\node[lateral, right=0.7cm of inc] (exc2) {Não selecionados na segunda\\ filtragem: 134 (8 como reserva)};
+
+\draw[seta] (id) -- (uni);
+\draw[seta] (uni) -- (tri);
+\draw[seta] (tri) -- (ful);
+\draw[seta] (ful) -- (inc);
+\draw[seta] (id.south) ++(0,-0.4) -| (dup.north);
+\draw[seta] (uni.south) ++(0,-0.4) -| (vol.north);
+\draw[seta] (tri.south) ++(0,-0.4) -| (exc.north);
+\draw[seta] (ful.south) ++(0,-0.4) -| (exc2.north);
+\end{tikzpicture}
+\caption{Fluxo de seleção dos estudos, no formato PRISMA.}
+\label{fig:prisma}
+\end{figure}
+
+\subsubsection{Segunda filtragem}
+
+Os 154 registros classificados como ``incluir'' ou ``talvez'' passaram por uma
+segunda filtragem. Para ser selecionado, cada estudo precisava servir
+diretamente a pelo menos uma das três funções da revisão: definir os conceitos
+a medir (\emph{conceito}), oferecer questionários ou escalas que pudessem ser
+adaptados (\emph{instrumento}) ou mostrar o que já se sabe e o que falta
+(\emph{lacuna}). Foram priorizados estudos com pessoas, com estudantes e
+profissionais, sobre agentes ou delegação de código, com acesso aberto e sem
+achados repetidos. Ficaram de fora ensaios sem dados, populações distantes
+(crianças e ensino médio), estudos de uma ferramenta pedagógica específica e
+relatos de disciplina sem medida de autonomia ou dependência.
+
+Foram selecionados 20 estudos, organizados em cinco blocos temáticos:
+delegação e seus níveis (6), tipos de tarefa (3), autonomia, dependência e
+instrumentos (5), mudança percebida e autonomia sem IA (5) e panorama para a
+lacuna (1). Outros oito foram mantidos como reserva. Os 20 foram divididos em
+dois níveis de leitura: oito estudos de \emph{base}, que sustentam as decisões
+do questionário, lidos por completo; e doze \emph{complementares}, com leitura
+dirigida do resumo, do método e dos resultados.
+
+\subsubsection{Extração de dados}
+
+Para cada estudo foi preenchida uma ficha em uma matriz de extração, com:
+referência; população e método; construtos e as definições usadas, com a fonte
+original; níveis e categorias (escalas de delegação, tipologias, tipos de
+tarefa); instrumento (texto dos itens, escala e origem); achados principais;
+uso no trabalho; e referências a seguir. Cada informação registra a página do
+texto de onde foi tirada, para conferência. A matriz fundamenta o referencial
+teórico, os trabalhos relacionados e a construção do questionário. Até o
+momento, os oito estudos da base e os doze complementares foram extraídos;
+os complementares foram lidos de forma dirigida, concentrando-se nas seções
+de método, instrumento e resultados.
+
+%-------------------------------------------------------------
+\subsection{Questionário}
+\label{sec:questionario}
+
+\subsubsection{Participantes}
+
+O público-alvo é composto por dois grupos: estudantes de cursos de computação e
+profissionais de desenvolvimento de software que usam agentes ou assistentes de
+IA para programar. Para participar, a pessoa precisa já ter usado alguma
+ferramenta de IA para escrever ou alterar código. Para separar iniciantes de
+profissionais experientes, adota-se o corte de até dois anos de experiência
+profissional usado por \textcite{ferino2026novice} para definir o
+desenvolvedor iniciante. \pendente{Definir: forma de recrutamento
+(conveniência, bola de neve, turmas, comunidades) e tamanho mínimo pretendido
+por grupo.}
+
+\subsubsection{Instrumento}
+
+O questionário foi montado a partir da matriz de extração. Cada item indica o
+estudo de onde foi adaptado, e os itens de escalas em inglês têm tradução
+provisória, a ser revisada no piloto. Nos itens sobre uma ferramenta
+específica, o respondente pensa na ferramenta que indicou como a que mais usa,
+como fizeram \textcite{shah2025evolution} e \textcite{seo2026whose}. O
+instrumento tem oito blocos:
+
+\begin{enumerate}
+  \setcounter{enumi}{-1}
+  \item \textbf{Elegibilidade e consentimento:} Termo de Consentimento Livre e
+  Esclarecido e pergunta de filtro sobre o uso de IA para programar.
+  \item \textbf{Perfil de uso:} grupo (estudante, profissional ou ambos),
+  ferramentas de IA usadas, a ferramenta mais usada e a frequência de uso
+  \parencite{merler2026usage,seo2026whose}. Só entram aqui as perguntas
+  necessárias para direcionar o resto do questionário; as demais perguntas de
+  perfil ficam no fim, como recomendou o piloto de
+  \textcite{ulloa2026product}.
+  \item \textbf{Profundidade da delegação:} jeito habitual de trabalhar, de
+  ``sozinho, sem IA'' a ``deixo a IA fazer e só confiro'' \parencite{seo2026whose};
+  modo de uso mais frequente, nos cinco níveis descritos no referencial;
+  fração do código gerado que a pessoa mantém \parencite{merler2026usage};
+  quem faz cada etapa da tarefa \parencite{alakmeh2026grasping}; com que
+  frequência a pessoa recorre à IA antes de tentar entender o problema; como
+  controla o agente (restrições explícitas, arquivos de regras, pedido de
+  plano ou decisão entregue ao agente), só para quem usa agentes
+  \parencite{tang2026programming,watanabe2026use}; e com que frequência deixa
+  de usar IA por identidade profissional, por responsabilidade pelo resultado
+  ou por normas do time \parencite{ulloa2026product}, e, no sentido oposto, com
+  que frequência usa IA principalmente porque é esperado que use
+  \parencite{jeong2026everyday}.
+  \item \textbf{Tipo de tarefa:} matriz com dez tarefas em que a pessoa
+  indica quanto delega, de ``faço sem IA'' a ``a IA faz e eu não reviso''
+  \parencite{merler2026usage,ferino2026novice,tang2026programming}.
+  \item \textbf{Autonomia percebida sem IA:} confiança em concluir tarefas de
+  programação sem IA, de ``nada confiante'' a ``extremamente confiante'', com
+  os cinco pontos rotulados como no original \parencite{feng2026junior,lee2025impact}; capacidade
+  percebida de entender, planejar, escrever e depurar sem IA, espelhando as
+  etapas do bloco 2; frustração quando a IA fica indisponível
+  \parencite{alakmeh2026grasping}; capacidade de explicar o que a IA mudou e
+  por quê, e percepção de conseguir, com IA, fazer tarefas que não faria
+  sozinho \parencite{chen2026code}; quais atividades conseguiria fazer sem IA,
+em múltipla escolha, com itens adaptados da escala de autoeficácia em
+programação de Ramalingam e Wiedenbeck (1998 \textit{apud} DAO, 2026), na
+versão curta usada por \textcite{dao2026integrating}
+\pendente{Conferir os itens no original (Ramalingam e Wiedenbeck, 1998,
+\textit{Journal of Educational Computing Research} 19(4):367--381, DOI
+10.2190/C670-Y3C8-LTJ1-CT3P) e, se obtido, trocar o \textit{apud} por
+citação direta (\texttt{ramalingam1998development}).}; e uma pergunta aberta sobre o que
+  aconteceria se a pessoa parasse de usar IA \parencite{merler2026usage}.
+  \item \textbf{Mudança percebida:} itens no formato ``desde que começou a usar
+  IA, \ldots'', de ``diminuiu muito'' a ``aumentou muito''
+  \parencite{sergeyuk2026evolving}, sobre a dependência, a capacidade de
+  programar sem IA e cada etapa da tarefa, apresentados em ordem aleatória como
+  no questionário original, e uma pergunta aberta pedindo um exemplo concreto
+  de mudança, sempre por último.
+  \item \textbf{Confiança e dependência:} escala de confiança de seis itens,
+  Likert de 1 a 5, usada por \textcite{shah2025evolution}, e confiança na
+  própria capacidade de avaliar o código gerado \parencite{feng2026junior}.
+  \item \textbf{Perfil complementar:} anos de programação e de experiência
+  profissional, nível autoavaliado, tempo de uso de IA e a política da empresa
+  ou instituição sobre o uso de IA, com as opções ``não há política'' e ``não
+  sei'' \parencite{merler2026usage,seo2026whose,feng2026junior,ulloa2026product,ferino2026appropriate}.
+\end{enumerate}
+
+Na versão atual, o questionário tem 51 perguntas e 66 respostas, contando
+cada subitem e o filtro (49 e 64 sem os dois itens opcionais sobre atribuição
+de responsabilidade), das quais duas são abertas, além de um item de checagem de
+atenção no bloco de confiança; quem errar esse item é excluído da análise,
+como fizeram \textcite{jeong2026everyday}. Optou-se por não cortar itens antes
+do piloto, que vai avaliar o tempo de resposta. Os itens de autoeficácia
+foram apresentados em múltipla escolha para encurtar o questionário, o que
+impede graduar a confiança e calcular a consistência interna; na análise,
+usa-se a contagem de atividades marcadas.
+
+\subsubsection{Procedimentos}
+
+Antes da aplicação, o questionário passará por um teste piloto com 5 a 10
+pessoas do público-alvo, para avaliar clareza, tempo de resposta e adequação
+das perguntas. A estimativa inicial é de cerca de 15 minutos, próxima dos 13
+minutos médios do \textit{survey} de \textcite{ulloa2026product}. Como um
+questionário de tamanho semelhante, com 47 perguntas, levantou suspeita de
+fadiga e respostas desatentas \parencite{jin2026deliverables}, o piloto também
+vai observar em que bloco as pessoas abandonam e se passam a responder tudo
+igual nos últimos blocos. A coleta
+será feita por formulário \textit{online}, em uma única aplicação; a
+ferramenta precisa permitir ramificação (o item sobre controle do agente só
+aparece para quem usa agentes) e ordem aleatória dos itens do bloco de
+mudança. \pendente{Definir a ferramenta e o período de coleta.}
+
+\subsubsection{Análise dos dados}
+
+\pendente{Confirmar com o orientador.} Proposta inicial: estatística descritiva
+para caracterizar os participantes e os padrões de delegação; comparação entre
+estudantes e profissionais com testes não paramétricos (como Mann-Whitney), dado
+o uso de escalas ordinais; análise de associação entre nível de delegação e
+autonomia percebida (como correlação de Spearman, complementada pela
+comparação entre faixas de frequência de uso, já que a relação entre
+frequência de uso e resultados de aprendizagem pode não ser linear
+\parencite{dao2026integrating}); e análise temática das
+respostas abertas. Espera-se que maior frequência de uso esteja associada a
+delegação mais profunda, como observado entre estudantes que relataram usar mais
+a IA e pediram mais código pronto ($\tau = 0{,}45$) \parencite{rahe2025programming}.
+Espera-se também mais delegação em código repetitivo, configuração e testes
+do que em lógica complexa e planejamento \parencite{watanabe2026use,liu2026hype}.
+Por fim, espera-se que mais confiança na ferramenta esteja associada a
+delegação mais profunda e menos verificação, e que mais confiança em programar
+sem IA esteja associada a menos delegação, como observado entre trabalhadores
+do conhecimento \parencite{lee2025impact} e entre estudantes
+\parencite{tahrisqalli2025eyes}.
+Espera-se ainda que estudantes e profissionais iniciantes verifiquem menos a
+saída da IA e confiem mais nela do que profissionais experientes, entre os
+quais a validação tende a se concentrar
+\parencite{jeong2026everyday,tahrisqalli2025eyes}.
+Como a IA parece acelerar quem já tem domínio e mascarar as lacunas de quem
+tem dificuldade \parencite{prather2024widening}, a relação entre delegação e
+autonomia percebida será analisada também separadamente por nível
+autoavaliado e por tempo de experiência, e não só pela comparação entre
+estudantes e profissionais.
+
+\subsubsection{Aspectos éticos}
+
+\pendente{Verificar com o orientador se o estudo precisa ser submetido ao
+Comitê de Ética em Pesquisa (Plataforma Brasil) ou se se enquadra em dispensa.}
+A participação será voluntária e anônima, mediante Termo de Consentimento Livre
+e Esclarecido, e os dados serão analisados apenas de forma agregada.
+
+\subsection{Limitações do método}
+
+Por se basear em autorrelato coletado em um único momento, o estudo mede
+percepções e associações, sem permitir conclusões sobre perda de habilidade ou
+relações de causa e efeito. Há evidência de que esse limite é concreto:
+profissionais relataram poucas mudanças em comportamentos que a telemetria
+mostrava terem mudado \parencite{sergeyuk2026evolving}; a frequência de uso
+relatada teve correlação apenas moderada com a frequência registrada na
+telemetria ($\rho = 0{,}37$) \parencite{ulloa2026product}, resultado próximo
+ao observado entre estudantes, cuja frequência relatada acompanhou de forma
+moderada o comportamento registrado ($\tau = 0{,}35$)
+\parencite{rahe2025programming}, e entre engenheiros de uma empresa de software
+($\rho = 0{,}44$) \parencite{liu2026hype}; nessa mesma empresa, a habilidade
+percebida aumentou muito sem que a produção mensurada mudasse; em um estudo
+observacional, um estudante afirmou não ter usado o Copilot embora tivesse
+aceitado sugestões dele, e vários descreveram nas entrevistas um uso da IA que
+contradizia o que tinham feito \parencite{prather2024widening}; e relatar muito uso
+não é o mesmo que depender da ferramenta \parencite{alakmeh2026grasping}. A
+própria autonomia percebida pode não corresponder à capacidade real: entre
+estudantes que só recebiam o código pronto da IA, a capacidade percebida não
+se correlacionou com o desempenho em tarefas sem IA ($\rho = 0{,}16$, não
+significativo), ao contrário do que ocorreu com uma técnica que exigia
+engajamento com o código \parencite{kazemitabaar2025exploring}. Em uma disciplina com agente, os estudantes que mais usavam IA também
+tinham menos consciência da própria dependência \parencite{dao2026integrating}.
+Assim, quem
+mais delega sem se engajar pode superestimar a própria autonomia, o que será
+considerado na interpretação das associações. Para
+reduzir o problema, o questionário privilegia perguntas sobre comportamentos e
+frequências concretas, cuja validade, embora moderada, é a mais bem documentada, pede exemplos e trata o bloco de mudança como medida de
+percepção, não de mudança real. O tamanho do questionário pode causar fadiga nos últimos blocos
+\parencite{jin2026deliverables}. A amostragem por conveniência limita a
+generalização dos resultados. A revisão usou uma única base de dados, a ACM
+Digital Library, o que pode deixar de fora estudos publicados em outras bases.
