@@ -8,3 +8,6 @@ trabalho escrito/artigos baixados/
 # Sistema/editor
 .DS_Store
 Thumbs.db
+
+# Anotações locais com chaves e senhas (nunca versionar)
+elementos-deploy.md

@@ -1,5 +1,6 @@
 from typing import Literal
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,15 +17,32 @@ class Settings(BaseSettings):
     frontend_url: str = "http://localhost:5173"
     reset_token_expire_minutes: int = 30
 
-    # E-mail (SMTP). Os padrões apontam para o Mailpit do docker-compose (desenvolvimento):
-    # nada sai da máquina e os e-mails aparecem em http://localhost:8025.
-    # Em produção, defina estes valores no .env com os dados do servidor SMTP.
+    # Atrás de um proxy (ex.: Railway), todas as requisições chegam com o IP do proxy. Este é o
+    # cabeçalho em que o proxy põe o IP real de quem acessou (no Railway: X-Real-IP). Só defina
+    # se houver um proxy na frente: sem ele, qualquer um poderia mandar o cabeçalho e burlar o
+    # limite de pedidos por IP.
+    cabecalho_ip_real: str | None = None
+
+    # E-mail. Com BREVO_API_KEY, a API envia pela API HTTP do Brevo (produção). Sem ela, usa
+    # SMTP; os padrões apontam para o Mailpit do docker-compose (desenvolvimento): nada sai da
+    # máquina e os e-mails aparecem em http://localhost:8025.
+    brevo_api_key: str | None = None
     smtp_host: str = "localhost"
     smtp_port: int = 1025
     smtp_usuario: str | None = None
     smtp_senha: str | None = None
     smtp_seguranca: Literal["nenhuma", "starttls", "ssl"] = "nenhuma"  # produção: starttls (587) ou ssl (465)
     email_remetente: str = "Pesquisa Prisma <nao-responda@prisma.local>"
+
+    @field_validator("database_url")
+    @classmethod
+    def _usar_psycopg(cls, url: str) -> str:
+        """Railway e outros serviços entregam "postgresql://" ou "postgres://", que o SQLAlchemy
+        liga ao driver psycopg2 (não instalado). Troca pelo psycopg 3, o do requirements.txt."""
+        for prefixo in ("postgresql://", "postgres://"):
+            if url.startswith(prefixo):
+                return "postgresql+psycopg://" + url.removeprefix(prefixo)
+        return url
 
 
 settings = Settings()

@@ -18,6 +18,8 @@ Por padrão, o site chama a API em `http://localhost:8000/api`. Para usar outro 
 VITE_API_URL=http://localhost:8001/api
 ```
 
+A variável entra no build: em produção, ela precisa estar definida antes do `npm run build`. A hospedagem está em [DEPLOY.md](../DEPLOY.md).
+
 ## Scripts
 
 | Comando | O que faz |
@@ -26,6 +28,7 @@ VITE_API_URL=http://localhost:8001/api
 | `npm run build` | Gera a versão de produção em `dist/` |
 | `npm run preview` | Serve a pasta `dist/` para conferir o build |
 | `npm run lint` | Verifica o código com o oxlint |
+| `npm start` | Serve a pasta `dist/` em produção (usado no Railway), mandando qualquer rota para o `index.html` |
 
 ## Telas
 

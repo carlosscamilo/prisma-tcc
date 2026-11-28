@@ -1,0 +1,9 @@
+# Configuração do serviço da API no Railway. No painel, em Settings, aponte
+# "Config file path" para /backend/railway.toml e "Root Directory" para /backend.
+
+[deploy]
+# Antes de cada versão entrar no ar: migrações do Alembic + carga do questionário
+preDeployCommand = ["python -m app.implantar"]
+startCommand = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/api/health"
+restartPolicyType = "ON_FAILURE"

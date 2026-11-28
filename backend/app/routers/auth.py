@@ -46,6 +46,18 @@ def mascarar_email(email: str) -> str:
     usuario, dominio = email.rsplit("@", 1)
     visiveis = 1 if len(usuario) <= 3 else 2
     return f"{usuario[:visiveis]}*****@{dominio}"
+
+
+def ip_do_cliente(request: Request) -> str:
+    """IP de quem fez o pedido. Atrás de um proxy, vem do cabeçalho configurado em
+    CABECALHO_IP_REAL; sem isso, todos os pedidos teriam o IP do proxy e dividiriam o limite."""
+    if settings.cabecalho_ip_real:
+        ip = request.headers.get(settings.cabecalho_ip_real, "").strip()
+        if ip:
+            return ip
+    return request.client.host if request.client else "desconhecido"
+
+
 LINK_INVALIDO = "Este link é inválido, expirou ou já foi usado. Peça um novo."
 
 
@@ -98,8 +110,7 @@ def recuperar_senha(
 ) -> LinkEnviado:
     """Recebe o CPF e envia o link para o e-mail da conta, devolvendo o e-mail mascarado
     (a pessoa pode não lembrar qual cadastrou). CPF sem conta → 404."""
-    ip = request.client.host if request.client else "desconhecido"
-    if not LIMITE_POR_IP.permitir(ip):
+    if not LIMITE_POR_IP.permitir(ip_do_cliente(request)):
         raise HTTPException(
             status.HTTP_429_TOO_MANY_REQUESTS, detail="Muitos pedidos. Tente novamente em alguns minutos."
         )

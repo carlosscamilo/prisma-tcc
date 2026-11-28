@@ -1,0 +1,10 @@
+# Configuração do serviço do site no Railway. No painel, em Settings, aponte
+# "Config file path" para /frontend/railway.toml e "Root Directory" para /frontend.
+# VITE_API_URL precisa estar nas variáveis do serviço: ela entra no build.
+
+[build]
+buildCommand = "npm run build"
+
+[deploy]
+startCommand = "npm start"
+restartPolicyType = "ON_FAILURE"

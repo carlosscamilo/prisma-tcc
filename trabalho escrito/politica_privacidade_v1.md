@@ -61,8 +61,9 @@ Se esta política mudar, a nova versão aparece neste mesmo link.
 ## Pendências (decidir com o orientador)
 
 1. **Prazos de guarda:** os mesmos do TCLE (pendência 3 de `tcle_v1.md`). Respostas anônimas: tempo indeterminado (decidido). Falta o prazo dos dados da conta. Os dois textos precisam dizer a mesma coisa.
-2. **HTTPS:** a política diz que a comunicação com o servidor é protegida. Isso só vale se o site for publicado com HTTPS (certificado). Garantir na hospedagem.
-3. **Serviço de e-mail:** a política fala em "um serviço de e-mail" sem nome. Quando o servidor SMTP de produção for escolhido, avaliar se vale citar qual é.
+2. **HTTPS:** a política diz que a comunicação com o servidor é protegida. A hospedagem prevista (Railway) publica com HTTPS automaticamente; confirmar quando o site estiver no ar.
+3. **Serviço de e-mail:** escolhido o Brevo (empresa francesa, sujeita ao GDPR). A política ainda fala em "um serviço de e-mail" sem nome; avaliar se vale citar.
 4. **Base legal (LGPD):** o texto assume o consentimento (art. 7º, I). Para pesquisa, há também o art. 7º, IV (estudos por órgão de pesquisa), que exige anonimização sempre que possível. Confirmar com o orientador qual citar.
 5. **Pedidos de exclusão da conta:** hoje não há botão para isso; o pedido é feito por e-mail e atendido manualmente no banco. Avaliar se basta.
 6. **E-mails de contato:** resolvido (pesquisador e orientador).
+7. **Transferência internacional (LGPD, art. 33):** o Railway guarda os dados em servidores fora do Brasil (EUA, Europa ou Ásia, conforme a região escolhida), e o Brevo envia os e-mails a partir da Europa. Isso afeta os dados da conta (nome, CPF, e-mail); as respostas anônimas não identificam ninguém. Decidir com o orientador se a política e o TCLE devem dizer isso.

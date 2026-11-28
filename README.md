@@ -72,6 +72,10 @@ cd backend;  .\.venv\Scripts\python -m pytest   # usa SQLite em memória, não p
 cd frontend; npm run lint; npm run build
 ```
 
+## Hospedagem
+
+O site é preparado para o Railway (API, site e PostgreSQL), com e-mails pelo Brevo. O passo a passo está em [DEPLOY.md](DEPLOY.md).
+
 ## Privacidade
 
 - **Senhas:** guardadas com hash Argon2.

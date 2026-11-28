@@ -38,9 +38,11 @@ docker compose up -d
 - **Desenvolvimento:** o `docker compose up -d` também sobe o **Mailpit**, um servidor de e-mail
   falso. A API envia para ele por padrão (nenhuma configuração no `.env`), nada é entregue de
   verdade e as mensagens aparecem em http://localhost:8025.
-- **Produção:** preencha no `.env` as variáveis `SMTP_*` e `EMAIL_REMETENTE` do servidor SMTP
-  escolhido (modelo em `.env.example`) e `FRONTEND_URL` com o endereço público do site.
-  Não é preciso mudar código.
+- **Produção:** a API envia pela API HTTP do **Brevo** quando `BREVO_API_KEY` está definida,
+  junto com `EMAIL_REMETENTE` (um remetente validado no Brevo) e `FRONTEND_URL` (endereço público
+  do site). É por HTTP porque o Railway bloqueia SMTP nos planos mais baratos. Outro servidor SMTP
+  também funciona, pelas variáveis `SMTP_*` (modelo em `.env.example`).
+- **Hospedagem:** o passo a passo do Railway está em [DEPLOY.md](../DEPLOY.md).
 
 Como funciona: o link leva um token assinado, válido por `RESET_TOKEN_EXPIRE_MINUTES` (30) e de
 uso único, porque embute uma impressão da senha atual (trocou a senha, todos os links antigos param
