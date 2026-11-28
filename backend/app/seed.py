@@ -3,7 +3,7 @@ r"""Carga da estrutura do questionário (módulos, escalas, perguntas, opções 
 Uso (na pasta backend, depois de `.\.venv\Scripts\alembic upgrade head`):
     .\.venv\Scripts\python -m app.seed
 
-As perguntas ficam em `app/questionario_v1.py`. A carga é idempotente: só cria o que ainda não
+As perguntas ficam em `app/questionario_v2.py`. A carga é idempotente: só cria o que ainda não
 existe (módulos pela `ordem`, escalas e perguntas pelo `codigo`). O que já existe NÃO é alterado,
 porque mudar uma pergunta depois de respondida contamina a análise. Para retirar uma pergunta,
 marque `ativa=False` no banco em vez de apagar.
@@ -17,7 +17,7 @@ Exceções, sempre atualizadas porque não mudam o conteúdo das perguntas:
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app import questionario_v1
+from app import questionario_v2
 from app.database import SessionLocal
 from app.models import Escala, Modulo, Opcao, Pergunta, Subitem
 
@@ -67,9 +67,9 @@ def validar(perguntas: list[dict], escalas: dict, modulos: list) -> None:
 
 def carregar(
     db: Session,
-    modulos=questionario_v1.MODULOS,
-    escalas=questionario_v1.ESCALAS,
-    perguntas=questionario_v1.PERGUNTAS,
+    modulos=questionario_v2.MODULOS,
+    escalas=questionario_v2.ESCALAS,
+    perguntas=questionario_v2.PERGUNTAS,
 ) -> tuple[int, int]:
     validar(perguntas, escalas, modulos)
 
@@ -125,8 +125,8 @@ def carregar(
 
 
 def _atualizar_termo(perguntas: list[dict], perguntas_db: dict[str, Pergunta]) -> None:
-    termo = next((p for p in perguntas if p["codigo"] == questionario_v1.CODIGO_TERMO), None)
-    existente = perguntas_db.get(questionario_v1.CODIGO_TERMO)
+    termo = next((p for p in perguntas if p["codigo"] == questionario_v2.CODIGO_TERMO), None)
+    existente = perguntas_db.get(questionario_v2.CODIGO_TERMO)
     if termo is not None and existente is not None and existente.instrucao != termo.get("instrucao"):
         existente.instrucao = termo.get("instrucao")
 

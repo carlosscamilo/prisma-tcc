@@ -105,7 +105,7 @@ Os testes usam SQLite em memória, então não precisam do PostgreSQL rodando.
 
 ## Questionário
 
-As perguntas ficam em `app/questionario_v1.py` (transcrição de `trabalho escrito/questionario_v1.md`)
+As perguntas ficam em `app/questionario_v2.py` (transcrição de `trabalho escrito/questionario_v2.md`)
 e são gravadas no banco por `app/seed.py`. Estrutura:
 
 - `modulos`: blocos 0 a 7;

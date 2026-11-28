@@ -1,4 +1,6 @@
-"""Questionário v1 (trabalho escrito/questionario_v1.md) em forma de dados, para a carga no banco.
+"""Questionário v2 (trabalho escrito/questionario_v2.md) em forma de dados, para a carga no banco.
+
+Muda em relação à v1: novo item 7.6 (anos na graduação), só para estudantes de graduação.
 
 Tipos de pergunta:
 - "unica":    escolhe uma opção (da própria pergunta ou de uma escala compartilhada);
@@ -17,7 +19,7 @@ Opções: string simples, ou dict com
 
 Campos especiais de pergunta:
 - "opcoes_de":       as opções são as que a pessoa marcou em outra pergunta (1.3 ← 1.2);
-- "condicao":        só aparece se a condição for atendida (2.7);
+- "condicao":        só aparece se a condição for atendida (2.7 ← 1.2; 7.6 ← 1.1);
 - "grupo_aleatorio": perguntas do mesmo grupo aparecem em ordem sorteada por participante (5.1–5.4);
 - "valor_esperado":  checagem de atenção (6.A); nunca é enviado ao frontend;
 - "obrigatoria":     padrão True (todas são obrigatórias, inclusive as abertas).
@@ -580,5 +582,13 @@ PERGUNTAS = [
             "Exige",
             {"rotulo": "Não sei", "valor": None, "codigo": "nao_sei"},
         ],
+    },
+    {
+        "codigo": "7.6",
+        "modulo": 7,
+        "tipo": "unica",
+        "enunciado": "Há quantos anos você está na graduação, contando o ano atual?",
+        "opcoes": ["1 ano", "2 anos", "3 anos", "4 anos", "5 anos", "6 anos ou mais"],
+        "condicao": {"pergunta": "1.1", "alguma_opcao": ["graduacao", "estudante_profissional"]},
     },
 ]

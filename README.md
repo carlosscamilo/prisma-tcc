@@ -26,7 +26,7 @@ A pesquisa quer entender como estudantes e profissionais dividem o trabalho de p
 
 Documentos da pesquisa:
 
-- [Questionário v1](trabalho%20escrito/questionario_v1.md)
+- [Questionário v2](trabalho%20escrito/questionario_v2.md)
 - [Termo de Consentimento Livre e Esclarecido](trabalho%20escrito/tcle_v1.md)
 - [Política de Privacidade](trabalho%20escrito/politica_privacidade_v1.md)
 

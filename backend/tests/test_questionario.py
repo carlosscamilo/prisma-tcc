@@ -1,7 +1,7 @@
 import pytest
 from sqlalchemy import select
 
-from app import questionario_v1
+from app import questionario_v2
 from app.models import Participacao, Pergunta, Resposta, Usuario
 from app.seed import carregar
 
@@ -79,9 +79,9 @@ def test_rotas_exigem_login(client):
     assert client.post("/api/questionario/concluir").status_code == 401
 
 
-def test_estrutura_do_v1(estrutura):
+def test_estrutura_do_v2(estrutura):
     assert list(estrutura)[:3] == ["0.1", "0.2", "1.1"]
-    assert len(estrutura) == len(questionario_v1.PERGUNTAS)
+    assert len(estrutura) == len(questionario_v2.PERGUNTAS)
     assert [s["codigo"] for s in estrutura["3"]["subitens"]][-1] == "3.10"
     assert len(estrutura["6.1"]["opcoes"]) == 5
     assert estrutura["2.7"]["condicao"] == {"pergunta": "1.2", "alguma_opcao": ["ide_agente", "agente_terminal"]}
@@ -95,10 +95,10 @@ def test_estrutura_do_v1(estrutura):
 
 
 def test_contagem_de_respostas_bate_com_o_documento(estrutura):
-    """questionario_v1.md: 51 perguntas e 66 respostas (contando subitens e o filtro, sem TCLE e 6.A)."""
+    """questionario_v2.md: 52 perguntas e 67 respostas (contando subitens e o filtro, sem TCLE e 6.A)."""
     fora = {"0.1", "6.A"}
     respostas = sum(len(p["subitens"]) or 1 for c, p in estrutura.items() if c not in fora)
-    assert respostas == 66
+    assert respostas == 67
 
 
 def test_fluxo_completo(client, auth, estrutura, db):
@@ -188,6 +188,33 @@ def test_pergunta_condicional_e_opcoes_de(client, auth, estrutura, db):
     assert r.status_code == 200, r.json()
 
 
+def test_anos_na_graduacao_so_para_estudantes_de_graduacao(client, auth, estrutura, db):
+    """7.6 (v2) só aparece para quem marcou "Estudante de graduação" ou "Estudante e profissional" no 1.1."""
+    assert estrutura["7.6"]["condicao"] == {"pergunta": "1.1", "alguma_opcao": ["graduacao", "estudante_profissional"]}
+    assert len(estrutura["7.6"]["opcoes"]) == 6
+
+    # Profissional: o 7.6 não se aplica e não é exigido para concluir
+    headers = auth()
+    client.post("/api/questionario/iniciar", headers=headers)
+    profissional = {"pergunta_id": estrutura["1.1"]["id"], "opcao_id": por_codigo(estrutura, "1.1", "profissional")}
+    r = client.put("/api/questionario/respostas", headers=headers, json={"respostas": [profissional, resposta_padrao(estrutura, "7.6")]})
+    assert r.status_code == 422 and "7.6" in r.json()["detail"]
+
+    envio = responder_tudo(estrutura, exceto=("1.1", "7.6"))
+    envio["respostas"].append(profissional)
+    assert client.put("/api/questionario/respostas", headers=headers, json=envio).status_code == 200
+    assert client.post("/api/questionario/concluir", headers=headers).json()["status"] == "concluida"
+
+    # Estudante e profissional: o 7.6 passa a ser obrigatório
+    headers = auth(cpf="111.444.777-35", email="outra@exemplo.com")
+    client.post("/api/questionario/iniciar", headers=headers)
+    envio = responder_tudo(estrutura, exceto=("1.1", "7.6"))
+    envio["respostas"].append({"pergunta_id": estrutura["1.1"]["id"], "opcao_id": por_codigo(estrutura, "1.1", "estudante_profissional")})
+    assert client.put("/api/questionario/respostas", headers=headers, json=envio).status_code == 200
+    r = client.post("/api/questionario/concluir", headers=headers)
+    assert r.status_code == 422 and "7.6" in str(r.json()["detail"])
+
+
 @pytest.mark.parametrize(
     "montar, trecho",
     [
@@ -261,7 +288,7 @@ def test_pergunta_desativada_nao_aparece(client, auth, questionario, db):
 
 
 def test_seed_e_idempotente(db):
-    assert carregar(db) == (len(questionario_v1.MODULOS), len(questionario_v1.PERGUNTAS))
+    assert carregar(db) == (len(questionario_v2.MODULOS), len(questionario_v2.PERGUNTAS))
     assert carregar(db) == (0, 0)
 
 
@@ -309,7 +336,7 @@ def test_seed_atualiza_o_texto_do_termo(db, questionario):
     """A carga não mexe em perguntas existentes, exceto no texto do TCLE (que não é dado de análise)."""
     from app.seed import carregar
 
-    termo = db.scalar(select(Pergunta).where(Pergunta.codigo == questionario_v1.CODIGO_TERMO))
+    termo = db.scalar(select(Pergunta).where(Pergunta.codigo == questionario_v2.CODIGO_TERMO))
     outra = db.scalar(select(Pergunta).where(Pergunta.codigo == "1.2"))
     termo.instrucao, outra.instrucao = "texto antigo", "instrução antiga"
     db.commit()
@@ -317,7 +344,7 @@ def test_seed_atualiza_o_texto_do_termo(db, questionario):
     carregar(db)
 
     db.refresh(termo), db.refresh(outra)
-    assert termo.instrucao == questionario_v1.TERMO
+    assert termo.instrucao == questionario_v2.TERMO
     assert outra.instrucao == "instrução antiga"
 
 
