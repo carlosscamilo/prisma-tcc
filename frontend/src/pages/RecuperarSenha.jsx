@@ -56,7 +56,8 @@ function RecuperarSenha() {
               </AvisoSucesso>
               <p className="text-sm text-slate-500">
                 Abra o e-mail e clique no link para criar uma nova senha. Ele vale por 30 minutos e
-                pode ser usado uma única vez. Não chegou? Confira a caixa de spam.
+                pode ser usado uma única vez. Não chegou?{' '}
+                <strong className="font-semibold text-slate-700">Confira a caixa de spam.</strong>
               </p>
             </div>
           ) : (
