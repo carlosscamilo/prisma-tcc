@@ -59,7 +59,7 @@ Essa variável entra no build. Se mudar, faça um novo deploy do Site.
 
 ### O que acontece a cada deploy
 
-- **API:** antes de entrar no ar, roda `python -m app.implantar`, que aplica as migrações do Alembic e carrega o questionário. As duas etapas podem rodar de novo sem duplicar nada. Depois sobe com `uvicorn`, e o Railway só troca a versão quando `/api/health` responde.
+- **API:** ao iniciar, roda `python -m app.implantar`, que aplica as migrações do Alembic e carrega o questionário, e só depois sobe o `uvicorn`. As duas etapas podem rodar de novo sem duplicar nada. O Railway só troca a versão quando `/api/health` responde.
 - **Site:** roda `npm run build` e serve a pasta `dist/` com `npm start`. Qualquer rota (por exemplo `/inicio` ou o link de redefinir senha) devolve o `index.html`.
 - Um `git push` na branch `main` faz o deploy dos dois serviços.
 

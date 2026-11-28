@@ -2,8 +2,10 @@
 # "Config file path" para /backend/railway.toml e "Root Directory" para /backend.
 
 [deploy]
-# Antes de cada versão entrar no ar: migrações do Alembic + carga do questionário
-preDeployCommand = ["python -m app.implantar"]
-startCommand = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+# Ao iniciar: migrações do Alembic + carga do questionário, e só depois o servidor.
+# Fica no comando de início (e não no pre-deploy) para o banco nunca ficar sem tabelas.
+# As duas etapas podem rodar de novo sem duplicar nada.
+startCommand = "sh -c 'python -m app.implantar && exec uvicorn app.main:app --host 0.0.0.0 --port $PORT'"
 healthcheckPath = "/api/health"
+healthcheckTimeout = 120
 restartPolicyType = "ON_FAILURE"

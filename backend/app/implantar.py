@@ -1,6 +1,6 @@
 """Prepara o banco a cada implantação: aplica as migrações e carrega o questionário.
 
-Uso: python -m app.implantar (é o comando de pré-implantação do Railway, em railway.toml).
+Uso: python -m app.implantar. No Railway, roda a cada início da API, antes do servidor (railway.toml).
 As duas etapas podem rodar quantas vezes for preciso: o Alembic só aplica o que falta, e a
 carga não duplica nem altera perguntas existentes (só sincroniza o termo e a obrigatoriedade).
 """
