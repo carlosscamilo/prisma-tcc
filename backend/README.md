@@ -105,21 +105,36 @@ Os testes usam SQLite em memória, então não precisam do PostgreSQL rodando.
 
 ## Questionário
 
-As perguntas ficam em `app/questionario_v2.py` (transcrição de `trabalho escrito/questionario_v2.md`)
+As perguntas ficam em `app/questionario_v3.py` (transcrição de `trabalho escrito/questionario_v3.md`)
 e são gravadas no banco por `app/seed.py`. Estrutura:
 
 - `modulos`: blocos 0 a 7;
 - `escalas` + `opcoes`: escalas reutilizadas (concordância, frequência...); uma opção pertence a
   uma escala **ou** a uma pergunta;
-- `perguntas`: `codigo` igual ao do documento (`2.4`, `6.A`), `tipo` (`unica`, `multipla`,
-  `matriz`, `aberta`), `condicao` (2.7), `opcoes_de` (1.3 ← 1.2), `grupo_aleatorio` (5.1–5.4),
+- `perguntas`: `codigo` igual ao do documento (`2.5`, `6.A`), `tipo` (`unica`, `multipla`,
+  `matriz`, `aberta`), `condicao` (2.5 ← 1.2, 7.6 ← 1.1), `opcoes_de` (1.3 ← 1.2), `grupo_aleatorio` (5.1–5.3),
   `valor_esperado` (checagem de atenção);
-- `subitens`: linhas das matrizes, com o código da variável (`2.4a`, `3.1`).
+- `subitens`: linhas das matrizes, com o código da variável (`2.5a`, `3.1`).
 
 Respostas em formato longo, uma linha por valor: `respostas(participacao_id, pergunta_id,
 subitem_id, opcao_id, valor, texto)`. Múltipla escolha gera uma linha por opção marcada; matriz,
 uma por subitem; `valor` é a cópia do número da opção (`NULL` em "Não sei", "Não faço essa tarefa").
 `participacoes` guarda status, tempo, `atencao_ok` e a ordem sorteada.
+
+### Trocar a versão do questionário
+
+A carga normal (`app.seed`, também rodada a cada deploy) só acrescenta perguntas novas. Se o banco
+tiver outra versão (um código que saiu ou com outro enunciado), ela para com `VersaoDiferente` em
+vez de misturar as duas. Para trocar de versão, use o recarregamento, que **apaga as participações e
+respostas** (elas apontam para as perguntas antigas) e libera as contas para responder de novo:
+
+```powershell
+.\.venv\Scripts\python -m app.recarregar_questionario             # só mostra o que faria
+.\.venv\Scripts\python -m app.recarregar_questionario --confirmar  # apaga e recarrega
+```
+
+Só serve antes da coleta. Depois que ela começar, mudanças nas perguntas precisam de outro caminho
+(por exemplo, desativar com `ativa=False` e acrescentar com códigos novos).
 
 ### Anonimato
 

@@ -17,7 +17,7 @@ Ferramentas de inteligência artificial (IA) passaram a escrever, corrigir e exp
 Estudantes de cursos de computação e profissionais de software, com 18 anos ou mais, que já usaram alguma ferramenta de IA para escrever ou alterar código.
 
 ## Como é a participação
-Você vai responder a um questionário online, uma única vez. São perguntas de múltipla escolha sobre como você usa IA para programar, o que delega a ela, como se sente programando sem IA, o que mudou desde que começou a usar e quanto confia na ferramenta, além de algumas perguntas sobre sua experiência. Há também duas perguntas abertas, em que você responde com suas palavras. O preenchimento leva cerca de 15 minutos. Não existem respostas certas ou erradas: o que interessa é a sua experiência real.
+Você vai responder a um questionário online, uma única vez. São perguntas de múltipla escolha sobre como você usa IA para programar, o que delega a ela, como se sente programando sem IA, o que mudou desde que começou a usar e quanto confia na ferramenta, além de algumas perguntas sobre sua experiência. Há também uma pergunta aberta, em que você responde com suas palavras. O preenchimento leva cerca de 10 minutos. Não existem respostas certas ou erradas: o que interessa é a sua experiência real.
 
 Enquanto você responde, as respostas ficam guardadas apenas neste navegador. Elas só são enviadas quando você clica em "Finalizar".
 
@@ -26,7 +26,7 @@ Para acessar o questionário, você criou uma conta com nome, CPF e e-mail. Esse
 
 Suas respostas são gravadas separadas da sua conta. Ao finalizar, o sistema apaga a ligação entre a conta e as respostas e guarda apenas a informação de que você já participou. A partir desse momento, nem o pesquisador consegue saber quais respostas são suas.
 
-Os resultados serão apresentados somente de forma agregada, como porcentagens e médias. Trechos das respostas abertas podem ser citados no trabalho sem nada que identifique quem os escreveu; por isso, evite escrever nelas seu nome, o nome da sua empresa ou de colegas.
+Os resultados serão apresentados somente de forma agregada, como porcentagens e médias. Trechos da resposta aberta podem ser citados no trabalho sem nada que identifique quem os escreveu; por isso, evite escrever nela seu nome, o nome da sua empresa ou de colegas.
 
 Somente o pesquisador e o orientador têm acesso aos dados, que são tratados conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). As respostas anônimas poderão ser guardadas por tempo indeterminado; como não identificam ninguém, isso não expõe você. Os dados da conta serão apagados [prazo a confirmar, ex.: depois do envio do resultado da pesquisa].
 

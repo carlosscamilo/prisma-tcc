@@ -61,7 +61,7 @@ Quem não está logado e abre uma tela restrita vai para o login. Se a sessão e
 - **Questionário:**
   - As perguntas vêm da API.
   - O frontend aplica as condições (a 2.7 depende da 1.2), monta as opções da 1.3 a partir das marcadas na 1.2, usa a ordem sorteada do bloco 5 e troca `[ferramenta]` pela ferramenta escolhida.
-  - O progresso fica no `localStorage`, na chave `prisma:questionario:v2:<id do usuário>`, e só é enviado ao clicar em "Finalizar".
+  - O progresso fica no `localStorage`, na chave `prisma:questionario:v3:<id do usuário>`, e só é enviado ao clicar em "Finalizar".
 - **Termo de consentimento:** o diálogo aparece toda vez que a pessoa abre o questionário. A caixa de aceite só é liberada depois de rolar o termo até o fim. O início da participação é registrado no primeiro aceite.
 - **Documentos no rodapé:**
   - "Termos de Uso" abre o termo, carregado da API.

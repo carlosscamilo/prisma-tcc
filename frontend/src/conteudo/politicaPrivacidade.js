@@ -25,7 +25,7 @@ As respostas são gravadas separadas da conta. Ao finalizar, o sistema apaga a l
 
 Junto com as respostas ficam o horário de início e de fim, o tempo de resposta e a ordem em que algumas perguntas apareceram. Esses dados também ficam sem ligação com a conta.
 
-Os resultados são apresentados só de forma agregada, como porcentagens e médias. Trechos das respostas abertas podem ser citados no trabalho, sem nada que identifique quem os escreveu.
+Os resultados são apresentados só de forma agregada, como porcentagens e médias. Trechos da resposta aberta podem ser citados no trabalho, sem nada que identifique quem os escreveu.
 
 ## O que fica no seu navegador
 O Prisma guarda no seu navegador apenas:

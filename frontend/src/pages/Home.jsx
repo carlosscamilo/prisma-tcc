@@ -19,8 +19,8 @@ const avisos = [
   },
   {
     icone: Clock,
-    curto: '15 minutos',
-    titulo: 'Tempo Estimado: 15 minutos',
+    curto: '10 minutos',
+    titulo: 'Tempo Estimado: 10 minutos',
     descricao: 'Questões objetivas sobre a sua experiência.',
   },
   {

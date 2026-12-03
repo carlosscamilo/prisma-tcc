@@ -70,6 +70,22 @@ Essa variável entra no build. Se mudar, faça um novo deploy do Site.
 3. "Esqueci a senha" envia o e-mail e o link abre a tela de nova senha.
 4. Peça a recuperação 11 vezes seguidas: a 11ª deve dar "Muitos pedidos". Se der já na primeira tentativa de outra pessoa, o `CABECALHO_IP_REAL` não está funcionando. Confira nos logs da API se o cabeçalho `X-Real-IP` chega.
 
+## Trocar a versão do questionário
+
+A carga a cada deploy só acrescenta perguntas novas. Se a versão nova tirar ou renumerar perguntas (como a v3), o deploy da API falha com `VersaoDiferente` e o Railway mantém a versão anterior no ar. Recarregue o banco **antes** do push:
+
+1. No serviço Postgres, em *Variables*, copie a `DATABASE_PUBLIC_URL`.
+2. Na pasta `backend`, no PowerShell:
+   ```powershell
+   $env:DATABASE_URL = "<DATABASE_PUBLIC_URL copiada>"
+   .\.venv\Scripts\python -m app.recarregar_questionario             # confira o banco e o que será apagado
+   .\.venv\Scripts\python -m app.recarregar_questionario --confirmar  # apaga participações e recarrega
+   Remove-Item Env:DATABASE_URL
+   ```
+3. Faça o push. O deploy encontra o banco já na versão nova e sobe normalmente.
+
+O recarregamento apaga todas as participações e respostas. Use só antes de a coleta começar.
+
 ## Custos e dados
 
 - O Railway não tem plano gratuito permanente: há um crédito de teste, e depois o plano Hobby custa cerca de US$ 5 por mês (confira o preço atual no site).

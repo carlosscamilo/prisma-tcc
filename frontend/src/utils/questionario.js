@@ -159,7 +159,7 @@ export function trocarFerramenta(texto, ferramenta) {
 // ---------- Progresso guardado no navegador (até o envio final) ----------
 
 function chaveProgresso(usuarioId) {
-  return `prisma:questionario:v2:${usuarioId}`
+  return `prisma:questionario:v3:${usuarioId}`
 }
 
 export function carregarProgresso(usuarioId) {

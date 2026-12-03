@@ -1,7 +1,7 @@
 import pytest
 from sqlalchemy import select
 
-from app import questionario_v2
+from app import questionario_v3
 from app.models import Participacao, Pergunta, Resposta, Usuario
 from app.seed import carregar
 
@@ -62,7 +62,7 @@ def resposta_padrao(perguntas, codigo):
 def responder_tudo(perguntas, exceto=()):
     respostas = []
     for codigo in perguntas:
-        if codigo in exceto or codigo == "2.7":  # 2.7 depende do 1.2
+        if codigo in exceto or codigo == "2.5":  # 2.5 depende do 1.2
             continue
         respostas.append(resposta_padrao(perguntas, codigo))
     # 1.2: autocompletar (sem agente)  /  6.A: "Concordo" (valor 4 = 4ª opção)
@@ -81,10 +81,10 @@ def test_rotas_exigem_login(client):
 
 def test_estrutura_do_v2(estrutura):
     assert list(estrutura)[:3] == ["0.1", "0.2", "1.1"]
-    assert len(estrutura) == len(questionario_v2.PERGUNTAS)
+    assert len(estrutura) == len(questionario_v3.PERGUNTAS)
     assert [s["codigo"] for s in estrutura["3"]["subitens"]][-1] == "3.10"
     assert len(estrutura["6.1"]["opcoes"]) == 5
-    assert estrutura["2.7"]["condicao"] == {"pergunta": "1.2", "alguma_opcao": ["ide_agente", "agente_terminal"]}
+    assert estrutura["2.5"]["condicao"] == {"pergunta": "1.2", "alguma_opcao": ["ide_agente", "agente_terminal"]}
     assert estrutura["1.3"]["opcoes_de_id"] == estrutura["1.2"]["id"]
     # o gabarito da checagem de atenção e os valores numéricos não saem da API
     assert "valor_esperado" not in estrutura["6.A"]
@@ -95,10 +95,10 @@ def test_estrutura_do_v2(estrutura):
 
 
 def test_contagem_de_respostas_bate_com_o_documento(estrutura):
-    """questionario_v2.md: 52 perguntas e 67 respostas (contando subitens e o filtro, sem TCLE e 6.A)."""
+    """questionario_v3.md: 40 perguntas e 48 respostas (contando subitens e o filtro, sem TCLE e 6.A)."""
     fora = {"0.1", "6.A"}
     respostas = sum(len(p["subitens"]) or 1 for c, p in estrutura.items() if c not in fora)
-    assert respostas == 67
+    assert respostas == 48
 
 
 def test_fluxo_completo(client, auth, estrutura, db):
@@ -107,7 +107,7 @@ def test_fluxo_completo(client, auth, estrutura, db):
 
     iniciada = client.post("/api/questionario/iniciar", headers=headers).json()
     assert iniciada["status"] == "em_andamento"
-    assert sorted(iniciada["ordem_aleatoria"]["bloco5"]) == ["5.1", "5.2", "5.3", "5.4"]
+    assert sorted(iniciada["ordem_aleatoria"]["bloco5"]) == ["5.1", "5.2", "5.3"]
 
     salvar = client.put("/api/questionario/respostas", headers=headers, json=responder_tudo(estrutura))
     assert salvar.status_code == 200, salvar.json()
@@ -165,7 +165,7 @@ def test_tcle_recusado_ou_filtro_encerra(client, auth, estrutura, db, codigo, po
 def test_pergunta_condicional_e_opcoes_de(client, auth, estrutura, db):
     headers = auth()
     client.post("/api/questionario/iniciar", headers=headers)
-    p12, p13, p27 = estrutura["1.2"], estrutura["1.3"], estrutura["2.7"]
+    p12, p13, p25 = estrutura["1.2"], estrutura["1.3"], estrutura["2.5"]
     autocompletar = por_codigo(estrutura, "1.2", "autocompletar")
     ide = por_codigo(estrutura, "1.2", "ide_agente")
     conversa = por_codigo(estrutura, "1.2", "conversa")
@@ -173,9 +173,9 @@ def test_pergunta_condicional_e_opcoes_de(client, auth, estrutura, db):
     def put(*respostas):
         return client.put("/api/questionario/respostas", headers=headers, json={"respostas": list(respostas)})
 
-    # sem agente no 1.2, o 2.7 não se aplica
-    r = put({"pergunta_id": p12["id"], "opcoes": [autocompletar]}, resposta_padrao(estrutura, "2.7"))
-    assert r.status_code == 422 and "2.7" in r.json()["detail"]
+    # sem agente no 1.2, o 2.5 não se aplica
+    r = put({"pergunta_id": p12["id"], "opcoes": [autocompletar]}, resposta_padrao(estrutura, "2.5"))
+    assert r.status_code == 422 and "2.5" in r.json()["detail"]
 
     # 1.3 só aceita o que foi marcado no 1.2 (mesmo enviado junto)
     r = put({"pergunta_id": p12["id"], "opcoes": [ide]}, {"pergunta_id": p13["id"], "opcao_id": conversa})
@@ -183,7 +183,7 @@ def test_pergunta_condicional_e_opcoes_de(client, auth, estrutura, db):
     r = put(
         {"pergunta_id": p12["id"], "opcoes": [ide, conversa]},
         {"pergunta_id": p13["id"], "opcao_id": ide},
-        {"pergunta_id": p27["id"], "itens": [{"subitem_id": s["id"], "opcao_id": opcao(estrutura, "2.7")} for s in p27["subitens"]]},
+        {"pergunta_id": p25["id"], "itens": [{"subitem_id": s["id"], "opcao_id": opcao(estrutura, "2.5")} for s in p25["subitens"]]},
     )
     assert r.status_code == 200, r.json()
 
@@ -222,12 +222,12 @@ def test_anos_na_graduacao_so_para_estudantes_de_graduacao(client, auth, estrutu
         (lambda e: {"pergunta_id": e["1.2"]["id"], "opcoes": [por_codigo(e, "1.2", "outra")]}, "Outra"),
         # "Nenhuma dessas" junto com outra opção
         (
-            lambda e: {"pergunta_id": e["4.6"]["id"], "opcoes": [por_codigo(e, "4.6", "projetar"), por_codigo(e, "4.6", "nenhuma")]},
+            lambda e: {"pergunta_id": e["4.5"]["id"], "opcoes": [por_codigo(e, "4.5", "projetar"), por_codigo(e, "4.5", "nenhuma")]},
             "Nenhuma dessas",
         ),
         # matriz incompleta
         (
-            lambda e: {"pergunta_id": e["2.4"]["id"], "itens": [{"subitem_id": e["2.4"]["subitens"][0]["id"], "opcao_id": opcao(e, "2.4")}]},
+            lambda e: {"pergunta_id": e["4.2"]["id"], "itens": [{"subitem_id": e["4.2"]["subitens"][0]["id"], "opcao_id": opcao(e, "4.2")}]},
             "todas as linhas",
         ),
         # opção de outra pergunta
@@ -279,16 +279,16 @@ def test_participacoes_sao_por_usuario(client, auth, estrutura):
 
 
 def test_pergunta_desativada_nao_aparece(client, auth, questionario, db):
-    pergunta = db.scalar(select(Pergunta).where(Pergunta.codigo == "6.10"))
+    pergunta = db.scalar(select(Pergunta).where(Pergunta.codigo == "6.3"))
     pergunta.ativa = False
     db.commit()
 
     corpo = client.get("/api/questionario", headers=auth()).json()
-    assert "6.10" not in [p["codigo"] for p in corpo["perguntas"]]
+    assert "6.3" not in [p["codigo"] for p in corpo["perguntas"]]
 
 
 def test_seed_e_idempotente(db):
-    assert carregar(db) == (len(questionario_v2.MODULOS), len(questionario_v2.PERGUNTAS))
+    assert carregar(db) == (len(questionario_v3.MODULOS), len(questionario_v3.PERGUNTAS))
     assert carregar(db) == (0, 0)
 
 
@@ -336,7 +336,7 @@ def test_seed_atualiza_o_texto_do_termo(db, questionario):
     """A carga não mexe em perguntas existentes, exceto no texto do TCLE (que não é dado de análise)."""
     from app.seed import carregar
 
-    termo = db.scalar(select(Pergunta).where(Pergunta.codigo == questionario_v2.CODIGO_TERMO))
+    termo = db.scalar(select(Pergunta).where(Pergunta.codigo == questionario_v3.CODIGO_TERMO))
     outra = db.scalar(select(Pergunta).where(Pergunta.codigo == "1.2"))
     termo.instrucao, outra.instrucao = "texto antigo", "instrução antiga"
     db.commit()
@@ -344,30 +344,30 @@ def test_seed_atualiza_o_texto_do_termo(db, questionario):
     carregar(db)
 
     db.refresh(termo), db.refresh(outra)
-    assert termo.instrucao == questionario_v2.TERMO
+    assert termo.instrucao == questionario_v3.TERMO
     assert outra.instrucao == "instrução antiga"
 
 
 def test_abertas_sao_obrigatorias(client, auth, estrutura):
     abertas = [c for c, p in estrutura.items() if p["tipo"] == "aberta"]
-    assert abertas == ["4.7", "5.5"]
+    assert abertas == ["5.4"]
     assert all(estrutura[c]["obrigatoria"] for c in abertas)
 
     headers = auth()
     client.post("/api/questionario/iniciar", headers=headers)
     envio = responder_tudo(estrutura)
     for r in envio["respostas"]:
-        if r["pergunta_id"] == estrutura["5.5"]["id"]:
+        if r["pergunta_id"] == estrutura["5.4"]["id"]:
             r["texto"] = "   "
     resposta = client.put("/api/questionario/respostas", json=envio, headers=headers)
     assert resposta.status_code == 422
-    assert "5.5" in resposta.text
+    assert "5.4" in resposta.text
 
 
 def test_seed_atualiza_a_obrigatoriedade(db, questionario):
     from app.seed import carregar
 
-    aberta = db.scalar(select(Pergunta).where(Pergunta.codigo == "5.5"))
+    aberta = db.scalar(select(Pergunta).where(Pergunta.codigo == "5.4"))
     aberta.obrigatoria = False
     db.commit()
 
@@ -375,3 +375,46 @@ def test_seed_atualiza_a_obrigatoriedade(db, questionario):
 
     db.refresh(aberta)
     assert aberta.obrigatoria is True
+
+
+def test_carga_nao_mistura_versoes(db):
+    """Banco com outra versão (código que saiu ou enunciado diferente): a carga para sem alterar nada."""
+    from app.seed import VersaoDiferente, carregar
+
+    antiga = [dict(p) for p in questionario_v3.PERGUNTAS] + [
+        {"codigo": "6.10", "modulo": 6, "tipo": "aberta", "enunciado": "Pergunta que saiu."}
+    ]
+    carregar(db, perguntas=antiga)
+    with pytest.raises(VersaoDiferente, match="6.10 não existe mais"):
+        carregar(db)
+
+    db.rollback()
+    pergunta = db.scalar(select(Pergunta).where(Pergunta.codigo == "6.10"))
+    db.delete(pergunta)
+    outra = db.scalar(select(Pergunta).where(Pergunta.codigo == "2.3"))
+    outra.enunciado = "Enunciado da versão anterior"
+    db.commit()
+    with pytest.raises(VersaoDiferente, match="2.3 mudou de enunciado"):
+        carregar(db)
+
+
+def test_recarregar_troca_a_versao_e_apaga_participacoes(client, auth, estrutura, db):
+    from app.models import Participacao, Usuario
+    from app.seed import apagar_questionario, carregar, divergencias
+
+    headers = auth()
+    client.post("/api/questionario/iniciar", headers=headers)
+    client.put("/api/questionario/respostas", headers=headers, json=responder_tudo(estrutura))
+    assert client.post("/api/questionario/concluir", headers=headers).json()["status"] == "concluida"
+
+    # simula um banco com a versão anterior
+    db.scalar(select(Pergunta).where(Pergunta.codigo == "2.3")).enunciado = "Enunciado antigo"
+    db.commit()
+    assert divergencias(db, questionario_v3.PERGUNTAS) == ["2.3 mudou de enunciado"]
+
+    assert apagar_questionario(db) == 1
+    assert carregar(db) == (len(questionario_v3.MODULOS), len(questionario_v3.PERGUNTAS))
+    assert divergencias(db, questionario_v3.PERGUNTAS) == []
+    assert db.scalar(select(Participacao)) is None
+    assert db.scalar(select(Usuario)).respondeu is False  # a conta fica e pode responder de novo
+    assert client.get("/api/questionario/participacao", headers=headers).json()["status"] == "nao_iniciada"

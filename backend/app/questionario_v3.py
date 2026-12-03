@@ -1,11 +1,13 @@
-"""Questionário v2 (trabalho escrito/questionario_v2.md) em forma de dados, para a carga no banco.
+"""Questionário v3 (trabalho escrito/questionario_v3.md) em forma de dados, para a carga no banco.
 
-Muda em relação à v1: novo item 7.6 (anos na graduação), só para estudantes de graduação.
+Versão enxugada: saíram 12 perguntas da v2 e as que ficaram foram renumeradas (lista no fim do
+documento). Como os códigos mudaram de sentido, trocar de versão exige recarregar o questionário
+(app/recarregar_questionario.py), e não só a carga normal.
 
 Tipos de pergunta:
 - "unica":    escolhe uma opção (da própria pergunta ou de uma escala compartilhada);
 - "multipla": marca uma ou mais opções;
-- "matriz":   vários subitens respondidos com a mesma escala (ex.: 2.4 a–e, bloco 3);
+- "matriz":   vários subitens respondidos com a mesma escala (ex.: 2.5 a–d, bloco 3);
 - "aberta":   texto livre.
 
 Opções: string simples, ou dict com
@@ -19,10 +21,10 @@ Opções: string simples, ou dict com
 
 Campos especiais de pergunta:
 - "opcoes_de":       as opções são as que a pessoa marcou em outra pergunta (1.3 ← 1.2);
-- "condicao":        só aparece se a condição for atendida (2.7 ← 1.2; 7.6 ← 1.1);
-- "grupo_aleatorio": perguntas do mesmo grupo aparecem em ordem sorteada por participante (5.1–5.4);
+- "condicao":        só aparece se a condição for atendida (2.5 ← 1.2; 7.6 ← 1.1);
+- "grupo_aleatorio": perguntas do mesmo grupo aparecem em ordem sorteada por participante (5.1–5.3);
 - "valor_esperado":  checagem de atenção (6.A); nunca é enviado ao frontend;
-- "obrigatoria":     padrão True (todas são obrigatórias, inclusive as abertas).
+- "obrigatoria":     padrão True (todas são obrigatórias, inclusive a aberta).
 
 O texto [ferramenta] nos enunciados é trocado pelo frontend pela ferramenta escolhida no 1.3.
 """
@@ -45,7 +47,7 @@ Ferramentas de inteligência artificial (IA) passaram a escrever, corrigir e exp
 Estudantes de cursos de computação e profissionais de software, com 18 anos ou mais, que já usaram alguma ferramenta de IA para escrever ou alterar código.
 
 ## Como é a participação
-Você vai responder a um questionário online, uma única vez. São perguntas de múltipla escolha sobre como você usa IA para programar, o que delega a ela, como se sente programando sem IA, o que mudou desde que começou a usar e quanto confia na ferramenta, além de algumas perguntas sobre sua experiência. Há também duas perguntas abertas, em que você responde com suas palavras. O preenchimento leva cerca de 15 minutos. Não existem respostas certas ou erradas: o que interessa é a sua experiência real.
+Você vai responder a um questionário online, uma única vez. São perguntas de múltipla escolha sobre como você usa IA para programar, o que delega a ela, como se sente programando sem IA, o que mudou desde que começou a usar e quanto confia na ferramenta, além de algumas perguntas sobre sua experiência. Há também uma pergunta aberta, em que você responde com suas palavras. O preenchimento leva cerca de 10 minutos. Não existem respostas certas ou erradas: o que interessa é a sua experiência real.
 
 Enquanto você responde, as respostas ficam guardadas apenas neste navegador. Elas só são enviadas quando você clica em "Finalizar".
 
@@ -54,7 +56,7 @@ Para acessar o questionário, você criou uma conta com nome, CPF e e-mail. Esse
 
 Suas respostas são gravadas separadas da sua conta. Ao finalizar, o sistema apaga a ligação entre a conta e as respostas e guarda apenas a informação de que você já participou. A partir desse momento, nem o pesquisador consegue saber quais respostas são suas.
 
-Os resultados serão apresentados somente de forma agregada, como porcentagens e médias. Trechos das respostas abertas podem ser citados no trabalho sem nada que identifique quem os escreveu; por isso, evite escrever nelas seu nome, o nome da sua empresa ou de colegas.
+Os resultados serão apresentados somente de forma agregada, como porcentagens e médias. Trechos da resposta aberta podem ser citados no trabalho sem nada que identifique quem os escreveu; por isso, evite escrever nela seu nome, o nome da sua empresa ou de colegas.
 
 Somente o pesquisador e o orientador têm acesso aos dados, que são tratados conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). As respostas anônimas poderão ser guardadas por tempo indeterminado; como não identificam ninguém, isso não expõe você. Os dados da conta serão apagados [prazo a confirmar, ex.: depois do envio do resultado da pesquisa].
 
@@ -102,7 +104,6 @@ ESCALAS = {
         "Aumentou um pouco",
         "Aumentou muito",
     ],
-    "quem_faz": ["Só eu", "Mais eu que a IA", "Dividido", "Mais a IA que eu", "Só a IA"],
     "delegacao_tarefa": [
         {"rotulo": "Não faço essa tarefa", "valor": None, "codigo": "nao_faco"},
         "Faço sem IA",
@@ -110,13 +111,6 @@ ESCALAS = {
         "Divido com a IA",
         "A IA faz, eu reviso",
         "A IA faz, eu não reviso",
-    ],
-    "atribuicao": [
-        "Totalmente minha",
-        "Mais minha que da IA",
-        "Igualmente minha e da IA",
-        "Mais da IA que minha",
-        "Totalmente da IA",
     ],
 }
 
@@ -249,71 +243,44 @@ PERGUNTAS = [
         "codigo": "2.3",
         "modulo": 2,
         "tipo": "unica",
-        "enunciado": "Em média, que parte do código gerado pela IA você mantém sem reescrever?",
-        "opcoes": [
-            {"rotulo": "0%", "valor": 0},
-            {"rotulo": "25%", "valor": 25},
-            {"rotulo": "50%", "valor": 50},
-            {"rotulo": "75%", "valor": 75},
-            {"rotulo": "100%", "valor": 100},
-        ],
-    },
-    {
-        "codigo": "2.4",
-        "modulo": 2,
-        "tipo": "matriz",
-        "enunciado": "Quando você usa IA numa tarefa de programação, quem costuma fazer cada etapa?",
-        "escala": "quem_faz",
-        "subitens": [
-            ("2.4a", "Entender o código ou o problema"),
-            ("2.4b", "Planejar a solução"),
-            ("2.4c", "Escrever o código"),
-            ("2.4d", "Depurar"),
-            ("2.4e", "Verificar se o resultado está correto"),
-        ],
-    },
-    {
-        "codigo": "2.5",
-        "modulo": 2,
-        "tipo": "unica",
         "enunciado": "Com que frequência você pede à IA para resolver antes de tentar entender o problema por conta própria?",
         "escala": "frequencia",
     },
     {
-        "codigo": "2.6",
+        "codigo": "2.4",
         "modulo": 2,
         "tipo": "unica",
         "enunciado": "Quando a tarefa envolve um código ou uma tecnologia que você não conhece, você delega à IA...",
         "opcoes": ["Bem menos", "Menos", "O mesmo", "Mais", "Bem mais"],
     },
     {
-        "codigo": "2.7",
+        "codigo": "2.5",
         "modulo": 2,
         "tipo": "matriz",
         "enunciado": "Quando você usa um agente, com que frequência você:",
         "escala": "frequencia",
         "condicao": {"pergunta": "1.2", "alguma_opcao": ["ide_agente", "agente_terminal"]},
         "subitens": [
-            ("2.7a", 'define restrições explícitas (ex.: "não altere X", "se der erro, pare e me pergunte")'),
-            ("2.7b", "usa arquivos de regras ou de contexto (ex.: AGENTS.md, CLAUDE.md, regras do Cursor)"),
-            ("2.7c", "pede um plano antes da implementação"),
-            ("2.7d", 'deixa o agente decidir ("você decide")'),
+            ("2.5a", 'define restrições explícitas (ex.: "não altere X", "se der erro, pare e me pergunte")'),
+            ("2.5b", "usa arquivos de regras ou de contexto (ex.: AGENTS.md, CLAUDE.md, regras do Cursor)"),
+            ("2.5c", "pede um plano antes da implementação"),
+            ("2.5d", 'deixa o agente decidir ("você decide")'),
         ],
     },
     {
-        "codigo": "2.8",
+        "codigo": "2.6",
         "modulo": 2,
         "tipo": "matriz",
         "enunciado": "Com que frequência você deixa de usar IA numa tarefa porque:",
         "escala": "frequencia",
         "subitens": [
-            ("2.8a", "essa tarefa faz parte do que considero meu trabalho ou meu ofício"),
-            ("2.8b", "sou eu quem responde pelo resultado e não teria como verificar o que a IA fez"),
-            ("2.8c", "meu time, meus professores ou meus colegas veem mal o uso de IA"),
+            ("2.6a", "essa tarefa faz parte do que considero meu trabalho ou meu ofício"),
+            ("2.6b", "sou eu quem responde pelo resultado e não teria como verificar o que a IA fez"),
+            ("2.6c", "meu time, meus professores ou meus colegas veem mal o uso de IA"),
         ],
     },
     {
-        "codigo": "2.9",
+        "codigo": "2.7",
         "modulo": 2,
         "tipo": "unica",
         "enunciado": "Com que frequência você usa IA numa tarefa principalmente porque é esperado que você use "
@@ -378,13 +345,6 @@ PERGUNTAS = [
     {
         "codigo": "4.5",
         "modulo": 4,
-        "tipo": "unica",
-        "enunciado": "Com IA, consigo fazer tarefas de programação que não conseguiria fazer sozinho.",
-        "escala": "concordancia",
-    },
-    {
-        "codigo": "4.6",
-        "modulo": 4,
         "tipo": "multipla",
         "enunciado": "Sem ajuda de IA, quais destas atividades você conseguiria fazer hoje?",
         "instrucao": "Marque todas que se aplicam.",
@@ -395,13 +355,6 @@ PERGUNTAS = [
             {"rotulo": "Resolver um problema consultando só a documentação", "codigo": "documentacao"},
             {"rotulo": "Nenhuma dessas", "codigo": "nenhuma", "valor": None, "exclusiva": True},
         ],
-    },
-    {
-        "codigo": "4.7",
-        "modulo": 4,
-        "tipo": "aberta",
-        "enunciado": "Se você tivesse que parar de usar IA para programar a partir de amanhã, "
-        "o que aconteceria com seu trabalho ou estudo?",
     },
     # ---------- Bloco 5 ----------
     {
@@ -423,20 +376,6 @@ PERGUNTAS = [
     {
         "codigo": "5.3",
         "modulo": 5,
-        "tipo": "matriz",
-        "grupo_aleatorio": "bloco5",
-        "enunciado": "Desde que começou a usar IA, sua habilidade de, **sem ajuda de IA**:",
-        "escala": "mudanca",
-        "subitens": [
-            ("5.3a", "entender código que não escreveu"),
-            ("5.3b", "planejar a solução"),
-            ("5.3c", "escrever código do zero"),
-            ("5.3d", "encontrar e corrigir erros"),
-        ],
-    },
-    {
-        "codigo": "5.4",
-        "modulo": 5,
         "tipo": "unica",
         "grupo_aleatorio": "bloco5",
         "enunciado": "Desde que começou a usar IA, o quanto você sente que aprende com os problemas que resolve "
@@ -444,7 +383,7 @@ PERGUNTAS = [
         "escala": "mudanca",
     },
     {
-        "codigo": "5.5",
+        "codigo": "5.4",
         "modulo": 5,
         "tipo": "aberta",
         "enunciado": "Como seu jeito de programar mudou desde que começou a usar IA? Dê um exemplo concreto.",
@@ -452,27 +391,6 @@ PERGUNTAS = [
     # ---------- Bloco 6 ----------
     {
         "codigo": "6.1",
-        "modulo": 6,
-        "tipo": "unica",
-        "enunciado": "Confio nas respostas da [ferramenta].",
-        "escala": "concordancia",
-    },
-    {
-        "codigo": "6.2",
-        "modulo": 6,
-        "tipo": "unica",
-        "enunciado": "O que a [ferramenta] produz é tão bom quanto o que uma pessoa muito competente produziria.",
-        "escala": "concordancia",
-    },
-    {
-        "codigo": "6.3",
-        "modulo": 6,
-        "tipo": "unica",
-        "enunciado": "Sei o que vai acontecer na próxima vez que eu usar a [ferramenta], porque entendo como ela se comporta.",
-        "escala": "concordancia",
-    },
-    {
-        "codigo": "6.4",
         "modulo": 6,
         "tipo": "unica",
         "enunciado": "Acredito no que a [ferramenta] produz mesmo quando não tenho certeza de que está correto.",
@@ -487,47 +405,18 @@ PERGUNTAS = [
         "valor_esperado": 4,  # "Concordo"
     },
     {
-        "codigo": "6.5",
-        "modulo": 6,
-        "tipo": "unica",
-        "enunciado": "Tenho preferência pessoal por usar a [ferramenta] nas minhas tarefas.",
-        "escala": "concordancia",
-    },
-    {
-        "codigo": "6.6",
+        "codigo": "6.2",
         "modulo": 6,
         "tipo": "unica",
         "enunciado": "De modo geral, confio na [ferramenta].",
         "escala": "concordancia",
     },
     {
-        "codigo": "6.7",
+        "codigo": "6.3",
         "modulo": 6,
         "tipo": "unica",
         "enunciado": "Quão confiante você está na sua capacidade de avaliar o código que a IA produz?",
         "escala": "confianca",
-    },
-    {
-        "codigo": "6.8",
-        "modulo": 6,
-        "tipo": "unica",
-        "enunciado": "Quão confiante você está na capacidade da IA de ajudar a completar tarefas de programação?",
-        "escala": "confianca",
-    },
-    {
-        "codigo": "6.9",
-        "modulo": 6,
-        "tipo": "unica",
-        "enunciado": "Se o código que fiz com a [ferramenta] tiver erros, a responsabilidade seria...",
-        "escala": "atribuicao",
-    },
-    {
-        "codigo": "6.10",
-        "modulo": 6,
-        "tipo": "unica",
-        "enunciado": "O resultado das minhas tarefas de programação feitas com a [ferramenta] se deve "
-        "principalmente a contribuições...",
-        "escala": "atribuicao",
     },
     # ---------- Bloco 7 ----------
     {
