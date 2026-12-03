@@ -23,6 +23,11 @@ class Settings(BaseSettings):
     # limite de pedidos por IP.
     cabecalho_ip_real: str | None = None
 
+    # Troca de versão do questionário no deploy (app/implantar.py). Só age se for igual à versão
+    # do código (ex.: "v3") e o banco tiver outra versão; aí APAGA participações e respostas e
+    # carrega a nova. Apague a variável depois: esquecida, não faz nada (a versão já bate).
+    recarregar_questionario: str | None = None
+
     # E-mail. Com BREVO_API_KEY, a API envia pela API HTTP do Brevo (produção). Sem ela, usa
     # SMTP; os padrões apontam para o Mailpit do docker-compose (desenvolvimento): nada sai da
     # máquina e os e-mails aparecem em http://localhost:8025.

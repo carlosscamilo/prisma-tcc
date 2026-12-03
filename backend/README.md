@@ -133,7 +133,8 @@ respostas** (elas apontam para as perguntas antigas) e libera as contas para res
 .\.venv\Scripts\python -m app.recarregar_questionario --confirmar  # apaga e recarrega
 ```
 
-Só serve antes da coleta. Depois que ela começar, mudanças nas perguntas precisam de outro caminho
+No Railway, sem acesso externo ao banco, a troca é feita no próprio deploy com a variável
+`RECARREGAR_QUESTIONARIO=v3` (veja o [DEPLOY.md](../DEPLOY.md)). Só serve antes da coleta. Depois que ela começar, mudanças nas perguntas precisam de outro caminho
 (por exemplo, desativar com `ativa=False` e acrescentar com códigos novos).
 
 ### Anonimato

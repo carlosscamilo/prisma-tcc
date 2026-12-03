@@ -72,19 +72,16 @@ Essa variável entra no build. Se mudar, faça um novo deploy do Site.
 
 ## Trocar a versão do questionário
 
-A carga a cada deploy só acrescenta perguntas novas. Se a versão nova tirar ou renumerar perguntas (como a v3), o deploy da API falha com `VersaoDiferente` e o Railway mantém a versão anterior no ar. Recarregue o banco **antes** do push:
+A carga a cada deploy só acrescenta perguntas novas. Se a versão nova tirar ou renumerar perguntas (como a v3), a API para com `VersaoDiferente` em vez de misturar as duas versões, e o Railway mantém no ar o deploy anterior.
 
-1. No serviço Postgres, em *Variables*, copie a `DATABASE_PUBLIC_URL`.
-2. Na pasta `backend`, no PowerShell:
-   ```powershell
-   $env:DATABASE_URL = "<DATABASE_PUBLIC_URL copiada>"
-   .\.venv\Scripts\python -m app.recarregar_questionario             # confira o banco e o que será apagado
-   .\.venv\Scripts\python -m app.recarregar_questionario --confirmar  # apaga participações e recarrega
-   Remove-Item Env:DATABASE_URL
-   ```
-3. Faça o push. O deploy encontra o banco já na versão nova e sobe normalmente.
+Para trocar de versão **antes de a coleta começar** (a troca apaga todas as participações e respostas; as contas ficam):
 
-O recarregamento apaga todas as participações e respostas. Use só antes de a coleta começar.
+1. Na API, em *Variables*, crie `RECARREGAR_QUESTIONARIO` com a versão do código, por exemplo `v3` (a constante `VERSAO` de `backend/app/questionario_v3.py`).
+2. Faça o push do código novo, ou o *Redeploy* se ele já estiver no GitHub.
+3. Nos *Deploy Logs* da API, confira a linha `Questionário trocado para v3: ...`.
+4. Apague a variável. Esquecida, ela não faz nada: o banco já está na versão pedida, e um valor diferente da versão do código é ignorado.
+
+Alternativa, com acesso externo ao banco (TCP Proxy do Postgres ligado): na pasta `backend`, com `DATABASE_URL` apontando para a `DATABASE_PUBLIC_URL`, rode `.\.venv\Scripts\python -m app.recarregar_questionario` (simulação) e depois com `--confirmar`.
 
 ## Custos e dados
 

@@ -418,3 +418,42 @@ def test_recarregar_troca_a_versao_e_apaga_participacoes(client, auth, estrutura
     assert db.scalar(select(Participacao)) is None
     assert db.scalar(select(Usuario)).respondeu is False  # a conta fica e pode responder de novo
     assert client.get("/api/questionario/participacao", headers=headers).json()["status"] == "nao_iniciada"
+
+
+@pytest.mark.parametrize("pedido", [None, "v2", "V3 errado"])
+def test_deploy_nao_troca_versao_sem_o_pedido_exato(db, monkeypatch, pedido):
+    """Sem RECARREGAR_QUESTIONARIO igual à versão do código, o deploy para em vez de apagar dados."""
+    from app.config import settings
+    from app.implantar import preparar_questionario
+    from app.seed import VersaoDiferente, carregar
+
+    carregar(db)
+    db.scalar(select(Pergunta).where(Pergunta.codigo == "2.3")).enunciado = "Enunciado antigo"
+    db.commit()
+    monkeypatch.setattr(settings, "recarregar_questionario", pedido)
+    with pytest.raises(VersaoDiferente):
+        preparar_questionario(db)
+
+
+def test_deploy_troca_versao_com_o_pedido(client, auth, estrutura, db, monkeypatch, capsys):
+    from app.config import settings
+    from app.implantar import preparar_questionario
+    from app.models import Participacao
+    from app.seed import divergencias
+
+    headers = auth()
+    client.post("/api/questionario/iniciar", headers=headers)
+    db.scalar(select(Pergunta).where(Pergunta.codigo == "2.3")).enunciado = "Enunciado antigo"
+    db.commit()
+
+    monkeypatch.setattr(settings, "recarregar_questionario", "v3")
+    preparar_questionario(db)
+    assert "1 participação(ões) apagada(s)" in capsys.readouterr().out
+    assert db.scalar(select(Participacao)) is None
+    assert divergencias(db, questionario_v3.PERGUNTAS) == []
+
+    # Variável esquecida: no deploy seguinte, nada é apagado
+    client.post("/api/questionario/iniciar", headers=headers)
+    preparar_questionario(db)
+    assert "nada foi apagado" in capsys.readouterr().out
+    assert db.scalar(select(Participacao)) is not None

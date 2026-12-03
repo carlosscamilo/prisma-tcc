@@ -33,6 +33,10 @@ O texto [ferramenta] nos enunciados é trocado pelo frontend pela ferramenta esc
 # a cópia legível, com as pendências, está em trabalho escrito/tcle_v1.md (manter as duas iguais).
 # Formato: parágrafos separados por linha em branco; "## " no começo da linha vira subtítulo.
 # Os trechos entre colchetes ainda precisam ser preenchidos.
+# Versão deste arquivo. RECARREGAR_QUESTIONARIO precisa ter exatamente este valor para a troca
+# automática de versão no deploy (app/implantar.py).
+VERSAO = "v3"
+
 CODIGO_TERMO = "0.1"
 
 TERMO = """
