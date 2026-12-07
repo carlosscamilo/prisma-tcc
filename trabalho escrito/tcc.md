@@ -184,6 +184,25 @@ Com os 8 artigos da base extraídos (fichas em `matriz_extracao.md`), a lacuna d
 
 **Limitação central do método:** o #196 mostra que profissionais percebem pouca mudança onde dois anos de telemetria mostram mudança clara (p. 9–11). O questionário mede percepção e relato, como já previsto em "Limite da conclusão". O #334 (p. 4) mostra que a frequência de uso relatada tem correlação só moderada com a telemetria (ρ = 0,37); o #550 (τ = 0,35) e o #93 (ρ = 0,44) encontraram o mesmo padrão. No #93 (p. 73), a habilidade percebida subiu muito sem mudança na produção. No #265 (p. 7), quem mais usava IA tinha menos consciência da própria dependência (37,5% × 76,5% no uso médio). No #158 (p. 4, 7, 10), 73% se diziam confiantes no conteúdo, mas o desempenho na prova sem consulta foi bem mais fraco que nos trabalhos. O #249 (p. 5) acrescenta que relatar uso não é o mesmo que depender. O #538 (p. 14) mostra que, entre estudantes que só recebiam o código pronto, a capacidade percebida não se correlacionou com o desempenho real sem IA (ρ = 0,16, n.s.); quem mais delega sem se engajar pode superestimar a própria autonomia, o que afeta a leitura do bloco 4. Macnamara et al. (2024), citado no #38, indicam perda de habilidade sem que a pessoa perceba. Mitigações: perguntar sobre comportamentos e frequências concretas, pedir exemplos e não tratar o bloco 5 como medida de mudança real.
 
+## O que falta (atualizado em 07/12/2026)
+
+Pendências marcadas com `\pendente` no texto em `latex-template/`.
+
+| # | Pendência | Onde | Quem faz | Depende de | Status |
+|---|---|---|---|---|---|
+| 1 | Análise temática da 5.4: codificar as respostas, confirmar os temas e contar as respostas por tema | `analise/saida/respostas_abertas_5_4.csv` e `resultados.tex` | Autor | — | A fazer |
+| 2 | Descrever a codificação na metodologia e incluir Braun e Clarke (2006) no `.bib` | `metodologia.tex` | Claude | 1 | Aguardando |
+| 3 | Definir autonomia percebida e autoeficácia, com base nos artigos (Ramalingam e Wiedenbeck, Bandura via eles) | `referencial-teorico.tex` | Claude | — | Pronta para fazer |
+| 4 | Conclusão com a discussão, respondendo à pergunta de pesquisa; remove também o aviso no fim dos resultados | `conclusao.tex` e `resultados.tex` | Claude (rascunho) e autor (revisão) | 1 | Aguardando |
+| 5 | Resumo em português, com os resultados e a contribuição | `resumo.tex` | Claude (rascunho) e autor (revisão) | 4 | Aguardando |
+| 6 | Abstract em inglês | `resumo.tex` | Claude (rascunho) e autor (revisão) | 5 | Aguardando |
+| 7 | Conferir a definição de *vibe coding* nas fontes primárias | `referencial-teorico.tex` | Claude | PDFs do #103 (Chou et al.) e do #474 (Fawzy et al.) | Faltam os PDFs |
+| 8 | Validar os dois níveis de agente | `referencial-teorico.tex` | Autor e orientador | Conversa com o orientador | A fazer |
+| 9 | Escopo da busca: ACM Full-Text Collection ou Guide to Computing Literature | `metodologia.tex` | Autor | — | Por último |
+| 10 | Cronograma (não aparece no PDF; a seção está comentada no `main.tex`) | `cronograma.tex` | Autor | Decidir se entra no TCC final | Opcional |
+
+**Ordem sugerida:** 3 → 1 → 2 → 4 → 5 → 6 → 7 → 8 → 9.
+
 ## Próximos passos
 
 1. ~~Ler e extrair os 8 artigos da base.~~ Concluído.
@@ -211,16 +230,16 @@ Com os 8 artigos da base extraídos (fichas em `matriz_extracao.md`), a lacuna d
 3. Leitura dirigida dos complementares. #118, #336, #317, #334, #38, #538, #550, #93, #539, #265, #158 e #192 feitos (todos os 12).
 4. ~~Fechar a versão limpa do questionário~~ (feito: v1 em 23/11, v2 em 28/11 com o item 7.6, **v3 em 02/12 enxugada para 40 perguntas**). Levar a `questionario_v3.md` ao orientador.
 5. Confirmar com o orientador a necessidade de CEP e o número mínimo de referências.
-6. Piloto com 5 a 10 pessoas (estudantes e profissionais), incluindo revisão das traduções.
+6. ~~Piloto com 5 a 10 pessoas.~~ Não houve piloto; as traduções sem validação entraram nas limitações.
 
 ## Etapas do TCC
 
 1. Definir critérios de inclusão/exclusão. ✅
-2. Triagem por título e resumo (645 registros). 🔄 Pré-classificação feita; falta revisão do autor.
+2. Triagem por título e resumo (645 registros). ✅ Pré-classificação feita com apoio de IA e aplicada sem revisão caso a caso; a revisão humana ficou nos 20 selecionados (registrado na metodologia e nas limitações, 07/12/2026).
 3. Segunda filtragem: 20 artigos para leitura (8 base + 12 complementares). ✅
 4. Leitura do texto completo e extração em matriz. 🔄 Base concluída (8 de 8). Complementares: 12 de 12 (#118, #336, #317, #334, #38, #538, #550, #93, #539, #265, #158, #192). ✅
 5. Montagem do questionário a partir da matriz. 🔄 Versão 0 em `questionario_v0.md`, com 8 blocos (0–7); **versão atual: `questionario_v3.md` (02/12/2026), 40 perguntas e 48 respostas**, mais 1 checagem de atenção. Versão limpa para o orientador: `questionario_v1.md` (23/11/2026) e **`questionario_v2.md` (28/11/2026), com o item 7.6 (anos na graduação)**; sem cortes até o piloto.
    - Texto do TCC em `latex-template/` atualizado com essas decisões (resumo, referencial, trabalhos relacionados e metodologia).
 6. Aprovação ética (CEP/Plataforma Brasil) ou dispensa — confirmar com orientador.
-7. Teste piloto (5 a 10 pessoas). Medir tempo, clareza e sinais de fadiga: em que bloco as pessoas abandonam e se respondem tudo igual nos últimos blocos (alerta do #158, p. 10).
-8. Aplicação e análise.
+7. ~~Teste piloto (5 a 10 pessoas).~~ Não houve piloto separado: a v3 foi aplicada direto à amostra final.
+8. Aplicação e análise. ✅ Coleta de 02 a 07/12/2026 pelo Prisma (17 participantes, todos passaram na checagem); análise em `analise/analise.py`; capítulo de resultados em rascunho. Falta a análise temática da 5.4 (ver "O que falta").
