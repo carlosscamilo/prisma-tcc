@@ -20,7 +20,7 @@ Figura~\ref{fig:etapas} apresenta as etapas do estudo.
 \node[etapa, right=0.5cm of e2] (e3) {Leitura do\\ texto completo};
 \node[etapa, right=0.5cm of e3] (e4) {Matriz de\\ extração};
 \node[etapa, below=0.9cm of e4] (e5) {Construção do\\ questionário};
-\node[etapa, left=0.5cm of e5] (e6) {Aprovação ética\\ e piloto};
+\node[etapa, left=0.5cm of e5] (e6) {Sistema\\ de coleta};
 \node[etapa, left=0.5cm of e6] (e7) {Aplicação do\\ questionário};
 \node[etapa, left=0.5cm of e7] (e8) {Análise dos\\ dados};
 \draw[seta] (e1) -- (e2);
@@ -204,18 +204,21 @@ de método, instrumento e resultados.
 O público-alvo é composto por dois grupos: estudantes de cursos de computação e
 profissionais de desenvolvimento de software que usam agentes ou assistentes de
 IA para programar. Para participar, a pessoa precisa já ter usado alguma
-ferramenta de IA para escrever ou alterar código. Para separar iniciantes de
-profissionais experientes, adota-se o corte de até dois anos de experiência
-profissional usado por \textcite{ferino2026novice} para definir o
-desenvolvedor iniciante. \pendente{Definir: forma de recrutamento
-(conveniência, bola de neve, turmas, comunidades) e tamanho mínimo pretendido
-por grupo.}
+ferramenta de IA para escrever ou alterar código. A amostra é de conveniência:
+o convite foi divulgado em grupos de WhatsApp, e 17 pessoas completaram o
+questionário. Previa-se separar iniciantes e experientes pelo corte de até
+dois anos de experiência profissional usado por \textcite{ferino2026novice}
+para definir o desenvolvedor iniciante. Como esse critério deixa sem
+classificação quem ainda não trabalha com software, a comparação principal
+usou o nível autoavaliado (item 7.3), já previsto como eixo de análise; a
+comparação pelo corte de dois anos (item 7.2) é apresentada como análise
+complementar.
 
 \subsubsection{Instrumento}
 
 O questionário foi montado a partir da matriz de extração. Cada item indica o
 estudo de onde foi adaptado, e os itens de escalas em inglês têm tradução
-provisória, a ser revisada no piloto. Nos itens sobre uma ferramenta
+própria, que não passou por validação formal. Nos itens sobre uma ferramenta
 específica, o respondente pensa na ferramenta que indicou como a que mais usa,
 como fizeram \textcite{shah2025evolution} e \textcite{seo2026whose}. O
 instrumento tem oito blocos:
@@ -287,7 +290,7 @@ Na versão atual, o questionário tem 40 perguntas e 48 respostas, contando
 cada subitem e o filtro, das quais uma é aberta, além de um item de checagem
 de atenção no bloco de confiança; quem errar esse item é excluído da análise,
 como fizeram \textcite{jeong2026everyday}. Uma versão anterior, com 52
-perguntas, foi enxugada antes do piloto: saíram itens que repetiam outros
+perguntas, foi enxugada antes da aplicação: saíram itens que repetiam outros
 blocos (como quem faz cada etapa da tarefa, já coberto pelo bloco de tarefas)
 ou que não respondiam diretamente à pergunta de pesquisa, e a escala de
 confiança foi reduzida de seis para dois itens. Com dois itens, a escala de
@@ -298,30 +301,62 @@ contagem de atividades marcadas.
 
 \subsubsection{Procedimentos}
 
-Antes da aplicação, o questionário passará por um teste piloto com 5 a 10
-pessoas do público-alvo, para avaliar clareza, tempo de resposta e adequação
-das perguntas. A estimativa inicial é de cerca de 10 minutos, abaixo dos 13
-minutos médios do \textit{survey} de \textcite{ulloa2026product}. Como um
-questionário de tamanho semelhante, com 47 perguntas, levantou suspeita de
-fadiga e respostas desatentas \parencite{jin2026deliverables}, o piloto também
-vai observar em que bloco as pessoas abandonam e se passam a responder tudo
-igual nos últimos blocos. A coleta
-será feita por formulário \textit{online}, em uma única aplicação; a
-ferramenta precisa permitir ramificação (o item sobre controle do agente só
-aparece para quem usa agentes) e ordem aleatória dos itens do bloco de
-mudança. \pendente{Definir a ferramenta e o período de coleta.}
+Não houve teste piloto separado: a versão final do questionário foi aplicada
+diretamente à amostra. O questionário foi aplicado uma única vez, de 2 a 7 de dezembro de 2026, por um sistema \textit{web} desenvolvido
+para esta pesquisa (Prisma), em vez de um formulário pronto, porque a coleta
+precisava de ramificação (o item sobre controle do agente só aparece para quem
+usa agentes, e o item sobre anos de graduação, só para estudantes de
+graduação), da substituição do nome da ferramenta mais usada nos itens de
+confiança e da ordem aleatória só nos itens do bloco de mudança. Para impedir
+que a mesma pessoa respondesse duas vezes, o acesso exigia uma conta; ao
+finalizar, a ligação entre a conta e as respostas era apagada, o que torna as
+respostas anônimas inclusive para o pesquisador. As respostas ficavam salvas
+no navegador enquanto a pessoa respondia, o que permitia parar e continuar
+depois, e só eram enviadas ao servidor ao final.
+
+A estimativa inicial era de cerca de 10 minutos, abaixo dos 13 minutos médios
+do \textit{survey} de \textcite{ulloa2026product}. O tempo mediano registrado
+foi de 16,8 minutos, mas esse tempo vai do início ao envio e inclui as pausas.
+Como um questionário de tamanho semelhante, com 47 perguntas, levantou
+suspeita de fadiga e respostas desatentas \parencite{jin2026deliverables}, as
+respostas foram examinadas quanto a esses sinais, como descrito na análise dos
+dados.
 
 \subsubsection{Análise dos dados}
 
-\pendente{Confirmar com o orientador.} Proposta inicial: estatística descritiva
-para caracterizar os participantes e os padrões de delegação; comparação entre
-estudantes e profissionais com testes não paramétricos (como Mann-Whitney), dado
-o uso de escalas ordinais; análise de associação entre nível de delegação e
-autonomia percebida (como correlação de Spearman, complementada pela
-comparação entre faixas de frequência de uso, já que a relação entre
+A análise foi feita em Python (pandas e SciPy), com um \textit{script} que
+gera todas as tabelas e figuras a partir das respostas exportadas do sistema.
+Como as escalas são ordinais e a amostra é pequena, todos os testes são não
+paramétricos e servem de apoio à descrição. A análise teve cinco partes:
+
+\begin{enumerate}
+  \item \textbf{Estatística descritiva} dos participantes e de cada item
+  (frequências, mediana e intervalo interquartil), com gráficos de barras
+  empilhadas para as escalas.
+  \item \textbf{Índices:} delegação, como a média das dez tarefas do bloco 3;
+  autonomia, como a média dos quatro subitens do 4.2; e autoeficácia, como a
+  contagem de atividades marcadas no 4.5. A consistência interna dos dois
+  primeiros foi estimada pelo alfa de Cronbach.
+  \item \textbf{Delegação por tarefa:} teste de Friedman entre as dez tarefas,
+  com o $W$ de Kendall como tamanho de efeito, e teste de Wilcoxon entre a
+  média de testes e configuração e o planejamento.
+  \item \textbf{Associações:} correlação de Spearman, com intervalo de
+  confiança de 95\% por \textit{bootstrap} (10\,000 reamostragens) e
+  $p$ por permutação, mais adequado a amostras pequenas; como são muitas
+  correlações, os valores de $p$ também foram corrigidos pelo método de Holm.
+  \item \textbf{Comparação entre grupos:} teste de Mann-Whitney, com a
+  correlação bisserial de postos como tamanho de efeito e correção de Holm.
+\end{enumerate}
+
+As respostas à pergunta aberta passaram por análise temática.
+\pendente{Descrever a codificação depois de feita (Braun e Clarke, 2006).}
+Previa-se ainda comparar faixas de frequência de uso, já que a relação entre
 frequência de uso e resultados de aprendizagem pode não ser linear
-\parencite{dao2026integrating}); e análise temática das
-respostas abertas. Espera-se que maior frequência de uso esteja associada a
+\parencite{dao2026integrating}, mas todos os participantes relataram usar IA
+ao menos diariamente, e essa comparação não foi possível.
+
+As expectativas a seguir foram formuladas antes da coleta, a partir da
+literatura. Espera-se que maior frequência de uso esteja associada a
 delegação mais profunda, como observado entre estudantes que relataram usar mais
 a IA e pediram mais código pronto ($\tau = 0{,}45$) \parencite{rahe2025programming}.
 Espera-se também mais delegação em código repetitivo, configuração e testes
@@ -337,7 +372,7 @@ quais a validação tende a se concentrar
 \parencite{jeong2026everyday,tahrisqalli2025eyes}.
 Como a IA parece acelerar quem já tem domínio e mascarar as lacunas de quem
 tem dificuldade \parencite{prather2024widening}, a relação entre delegação e
-autonomia percebida será analisada também separadamente por nível
+autonomia percebida seria analisada também separadamente por nível
 autoavaliado e por tempo de experiência (entre estudantes, também pelos anos
 de graduação, como fez \textcite{tahrisqalli2025eyes}), e não só pela
 comparação entre estudantes e profissionais.
@@ -345,9 +380,16 @@ comparação entre estudantes e profissionais.
 A comparação entre estudantes e profissionais seria feita com o teste de
 Mann-Whitney. Como só três participantes se declararam apenas estudantes, esse
 grupo ficou pequeno demais para um teste, e a comparação foi apresentada apenas
-de forma descritiva, pelas medianas de cada grupo. A comparação por nível
-autoavaliado (iniciante ou intermediário, $n = 10$, contra avançado ou
-especialista, $n = 7$) foi testada.
+de forma descritiva, pelas medianas de cada grupo. Pelo mesmo motivo, os anos
+de graduação não foram usados para formar grupos. A comparação testada foi por
+nível autoavaliado, com as quatro opções do item 7.3 agrupadas em duas:
+iniciante ou intermediário ($n = 10$) contra avançado ou especialista
+($n = 7$). A relação entre delegação e autonomia também foi calculada dentro
+de cada um desses grupos. Como análise complementar, a mesma comparação foi
+refeita pelo corte de experiência profissional. Como as opções do item 7.2
+são ``menos de 2 anos'' e ``2 a 5 anos'', o corte possível foi de menos de dois
+anos, e quem não trabalha com software foi incluído entre os iniciantes
+($n = 8$, contra $n = 9$ com dois anos ou mais).
 
 Além da checagem de atenção, as respostas foram examinadas quanto ao tempo de
 resposta e a respostas em linha reta (a mesma opção em todos os itens de um
@@ -362,10 +404,10 @@ nos itens de autonomia do 4.2.
 
 \subsubsection{Aspectos éticos}
 
-\pendente{Verificar com o orientador se o estudo precisa ser submetido ao
-Comitê de Ética em Pesquisa (Plataforma Brasil) ou se se enquadra em dispensa.}
-A participação será voluntária e anônima, mediante Termo de Consentimento Livre
-e Esclarecido, e os dados serão analisados apenas de forma agregada.
+A participação foi voluntária e anônima, mediante Termo de Consentimento Livre
+e Esclarecido, apresentado antes das perguntas e aceito só depois de lido até
+o fim. Os dados foram analisados apenas de forma agregada; nas citações das
+respostas abertas, os participantes são identificados apenas por um número.
 
 \subsection{Limitações do método}
 
@@ -392,12 +434,13 @@ significativo), ao contrário do que ocorreu com uma técnica que exigia
 engajamento com o código \parencite{kazemitabaar2025exploring}. Em uma disciplina com agente, os estudantes que mais usavam IA também
 tinham menos consciência da própria dependência \parencite{dao2026integrating}.
 Assim, quem
-mais delega sem se engajar pode superestimar a própria autonomia, o que será
+mais delega sem se engajar pode superestimar a própria autonomia, o que foi
 considerado na interpretação das associações. Para
 reduzir o problema, o questionário privilegia perguntas sobre comportamentos e
 frequências concretas, cuja validade, embora moderada, é a mais bem documentada, pede exemplos e trata o bloco de mudança como medida de
 percepção, não de mudança real. O tamanho do questionário pode causar fadiga nos últimos blocos
-\parencite{jin2026deliverables}. A amostragem por conveniência limita a
+\parencite{jin2026deliverables}, e as traduções dos itens adaptados do inglês
+não foram validadas formalmente, nem testadas num piloto. A amostragem por conveniência limita a
 generalização dos resultados. A amostra final, de 17 participantes recrutados
 em grupos de WhatsApp, também é pequena e desequilibrada: só três se declararam
 apenas estudantes, contra 14 que trabalham com software. Por isso, os testes

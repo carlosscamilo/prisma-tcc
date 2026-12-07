@@ -46,6 +46,14 @@
 
 - Atenção: 1.4 só tem 2 valores distintos; H1 fica pouco testável.
 
+## Autonomia × delegação por nível
+
+| grupo                      |   n |    rho |   ic95_inf |   ic95_sup |     p |
+|:---------------------------|----:|-------:|-----------:|-----------:|------:|
+| Todos                      |  17 | -0.038 |     -0.503 |      0.428 | 0.875 |
+| Avançado ou especialista   |   7 | -0.808 |     -1     |     -0.348 | 0.051 |
+| Iniciante ou intermediário |  10 | -0.5   |     -0.945 |      0.313 | 0.144 |
+
 ## Nível autoavaliado (Mann-Whitney)
 
 | variável                                  |   n1 |   n2 |   mediana1 |   mediana2 |    U |     p |   r_bisserial |   p_holm |
@@ -57,6 +65,25 @@
 | 6.2 Confio na ferramenta                  |   10 |    7 |        4   |        4   | 29.5 | 0.541 |        -0.157 |    1     |
 | 6.3 Confiança para avaliar o código da IA |   10 |    7 |        3   |        5   |  4.5 | 0.002 |        -0.871 |    0.014 |
 | 5.2 Capacidade de programar sem IA        |   10 |    7 |        2   |        2   | 39.5 | 0.664 |         0.129 |    1     |
+
+## Corte de dois anos de experiência (Mann-Whitney, complementar)
+
+- Classificados no mesmo grupo pelos dois critérios: 15 de 17.
+
+| grupo_experiencia                           |   Avançado ou especialista |   Iniciante ou intermediário |
+|:--------------------------------------------|---------------------------:|-----------------------------:|
+| Experiente (2 anos ou mais)                 |                          7 |                            2 |
+| Iniciante (menos de 2 anos ou não trabalha) |                          0 |                            8 |
+
+| variável                                  |   n1 |   n2 |   mediana1 |   mediana2 |    U |     p |   r_bisserial |   p_holm |
+|:------------------------------------------|-----:|-----:|-----------:|-----------:|-----:|------:|--------------:|---------:|
+| Delegação (bloco 3)                       |    8 |    9 |       2.95 |        3.7 |  9   | 0.01  |        -0.75  |    0.068 |
+| Autonomia (4.2)                           |    8 |    9 |       3.5  |        4   | 20.5 | 0.142 |        -0.431 |    0.708 |
+| 4.1 Confiança para programar sem IA       |    8 |    9 |       2.5  |        3   | 24   | 0.244 |        -0.333 |    0.976 |
+| 6.1 Acredito mesmo sem ter certeza        |    8 |    9 |       3    |        3   | 30   | 0.58  |        -0.167 |    1     |
+| 6.2 Confio na ferramenta                  |    8 |    9 |       4    |        4   | 33.5 | 0.809 |        -0.069 |    1     |
+| 6.3 Confiança para avaliar o código da IA |    8 |    9 |       3    |        5   | 10   | 0.01  |        -0.722 |    0.068 |
+| 5.2 Capacidade de programar sem IA        |    8 |    9 |       2    |        2   | 42.5 | 0.521 |         0.181 |    1     |
 
 ## Estudantes vs. quem trabalha (só descritivo)
 

@@ -187,6 +187,10 @@ def criar_indices(df: pd.DataFrame) -> pd.DataFrame:
     df["autonomia"] = df[AUTONOMIA_42].mean(axis=1)
     df["grupo_trabalho"] = np.where(df["1.1"].isin([3, 4]), "Trabalha", "Só estuda")
     df["grupo_nivel"] = np.where(df["7.3"] >= 3, "Avançado ou especialista", "Iniciante ou intermediário")
+    # Critério complementar: corte de experiência profissional de Ferino et al. (2026). O item 7.2 só
+    # permite cortar em "menos de 2 anos"; quem não trabalha (código 0) fica entre os iniciantes.
+    df["grupo_experiencia"] = np.where(df["7.2"] >= 2, "Experiente (2 anos ou mais)",
+                                       "Iniciante (menos de 2 anos ou não trabalha)")
     return df
 
 
@@ -412,15 +416,32 @@ def correlacoes(df: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
     return corr
 
 
-def comparacao_nivel(df: pd.DataFrame) -> pd.DataFrame:
+def comparacao_grupos(df: pd.DataFrame, coluna: str, grupo1: str, grupo2: str) -> pd.DataFrame:
     linhas = []
     for v in VARS_GRUPO:
-        g = df.groupby("grupo_nivel")[v]
-        r = mann_whitney(g.get_group("Iniciante ou intermediário"), g.get_group("Avançado ou especialista"))
+        g = df.groupby(coluna)[v]
+        r = mann_whitney(g.get_group(grupo1), g.get_group(grupo2))
         linhas.append({"variável": rotulo_var(v), **r})
     mw = pd.DataFrame(linhas)
     mw["p_holm"] = holm(mw["p"])
     return mw
+
+
+def comparacao_nivel(df: pd.DataFrame) -> pd.DataFrame:
+    return comparacao_grupos(df, "grupo_nivel", "Iniciante ou intermediário", "Avançado ou especialista")
+
+
+def comparacao_experiencia(df: pd.DataFrame) -> pd.DataFrame:
+    return comparacao_grupos(df, "grupo_experiencia", "Iniciante (menos de 2 anos ou não trabalha)",
+                             "Experiente (2 anos ou mais)")
+
+
+def correlacao_por_nivel(df: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
+    """Autonomia × delegação dentro de cada nível autoavaliado (a metodologia prevê a análise separada)."""
+    linhas = [{"grupo": "Todos", **spearman_completo(df["autonomia"], df["delegacao"], rng)}]
+    for grupo, sub in df.groupby("grupo_nivel"):
+        linhas.append({"grupo": grupo, **spearman_completo(sub["autonomia"], sub["delegacao"], rng)})
+    return pd.DataFrame(linhas)
 
 
 def friedman_tarefas(df: pd.DataFrame) -> tuple[float, float, float, int]:
@@ -559,11 +580,26 @@ def main() -> None:
     if df["1.4"].nunique() < 3:
         rel += [f"- Atenção: 1.4 só tem {df['1.4'].nunique()} valores distintos; H1 fica pouco testável.", ""]
 
+    por_nivel = correlacao_por_nivel(df, rng)
+    salvar(por_nivel, "correlacao_por_nivel", "Autonomia × delegação, com todos e dentro de cada nível autoavaliado")
+    rel += ["## Autonomia × delegação por nível", "", por_nivel.round(3).to_markdown(index=False), ""]
+
     # --- Comparação entre grupos ---
     mw = comparacao_nivel(df)
     salvar(mw, "mann_whitney_nivel",
            "Iniciante ou intermediário (grupo 1) vs. avançado ou especialista (grupo 2): Mann-Whitney")
     rel += ["## Nível autoavaliado (Mann-Whitney)", "", mw.round(3).to_markdown(index=False), ""]
+
+    # --- Critério complementar: corte de dois anos de experiência profissional ---
+    mw_exp = comparacao_experiencia(df)
+    salvar(mw_exp, "mann_whitney_experiencia",
+           "Menos de 2 anos de experiência ou não trabalha (grupo 1) vs. 2 anos ou mais (grupo 2): Mann-Whitney")
+    concord = pd.crosstab(df["grupo_experiencia"], df["grupo_nivel"])
+    mesmos = int(((df["grupo_experiencia"].str.startswith("Experiente"))
+                  == (df["grupo_nivel"] == "Avançado ou especialista")).sum())
+    rel += ["## Corte de dois anos de experiência (Mann-Whitney, complementar)", "",
+            f"- Classificados no mesmo grupo pelos dois critérios: {mesmos} de {len(df)}.", "",
+            concord.to_markdown(), "", mw_exp.round(3).to_markdown(index=False), ""]
 
     desc = df.groupby("grupo_trabalho")[VARS_GRUPO].median().T.rename_axis(None)
     desc.index = [rotulo_var(v) for v in desc.index]

@@ -1,11 +1,493 @@
 %========================= RESULTADOS =========================
-% TCC II. Ativar em main.tex quando houver dados.
+% Rascunho. Os números vêm de analise/analise.py (saída em analise/saida/);
+% se os dados mudarem, rodar o script de novo e conferir os valores do texto.
 \section{Resultados}
 \label{sec:resultados}
 
-\pendente{Caracterização dos participantes; padrões de delegação por tipo de
-tarefa; autonomia percebida; comparação entre estudantes e profissionais;
-análise das respostas abertas; análise de sensibilidade sem o participante
-16 (nenhum resultado mudou de conclusão: Friedman p = 0,014 nos dois casos;
-6.3 por nível, p de Holm 0,014 com todos e 0,029 sem ele; tabelas em
-analise/saida/tabelas/sensibilidade\_*).}
+Esta seção apresenta os resultados do questionário na ordem dos blocos do
+instrumento e, em seguida, retoma as expectativas formuladas na metodologia.
+Dezessete pessoas completaram o questionário, e todas acertaram a checagem de
+atenção; a análise principal usa as 17 respostas. O tempo mediano de resposta
+foi de 16,8 minutos (mínimo de 5,5 e máximo de 27,8), acima dos cerca de 10
+minutos estimados, mas esse tempo inclui pausas, já que o questionário
+permitia parar e continuar depois. Ninguém marcou a opção ``não faço essa
+tarefa'' no bloco 3 nem a opção ``a IA faz, eu não reviso''. Como o estudo é
+exploratório e a amostra é pequena, os testes estatísticos servem de apoio à
+descrição: com 17 pessoas, só associações fortes chegam à significância, e a
+ausência de significância não indica ausência de relação.
+
+\subsection{Participantes}
+\label{sec:res-participantes}
+
+A Tabela~\ref{tab:res-perfil} resume o perfil dos participantes. A amostra é
+formada sobretudo por pessoas que trabalham com software: 8 são estudantes e
+profissionais ao mesmo tempo, 6 são apenas profissionais e 3 são apenas
+estudantes de graduação. Ninguém se declarou estudante de pós-graduação. A
+maioria programa há até cinco anos (12 de 17) e se avalia como iniciante ou
+intermediária (10 de 17).
+
+Todos usam IA para programar ao menos diariamente: 10 em quase toda tarefa e 7
+diariamente. As ferramentas mais citadas foram as de conversa (13), seguidas de
+autocompletar e agentes de terminal (10 cada) e IDEs com agente (9). Como
+ferramenta principal, as respostas se dividiram entre conversa (6), agente de
+terminal (6) e IDE com agente (5); ninguém apontou o autocompletar. A maior
+parte usa IA há um ano ou mais (13 de 17). Em mais da metade dos casos (9 de
+17), a empresa ou instituição \emph{exige} o uso de IA, e em outros 4 a
+incentiva.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Perfil dos participantes ($n = 17$)}
+\label{tab:res-perfil}
+\begin{tabular}{llr}
+\toprule
+Variável & Categoria & $n$ \\
+\midrule
+Vínculo & Estudante de graduação & 3 \\
+ & Profissional & 6 \\
+ & Estudante e profissional & 8 \\
+\midrule
+Anos programando & 1 a 2 & 5 \\
+ & 3 a 5 & 7 \\
+ & 6 a 10 & 4 \\
+ & Mais de 10 & 1 \\
+\midrule
+Nível autoavaliado & Iniciante & 2 \\
+ & Intermediário & 8 \\
+ & Avançado & 6 \\
+ & Especialista & 1 \\
+\midrule
+Frequência de uso de IA & Diariamente & 7 \\
+ & Em quase toda tarefa & 10 \\
+\midrule
+Tempo de uso de IA & Menos de 6 meses & 1 \\
+ & 6 a 12 meses & 3 \\
+ & 1 a 2 anos & 8 \\
+ & Mais de 2 anos & 5 \\
+\midrule
+Ferramenta mais usada & Conversa & 6 \\
+ & IDE com agente & 5 \\
+ & Agente de terminal & 6 \\
+\midrule
+Posição da empresa ou & Restringe & 2 \\
+instituição sobre IA & Neutra ou sem política & 1 \\
+ & Incentiva & 4 \\
+ & Exige & 9 \\
+ & Não sei & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Profundidade da delegação}
+\label{sec:res-profundidade}
+
+A delegação relatada é profunda. Mais da metade dos participantes (9 de 17)
+disse que costuma começar pela IA e assumir a tarefa só se precisar, e outros
+2 deixam a IA fazer e só conferem o resultado; 5 misturam trabalho próprio e
+IA o tempo todo, e apenas 1 começa sozinho e recorre à IA quando trava.
+Ninguém disse trabalhar sem IA. O modo de uso mais comum é o agente
+supervisionado, que edita arquivos e executa comandos com aprovação a cada
+passo (9), seguido da conversa (4) e do agente com autonomia, revisado só no
+fim (3).
+
+Pedir à IA antes de tentar entender o problema é comum: 11 participantes
+fazem isso às vezes, 4 frequentemente e 2 sempre, e ninguém respondeu nunca ou
+raramente. Diante de código ou tecnologia desconhecidos, quase todos delegam
+mais (8) ou bem mais (8).
+
+Entre os 14 participantes que usam agentes, o controle sobre o agente é alto
+(Tabela~\ref{tab:res-agentes}): todos definem restrições explícitas com
+frequência ou sempre, 13 pedem um plano antes da implementação e 12 usam
+arquivos de regras ou de contexto com essa frequência. Deixar o agente decidir
+sozinho é raro: 12 dos 14 nunca ou raramente fazem isso.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Controle do agente, entre quem usa agentes ($n = 14$)}
+\label{tab:res-agentes}
+\begin{tabular}{lccccc}
+\toprule
+Com que frequência\ldots & Nunca & Rara- & Às & Frequen- & Sempre \\
+ & & mente & vezes & temente & \\
+\midrule
+(a) define restrições explícitas & 0 & 0 & 0 & 6 & 8 \\
+(b) usa arquivos de regras ou contexto & 0 & 0 & 2 & 3 & 9 \\
+(c) pede um plano antes & 0 & 0 & 1 & 3 & 10 \\
+(d) deixa o agente decidir & 6 & 6 & 1 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os motivos para deixar de usar IA numa tarefa são pouco frequentes. O mais
+citado é não ter como verificar o que a IA fez, sendo a pessoa responsável
+pelo resultado: 11 participantes deixam de usar IA por isso ao menos às vezes.
+Considerar a tarefa parte do próprio ofício pesa menos (12 nunca ou raramente
+deixam de usar IA por isso), e a desaprovação do time ou dos professores
+quase não pesa (14 nunca ou raramente; ninguém frequentemente ou sempre). Em
+sentido oposto, a pressão para usar é forte: 15 dos 17 usam IA numa tarefa
+frequentemente ou sempre porque é esperado que usem, o que é coerente com a
+política de exigir ou incentivar a IA relatada pela maioria.
+
+\subsection{Delegação por tipo de tarefa}
+\label{sec:res-tarefas}
+
+A Figura~\ref{fig:res-tarefas} mostra quanto cada tarefa é delegada. Em oito
+das dez tarefas, a resposta mais comum foi ``a IA faz, eu reviso'', com
+destaque para escrever documentação (12 de 17), escrever código novo,
+modificar ou refatorar código e depurar (11 cada). As exceções são entender o
+problema ou os requisitos e planejar a solução, em que predomina dividir o
+trabalho com a IA (8 e 9 participantes) e as médias ficam entre as mais
+baixas (3,06 e 3,12 na escala de 1 a 5). As outras duas tarefas com média
+baixa, aprender um conceito ou tecnologia nova (2,88) e configurar o ambiente
+e executar comandos (3,06), são as que mais dividem os participantes: embora
+a resposta mais comum seja deixar a IA fazer e revisar (7 e 9), são também as
+únicas em que 3 pessoas trabalham sem IA.
+
+As diferenças entre as tarefas são significativas, mas pequenas (Friedman,
+$\chi^2(9) = 20{,}67$, $p = 0{,}014$; $W$ de Kendall $= 0{,}14$). O índice de
+delegação, média das dez tarefas, teve mediana de 3,30 (de 2,4 a 4,0) e boa
+consistência interna ($\alpha = 0{,}79$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_delegacao_tarefas.pdf}
+\caption{Delegação por tipo de tarefa, ordenada pela média ($n = 17$)}
+\label{fig:res-tarefas}
+\end{figure}
+
+A expectativa de mais delegação em configuração e testes do que em
+planejamento \parencite{watanabe2026use,liu2026hype} não se confirmou: a
+média de configuração e testes (mediana de 3,5) não diferiu da delegação no
+planejamento (mediana de 3,0; Wilcoxon, $p = 0{,}26$). A configuração ficou,
+inclusive, entre as tarefas menos delegadas em média, enquanto tarefas de
+lógica, como depurar e escrever código novo, ficaram entre as mais delegadas.
+
+\subsection{Autonomia percebida sem IA}
+\label{sec:res-autonomia}
+
+A confiança geral para programar sem IA é baixa a moderada
+(Figura~\ref{fig:res-likert}): 8 dos 17 participantes se dizem nada ou um
+pouco confiantes, 5 moderadamente e só 4 muito ou extremamente confiantes.
+Quando a pergunta é dividida por etapa (item 4.2), o quadro é mais favorável,
+mas desigual. Quase todos dizem que conseguiriam entender um código que não
+escreveram (16 de 17) e a maioria, planejar a solução (13). Já escrever o
+código (9) e encontrar e corrigir erros (8) sem IA recebem concordância de só
+metade dos participantes, e são justamente as etapas mais delegadas no bloco 3.
+O índice de autonomia, média dos quatro subitens, teve mediana de 3,75 e
+consistência interna aceitável ($\alpha = 0{,}72$).
+
+Mais da metade (9) se sente travada ou frustrada quando a IA fica
+indisponível, e 4 discordam. Ainda assim, 15 dizem conseguir explicar o que a
+IA mudou quando termina uma tarefa. Na lista de atividades que conseguiriam
+fazer sem IA (item 4.5), projetar a estrutura de classes ou módulos e usar um
+depurador foram marcadas por 14 participantes, e resolver um problema
+consultando só a documentação, por 10. Desenvolver um projeto completo, do
+início ao fim, sem IA foi marcado por apenas 5; um participante não marcou
+nenhuma atividade.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_likert_autonomia_confianca.pdf}
+\caption{Autonomia percebida sem IA (4.2 a 4.4) e confiança na ferramenta
+(6.1 e 6.2) ($n = 17$)}
+\label{fig:res-likert}
+\end{figure}
+
+\subsection{Mudança percebida}
+\label{sec:res-mudanca}
+
+Os participantes percebem um aumento da dependência e uma perda de capacidade,
+mas não de aprendizado (Figura~\ref{fig:res-mudanca}). Desde que começaram a
+usar IA, 15 dos 17 sentem que a dependência dessas ferramentas aumentou (10
+dizem que aumentou muito). Ao mesmo tempo, 11 sentem que a capacidade de
+programar sem IA diminuiu, e nenhum sente que ela aumentou. Apesar disso, 11
+dizem aprender mais com os problemas do dia a dia, contra 4 que dizem aprender
+menos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_mudanca_percebida.pdf}
+\caption{Mudança percebida desde o início do uso de IA ($n = 17$)}
+\label{fig:res-mudanca}
+\end{figure}
+
+\subsection{Confiança na ferramenta}
+\label{sec:res-confianca}
+
+A confiança geral na ferramenta é alta: 16 dos 17 concordam que confiam nela
+(item 6.2). Essa confiança, porém, não se traduz em aceitar a saída sem
+conferir: só 5 acreditam no que a ferramenta produz mesmo sem ter certeza de
+que está correto (item 6.1), 5 discordam e 7 ficam no meio
+(Figura~\ref{fig:res-likert}). A confiança na própria capacidade de avaliar o
+código gerado é mais dividida: 7 se dizem muito ou extremamente confiantes, 7
+moderadamente e 3 um pouco confiantes.
+
+\subsection{Associações entre delegação, autonomia e confiança}
+\label{sec:res-associacoes}
+
+A Tabela~\ref{tab:res-correlacoes} reúne as correlações de Spearman ligadas às
+expectativas da metodologia. Nenhuma foi significativa, nem antes nem depois
+da correção de Holm para comparações múltiplas, e todos os intervalos de
+confiança incluem o zero. Os coeficientes também são, em geral, fracos.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Correlações de Spearman ($n = 17$; IC de 95\% por \textit{bootstrap};
+$p$ por permutação)}
+\label{tab:res-correlacoes}
+\begin{tabular}{llrcr}
+\toprule
+Variável 1 & Variável 2 & $\rho$ & IC 95\% & $p$ \\
+\midrule
+Frequência de uso (1.4) & Delegação (bloco 3) & 0,18 & $[-0{,}32;\ 0{,}63]$ & 0,49 \\
+Tempo de uso de IA (7.4) & Delegação (bloco 3) & 0,17 & $[-0{,}37;\ 0{,}62]$ & 0,52 \\
+Confia na ferramenta (6.2) & Delegação (bloco 3) & 0,11 & $[-0{,}38;\ 0{,}53]$ & 0,68 \\
+Acredita sem certeza (6.1) & Delegação (bloco 3) & $-0{,}01$ & $[-0{,}53;\ 0{,}55]$ & 0,96 \\
+Autonomia (4.2) & Delegação (bloco 3) & $-0{,}04$ & $[-0{,}50;\ 0{,}43]$ & 0,88 \\
+Confiança sem IA (4.1) & Delegação (bloco 3) & $-0{,}04$ & $[-0{,}53;\ 0{,}46]$ & 0,89 \\
+Autoeficácia (4.5) & Delegação (bloco 3) & 0,25 & $[-0{,}31;\ 0{,}77]$ & 0,33 \\
+Nível autoavaliado (7.3) & Acredita sem certeza (6.1) & 0,00 & $[-0{,}53;\ 0{,}60]$ & 0,98 \\
+Nível autoavaliado (7.3) & Confia na ferramenta (6.2) & 0,27 & $[-0{,}27;\ 0{,}69]$ & 0,32 \\
+Anos programando (7.1) & Acredita sem certeza (6.1) & 0,30 & $[-0{,}30;\ 0{,}79]$ & 0,24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A relação entre frequência de uso e delegação ficou praticamente impossível
+de avaliar, porque todos os participantes usam IA diariamente ou em quase toda
+tarefa: a variável tem só dois valores. Também não apareceu associação entre
+confiar na ferramenta e delegar mais, nem entre a autonomia percebida e a
+delegação.
+
+No caso da autonomia, porém, a correlação próxima de zero na amostra inteira
+esconde um padrão quando os participantes são separados por nível
+autoavaliado, como previsto na metodologia
+(Figura~\ref{fig:res-dispersao}). Dentro de cada grupo, quem delega mais
+tende a se considerar menos autônomo: $\rho = -0{,}81$ entre os avançados ou
+especialistas ($n = 7$; IC de 95\% $[-1{,}00;\ -0{,}35]$; $p = 0{,}051$) e
+$\rho = -0{,}50$ entre os iniciantes ou intermediários ($n = 10$;
+$[-0{,}95;\ 0{,}31]$; $p = 0{,}14$). Como o grupo avançado delega mais
+\emph{e} se considera mais autônomo do que o outro (Seção~\ref{sec:res-nivel}),
+os dois grupos ficam em posições diferentes do gráfico, e juntá-los anula a
+tendência negativa que aparece dentro de cada um. Com grupos tão pequenos,
+nenhuma das duas correlações é significativa, e o padrão deve ser lido como
+indício a ser verificado com uma amostra maior.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{fig_delegacao_autonomia.pdf}
+\caption{Delegação e autonomia percebida sem IA, por nível autoavaliado
+($n = 17$)}
+\label{fig:res-dispersao}
+\end{figure}
+
+\subsection{Comparação por nível e por vínculo}
+\label{sec:res-nivel}
+
+A Tabela~\ref{tab:res-nivel} compara os participantes que se avaliam como
+iniciantes ou intermediários ($n = 10$) com os que se avaliam como avançados
+ou especialistas ($n = 7$). O grupo avançado relatou delegar mais (mediana de
+3,9 contra 3,1) e se considerar mais autônomo sem IA (4,0 contra 3,5), com
+efeitos grandes, mas essas diferenças não se mantêm após a correção de Holm.
+A diferença mais clara está na confiança para avaliar o código produzido pela
+IA: 5 dos 7 avançados se dizem extremamente confiantes, contra nenhum dos
+iniciantes ou intermediários (mediana de 5 contra 3; $r = 0{,}87$;
+$p_{\mathrm{Holm}} = 0{,}014$). Não houve diferença na confiança geral na
+ferramenta, em acreditar nela sem ter certeza nem na mudança percebida da
+capacidade sem IA.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comparação por nível autoavaliado (Mann-Whitney). $r$ é a
+correlação bisserial de postos; valores positivos indicam valores maiores no
+grupo avançado ou especialista}
+\label{tab:res-nivel}
+\begin{tabular}{lccrrr}
+\toprule
+ & \multicolumn{2}{c}{Mediana} & & & \\
+\cmidrule(lr){2-3}
+Variável & Inic./interm. & Avanç./espec. & $r$ & $p$ & $p_{\mathrm{Holm}}$ \\
+ & ($n = 10$) & ($n = 7$) & & & \\
+\midrule
+Delegação (bloco 3) & 3,1 & 3,9 & 0,71 & 0,016 & 0,098 \\
+Autonomia (4.2) & 3,5 & 4,0 & 0,63 & 0,033 & 0,163 \\
+Confiança sem IA (4.1) & 2,5 & 3,0 & 0,29 & 0,329 & 1,000 \\
+Acredita sem certeza (6.1) & 3,0 & 3,0 & 0,01 & 1,000 & 1,000 \\
+Confia na ferramenta (6.2) & 4,0 & 4,0 & 0,16 & 0,541 & 1,000 \\
+Avaliar o código da IA (6.3) & 3,0 & 5,0 & 0,87 & 0,002 & 0,014 \\
+Mudança da capacidade (5.2) & 2,0 & 2,0 & $-0{,}13$ & 0,664 & 1,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Essa comparação se sobrepõe, em parte, à de vínculo: os três participantes
+que só estudam estão no grupo iniciante ou intermediário, e todos os avançados
+ou especialistas trabalham com software. Como o grupo dos que só estudam tem
+apenas três pessoas, a comparação entre estudantes e profissionais foi feita
+só de forma descritiva. Em relação aos 14 que trabalham, os três estudantes
+têm mediana menor de delegação (3,0 contra 3,4), de autonomia (3,5 contra 4,0),
+de confiança para programar sem IA (2 contra 3) e de confiança para avaliar o
+código da IA (2 contra 3,5), e são os únicos cuja mediana não indica perda de
+capacidade sem IA (3, ``não mudou'', contra 2, ``diminuiu um pouco'').
+
+\subsection{Análise de sensibilidade}
+\label{sec:res-sensibilidade}
+
+Os testes foram refeitos sem o participante que combinou resposta rápida (6
+minutos) com respostas iguais em todos os itens do bloco 3 e do 4.2
+($n = 16$). Nenhum resultado mudou de conclusão. O teste de Friedman não se
+alterou ($p = 0{,}014$), porque um participante que dá a mesma resposta a
+todas as tarefas não contribui para a diferença entre elas. A diferença de
+confiança para avaliar o código da IA entre os níveis se manteve
+($p_{\mathrm{Holm}} = 0{,}029$), e as correlações continuaram fracas e não
+significativas; a que mais mudou foi a entre confiança para programar sem IA e
+delegação, de $-0{,}04$ para $-0{,}19$.
+
+\subsection{Comparação pelo corte de dois anos de experiência}
+\label{sec:res-corte}
+
+Como análise complementar, a comparação da Seção~\ref{sec:res-nivel} foi
+refeita com os grupos formados pela experiência profissional, como em
+\textcite{ferino2026novice}: menos de dois anos ou não trabalha com software
+($n = 8$) contra dois anos ou mais ($n = 9$). Os dois critérios coincidem para
+15 dos 17 participantes; só mudam de grupo dois que se avaliam como
+intermediários, mas trabalham com software há dois anos ou mais.
+
+O padrão se repete (Tabela~\ref{tab:res-corte}). Os mais experientes delegam
+mais (mediana de 3,7 contra 3,0) e se sentem bem mais capazes de avaliar o
+código da IA (5 contra 3), com efeitos grandes ($r = 0{,}75$ e $0{,}72$), e
+não há diferença na confiança na ferramenta nem em acreditar nela sem ter
+certeza. A diferença de autonomia fica menor ($r = 0{,}43$; $p = 0{,}14$). Com
+esse critério, porém, nenhuma diferença se mantém significativa após a
+correção de Holm: a de confiança para avaliar o código da IA, significativa
+com o nível autoavaliado ($p_{\mathrm{Holm}} = 0{,}014$), passa a
+$p_{\mathrm{Holm}} = 0{,}068$. A direção e o tamanho dos efeitos, portanto,
+não dependem do critério, mas a significância desse resultado depende, e ele
+deve ser lido com cautela.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comparação pelo corte de dois anos de experiência profissional
+(Mann-Whitney). Valores positivos de $r$ indicam valores maiores no grupo com
+dois anos ou mais}
+\label{tab:res-corte}
+\begin{tabular}{lccrrr}
+\toprule
+ & \multicolumn{2}{c}{Mediana} & & & \\
+\cmidrule(lr){2-3}
+Variável & $<$ 2 anos & $\geq$ 2 anos & $r$ & $p$ & $p_{\mathrm{Holm}}$ \\
+ & ($n = 8$) & ($n = 9$) & & & \\
+\midrule
+Delegação (bloco 3) & 3,0 & 3,7 & 0,75 & 0,010 & 0,068 \\
+Autonomia (4.2) & 3,5 & 4,0 & 0,43 & 0,142 & 0,708 \\
+Confiança sem IA (4.1) & 2,5 & 3,0 & 0,33 & 0,244 & 0,976 \\
+Acredita sem certeza (6.1) & 3,0 & 3,0 & 0,17 & 0,580 & 1,000 \\
+Confia na ferramenta (6.2) & 4,0 & 4,0 & 0,07 & 0,809 & 1,000 \\
+Avaliar o código da IA (6.3) & 3,0 & 5,0 & 0,72 & 0,010 & 0,068 \\
+Mudança da capacidade (5.2) & 2,0 & 2,0 & $-0{,}18$ & 0,521 & 1,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Respostas abertas}
+\label{sec:res-abertas}
+
+\pendente{Seção provisória. Os temas abaixo vêm de uma leitura inicial das 17
+respostas ao item 5.4 e ainda precisam ser confirmados pela codificação em
+\nolinkurl{analise/saida/respostas_abertas_5_4.csv}, seguindo a análise temática
+(Braun e Clarke, 2006, a incluir nas referências). Depois da codificação,
+informar quantas respostas há em cada tema.}
+
+Ao descrever como o jeito de programar mudou desde que começaram a usar IA,
+os participantes trataram principalmente de cinco temas.
+
+\textbf{Velocidade e praticidade.} O ganho mais citado é de tempo, sobretudo
+na busca de informação: ``antes, eu perdia muito tempo travado em um erro
+específico pesquisando em vários fóruns; hoje, consigo entender a causa do
+problema e explorar diferentes abordagens de solução em segundos'' (P15). Um
+participante relatou ter terminado em um dia uma tarefa de mapeamento de
+tabelas em que ``facilmente sozinho eu demoraria semanas'' (P19).
+
+\textbf{Do escrever ao especificar e revisar.} Vários participantes descrevem
+uma mudança no próprio papel: ``hoje eu começo escrevendo uma especificação
+detalhada [\ldots]. A IA gera a primeira versão a partir disso, e meu trabalho
+passa a ser revisar, testar e corrigir'' (P12); ``eu mais reviso o que a IA
+faz do que programo de fato'' (P16); ``hoje em dia é muito mais importante
+você entender de arquitetura do que codar em si'' (P17).
+
+\textbf{Responsabilidade e verificação.} Parte dos que delegam muito afirma
+manter para si o entendimento e a validação: ``a responsabilidade de entender
+e validar o que vai para produção continua sendo minha'' (P12); ``só não abro
+mão de uma regra: não subo código que eu não entenda'' (P21).
+
+\textbf{Dependência.} Outros relatam a mudança como perda: ``criou uma
+dependência'' (P14); ``não programo mais'' (P18).
+
+\textbf{Pressão para usar.} O uso também aparece como imposição do trabalho e
+dos prazos: ``as empresas cada vez mais estão sugerindo o uso de IA em 100\%
+das soluções, ou você se adequa, ou ficará para trás'' (P20); ``é impossível
+não usar diariamente especialmente por conta de prazos e celeridade'' (P23).
+
+Em menor número, há relatos da IA como apoio ao aprendizado: um participante
+diz que, ``ao usar a IA somente como uma ajuda ao invés de um `escoro', estou
+aprendendo mais rápido'' (P11), e outro conta que a IA ``me explicou o porquê
+daquele comportamento, permitindo que eu corrigisse o bug e aprendesse o
+conceito na hora'' (P15).
+
+\subsection{Síntese em relação às expectativas}
+\label{sec:res-sintese}
+
+A Tabela~\ref{tab:res-sintese} retoma as expectativas formuladas na
+metodologia.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Expectativas da metodologia e resultados}
+\label{tab:res-sintese}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Expectativa & Resultado \\
+\midrule
+Maior frequência de uso associada a delegação mais profunda
+\parencite{rahe2025programming} &
+Não avaliável: todos usam IA ao menos diariamente; $\rho = 0{,}18$, não
+significativo \\
+\addlinespace
+Mais delegação em configuração e testes do que em planejamento
+\parencite{watanabe2026use,liu2026hype} &
+Não confirmada: as tarefas diferem pouco ($W = 0{,}14$), e a configuração está
+entre as menos delegadas \\
+\addlinespace
+Mais confiança na ferramenta associada a mais delegação e menos verificação
+\parencite{lee2025impact} &
+Não confirmada: confiança geral alta, mas sem relação com a delegação, e a
+maioria não aceita a saída sem conferir \\
+\addlinespace
+Mais confiança para programar sem IA associada a menos delegação
+\parencite{lee2025impact,tahrisqalli2025eyes} &
+Não confirmada na amostra inteira; dentro de cada nível, a tendência é
+negativa, sem significância \\
+\addlinespace
+Iniciantes verificam menos e confiam mais na ferramenta do que experientes
+\parencite{jeong2026everyday,tahrisqalli2025eyes} &
+Não confirmada: sem diferença na confiança; os mais experientes se sentem
+muito mais capazes de avaliar o código da IA (efeito grande pelos dois
+critérios, significativo só pelo nível autoavaliado) \\
+\addlinespace
+Relação entre delegação e autonomia diferente por nível
+\parencite{prather2024widening} &
+Os avançados delegam mais e se sentem mais autônomos; ver
+Seção~\ref{sec:res-associacoes} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\pendente{A interpretação desses resultados à luz da literatura fica para a
+discussão (ou para a conclusão, conforme a estrutura combinada com o
+orientador).}
