@@ -120,6 +120,23 @@ Os 20 foram divididos em dois níveis de leitura.
    - **#536:** escala de confiança de 6 itens de Amoozadeh et al. (2024), Likert 1–5 (bloco 6); modelo de pergunta sobre mudança percebida.
    - **#466:** fração do código gerado que a pessoa mantém (item 2.3); lista de tipos de tarefa (bloco 3); perguntas abertas sobre como o trabalho mudou e o que aconteceria sem IA (blocos 4 e 5). A revisão de 35 surveys aponta a ausência de estudos sobre fluxos agênticos — argumento para a lacuna.
 
+### Versão atual do questionário (v3, 02/12/2026)
+
+Arquivo: `questionario_v3.md`. **40 perguntas e 48 respostas**, contando o filtro e cada subitem, mais 1 checagem de atenção; 1 pergunta aberta; cerca de 10 minutos.
+
+| Bloco | Itens na v3 |
+|---|---|
+| 0. Elegibilidade | 0.1 TCLE; 0.2 filtro (já usou IA para programar) |
+| 1. Perfil de uso | 1.1 grupo; 1.2 ferramentas; 1.3 ferramenta mais usada; 1.4 frequência de uso |
+| 2. Profundidade da delegação | 2.1 jeito de trabalhar; 2.2 modo de uso (5 níveis, dois de agente); 2.3 pede à IA antes de tentar entender; 2.4 delegação no desconhecido; 2.5 controle do agente (só para quem usa agentes, 4 subitens); 2.6 motivos para não usar (3 subitens); 2.7 pressão para usar |
+| 3. Tipo de tarefa | 3.1–3.10, escala de "não faço" a "a IA faz, eu não reviso" |
+| 4. Autonomia sem IA | 4.1 confiança sem IA; 4.2 conseguiria sem IA (4 etapas); 4.3 frustração se a IA cai; 4.4 explicar o que a IA mudou; 4.5 autoeficácia (múltipla escolha) |
+| 5. Mudança percebida | 5.1 dependência; 5.2 capacidade sem IA; 5.3 aprendizagem com os problemas (5.1–5.3 em ordem aleatória); 5.4 aberta, exemplo concreto |
+| 6. Confiança | 6.1 acredita mesmo sem certeza; 6.A checagem de atenção; 6.2 confiança geral; 6.3 confiança em avaliar o código |
+| 7. Perfil complementar | 7.1 anos programando; 7.2 anos de trabalho; 7.3 nível; 7.4 tempo de uso de IA; 7.5 política da organização; 7.6 anos na graduação (só graduação) |
+
+**Histórico das versões:** v0 (`questionario_v0.md`, arquivo de trabalho com as fontes de cada item); v1 (23/11, primeira versão limpa); v2 (28/11, + item 7.6); v3 (02/12, 12 itens cortados). **Atenção:** as decisões abaixo foram registradas com a numeração da v0. Correspondência v0 → v3: 2.5→2.3, 2.6→2.4, 2.7→2.5, 2.8→2.6, 2.9→2.7; 4.6→4.5; 5.4→5.3, 5.5→5.4; 6.4→6.1, 6.6→6.2, 6.9→6.3. Cortados na v3: 2.3, 2.4, 4.5, 4.x, 5.3, 6.1, 6.2, 6.3, 6.5, 6.7, 6.8 e 6.10 (numeração da v0).
+
 ### Decisões e observações até aqui
 
 - **Níveis de delegação (item 2.2):** os níveis do #492 param em "conversa". Foram acrescentados dois níveis de agente, justificados pelo #118 (definição de agente), pelo #336 (perfil "delegação por continuação") e pelo #448 (entregar ou perder o controle): **agente supervisionado** (eu acompanho e aprovo cada passo) e **agente com autonomia** (passo a tarefa e as restrições e reviso só no fim). Falta citar Parasuraman et al. (2000).
@@ -127,18 +144,19 @@ Os 20 foram divididos em dois níveis de leitura.
 - **Bloco 3:** reduzido de 14 para 10 tarefas pela taxonomia do #336, com a tarefa nova "configurar ambiente e executar comandos". Conferido com o #317: todas as categorias de PRs de agente estão cobertas. A tarefa 3.7 virou "escrever testes e verificar se o código funciona" e a 3.5 passou a incluir estilo e padrões do projeto.
 - **Itens novos:** 2.7 (como a pessoa controla o agente: restrições, arquivos de regras, pedido de plano, "você decide"; #336 e #317); 2.8 (motivos para não delegar: identidade, responsabilização, normas do time; #334); 4.4 (consigo explicar o que a IA mudou; #118); 4.5 (com IA faço o que não faria sozinho; #118).
 - **Ordem dos blocos:** o perfil foi dividido. O bloco 1 ficou só com o necessário para direcionar o questionário (grupo, ferramentas, ferramenta mais usada, frequência) e o restante foi para o bloco 7, no fim, como recomendou o piloto do #334. Os itens foram renumerados (ex.: política da organização é agora o 7.5; o corte de 2 anos é o 7.2).
+- **Item 7.6 (28/11/2026):** anos na graduação, contando o atual (1 a 6+), só para estudantes de graduação. Adaptado do pré-questionário do #492 (Q4, p. 17 do PDF). Serve à análise por nível entre estudantes, junto com o 7.3 (autoavaliação) e o 7.1 (anos programando); apoio do #539, do #158 e de Prather et al. (2024).
 - **Hipótese de moderação (Prather et al., 2024):** a relação entre delegação e autonomia percebida pode depender do nível: delegar acelera quem já domina e mascara as lacunas de quem tem dificuldade ("ilusão de competência"). Analisar também por nível autoavaliado (7.3) e por experiência (7.1–7.2), não só estudantes × profissionais. Prather também reforça a limitação do autorrelato de uso (estudante negou ter usado o Copilot que usou, p. 21 do arXiv).
 - **Ajustes pelos questionários publicados (23/11/2026):** escala de confiança dos itens 4.1, 6.7 e 6.8 (6.9 e 6.10 na v0) com os cinco pontos rotulados (nada / um pouco / moderadamente / muito / extremamente confiante), como em Lee et al. (2025) e no #249; item 7.5 com "Não há política ou é neutra" e "Não sei" (#448); itens fechados do bloco 5 em ordem aleatória (#196). A ferramenta de coleta precisa de ramificação e de ordem aleatória.
-- **Tamanho:** 51 perguntas e 66 respostas, contando o filtro e os 2 itens opcionais (49 e 64 sem eles), mais 1 checagem de atenção. A contagem "51 e 64" usada antes misturava as duas formas; corrigida em 23/11/2026, das quais 2 abertas (cerca de 15 minutos). **Decisão: não cortar itens antes do piloto**; o piloto vai medir o tempo de resposta. O survey do #334 levou 13 minutos em média.
+- **Tamanho:** **40 perguntas e 48 respostas** (v3, 02/12/2026), contando o filtro, mais 1 checagem de atenção; cerca de 10 minutos. **Decisão revista:** a ideia de não cortar antes do piloto foi abandonada, porque questionários longos levam a respostas desatentas. Saíram 12 itens (v2 → v3): 2.3 (código mantido), 2.4 (quem faz cada etapa, repetia o bloco 3), 4.5 (com IA faço o que não faria), 4.7 (aberta sobre parar de usar IA), 5.3 (mudança por habilidade), 6.1, 6.2, 6.3 e 6.5 (escala de confiança reduzida a 2 itens), 6.8 (confiança na IA) e os opcionais 6.9 e 6.10. O 2.6 (delegação no desconhecido) foi mantido por decisão própria. Próximos candidatos, se o piloto pedir: 2.6–2.7 da v3 (motivos e pressão), 3.9–3.10 e 4.3.
 - No #492, a percepção de controle não muda quando a IA escreve todo o código. Relatos de autonomia e controle podem não acompanhar a delegação real; isso entra na discussão das limitações.
 - As traduções dos itens são provisórias e precisam passar pelo piloto.
 
 ### Pendências do questionário
 
-- **Bloco 4 (autonomia sem IA):** já tem um item central do #230 (confiança em programar sem IA, 1–5) e itens por etapa baseados no #249. Falta decidir se entra uma escala validada de autoeficácia em programação.
-- ~~**Item 2.4 (verificação do código gerado):** depende do #448 e do #249.~~ Resolvido com as etapas do #249 (entender, planejar, escrever, depurar, verificar).
-- ~~**Tamanho:** o questionário está crescendo; cortar itens antes do piloto.~~ Decidido não cortar antes do piloto.
-- **Bloco 5 (mudança percebida):** reorganizado no formato do #196 ("diminuiu muito → aumentou muito"), com item de mudança na dependência. Falta conferir o questionário completo do #196 no Zenodo e os itens de Butler et al. (2024).
+- ~~**Bloco 4 (autonomia sem IA):** decidir se entra uma escala validada de autoeficácia em programação.~~ Resolvido: item de múltipla escolha adaptado da versão curta do CPSES (4.5 na v3). Pendente só conferir os itens no original de Ramalingam & Wiedenbeck (1998).
+- ~~**Item 2.4 (verificação do código gerado):** depende do #448 e do #249.~~ Resolvido com as etapas do #249; depois cortado na v3, porque repetia o bloco 3.
+- ~~**Tamanho:** o questionário está crescendo; cortar itens antes do piloto.~~ Primeiro decidido não cortar; revisto em 02/12/2026: cortados 12 itens (v3, 40 perguntas).
+- **Bloco 5 (mudança percebida):** reorganizado no formato do #196 ("diminuiu muito → aumentou muito"), com item de mudança na dependência. Questionário completo do #196 conferido no Zenodo (23/11/2026). Falta conferir os itens de Butler et al. (2024).
 - ~~**Item 2.2 (níveis de delegação):** validar os níveis de agente.~~ Resolvido com a leitura dirigida do #118 e do #336 (ver abaixo).
 
 ### Leitura dirigida dos complementares
@@ -191,7 +209,7 @@ Com os 8 artigos da base extraídos (fichas em `matriz_extracao.md`), a lacuna d
      - **#249** (aireli.hasel.dev, pacote de replicação): perguntas embutidas nos dados exportados. Frequência de uso de IA por finalidade ("to generate new code for you", "to let the AI explain existing code to you", "to fix errors in the code for you"); experiência profissional e fora do trabalho separadas, em anos; depois de cada tarefa, "How confident are you after this task, that you could complete another change in this same code base?", com 5 pontos rotulados: Not at all / Slightly / Moderately / Very / Extremely confident (os mesmos de Lee et al., 2025). Os nomes de personas no site (AI-Steered, Understanding-Gated, Self-Sufficient) são os grupos finais; as características (*Instant AI Developer*, *AI Withdrawal Frustration*) aparecem só como códigos.
      - **#158** (figshare 10.6084/m9.figshare.31937322): **o questionário completo não está no pacote**; há só um gráfico com rótulos curtos de 13 itens Likert (Q33–Q44, ex.: "Understand First", "Spot Wrong AI", "No-AI Transfer", "Reduced Understanding", "Accept When Unsure"). A redação exata dos itens fica limitada ao que o artigo cita (Q35, Q44 etc.).
 3. Leitura dirigida dos complementares. #118, #336, #317, #334, #38, #538, #550, #93, #539, #265, #158 e #192 feitos (todos os 12).
-4. ~~Fechar a versão 1 do questionário~~ (feito: `questionario_v1.md`, com numeração nova: 4.x → 4.7; 6.9 e 6.10 → 6.7 e 6.8; opcionais 6.7 e 6.8 → 6.9 e 6.10). Levar ao orientador.
+4. ~~Fechar a versão limpa do questionário~~ (feito: v1 em 23/11, v2 em 28/11 com o item 7.6, **v3 em 02/12 enxugada para 40 perguntas**). Levar a `questionario_v3.md` ao orientador.
 5. Confirmar com o orientador a necessidade de CEP e o número mínimo de referências.
 6. Piloto com 5 a 10 pessoas (estudantes e profissionais), incluindo revisão das traduções.
 
@@ -201,7 +219,7 @@ Com os 8 artigos da base extraídos (fichas em `matriz_extracao.md`), a lacuna d
 2. Triagem por título e resumo (645 registros). 🔄 Pré-classificação feita; falta revisão do autor.
 3. Segunda filtragem: 20 artigos para leitura (8 base + 12 complementares). ✅
 4. Leitura do texto completo e extração em matriz. 🔄 Base concluída (8 de 8). Complementares: 12 de 12 (#118, #336, #317, #334, #38, #538, #550, #93, #539, #265, #158, #192). ✅
-5. Montagem do questionário a partir da matriz. 🔄 Versão 0 em `questionario_v0.md`, com 8 blocos (0–7), 51 perguntas e 66 respostas (49 e 64 sem os opcionais), mais 1 checagem de atenção. **Versão 1 limpa para o orientador em `questionario_v1.md`** (23/11/2026); sem cortes até o piloto.
+5. Montagem do questionário a partir da matriz. 🔄 Versão 0 em `questionario_v0.md`, com 8 blocos (0–7); **versão atual: `questionario_v3.md` (02/12/2026), 40 perguntas e 48 respostas**, mais 1 checagem de atenção. Versão limpa para o orientador: `questionario_v1.md` (23/11/2026) e **`questionario_v2.md` (28/11/2026), com o item 7.6 (anos na graduação)**; sem cortes até o piloto.
    - Texto do TCC em `latex-template/` atualizado com essas decisões (resumo, referencial, trabalhos relacionados e metodologia).
 6. Aprovação ética (CEP/Plataforma Brasil) ou dispensa — confirmar com orientador.
 7. Teste piloto (5 a 10 pessoas). Medir tempo, clareza e sinais de fadiga: em que bloco as pessoas abandonam e se respondem tudo igual nos últimos blocos (alerta do #158, p. 10).
