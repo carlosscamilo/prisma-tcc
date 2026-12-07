@@ -123,8 +123,12 @@ autor, páginas ou DOI de artigo, que aparecem nos resultados porque o campo
 pelo critério EC1. Os 645 registros restantes passaram pela triagem por título
 e resumo. A Figura~\ref{fig:prisma} resume o processo.
 
-\pendente{Atualizar os números da triagem após a revisão do autor e completar
-com a leitura do texto completo. Os valores abaixo são da pré-classificação.}
+A triagem por título e resumo partiu de uma pré-classificação feita com apoio
+de IA generativa, que aplicou os critérios de inclusão e exclusão ao título, às
+palavras-chave e ao resumo de cada registro e registrou o critério usado em
+cada decisão. Foram aplicadas essa classificação e uma segunda filtragem de
+exclusão; a revisão humana se concentrou apenas nos 20 últimos estudos
+selecionados, conferidos na leitura do texto completo.
 
 \begin{figure}[htbp]
 \centering
@@ -139,12 +143,12 @@ com a leitura do texto completo. Os valores abaixo são da pré-classificação.
 \node[caixa] (id) {Registros identificados na ACM DL\\ (busca 1: 627; busca 2: 319)\\ $n = 946$};
 \node[caixa, below=of id] (uni) {Registros únicos\\ $n = 862$};
 \node[caixa, below=of uni] (tri) {Registros triados por título e resumo\\ $n = 645$};
-\node[caixa, below=of tri] (ful) {Registros incluídos ou duvidosos\\ (60 incluir + 94 talvez)\\ \pendente{$n = 154$, preliminar}};
+\node[caixa, below=of tri] (ful) {Registros incluídos ou duvidosos\\ (60 incluir + 94 talvez)\\ $n = 154$};
 \node[caixa, below=of ful] (inc) {Estudos selecionados para leitura\\ (8 base + 12 complementares)\\ $n = 20$};
 
 \node[lateral, right=0.7cm of uni] (dup) {Duplicatas removidas: 84};
 \node[lateral, right=0.7cm of tri] (vol) {Volumes de anais removidos (EC1): 217};
-\node[lateral, right=0.7cm of ful] (exc) {Excluídos na triagem: \pendente{491}\\
+\node[lateral, right=0.7cm of ful] (exc) {Excluídos na triagem: 491\\
   EC1: 18; EC2: 221; EC3: 54\\ EC4: 61; sem IC: 137};
 \node[lateral, right=0.7cm of inc] (exc2) {Não selecionados na segunda\\ filtragem: 134 (8 como reserva)};
 
@@ -190,10 +194,10 @@ original; níveis e categorias (escalas de delegação, tipologias, tipos de
 tarefa); instrumento (texto dos itens, escala e origem); achados principais;
 uso no trabalho; e referências a seguir. Cada informação registra a página do
 texto de onde foi tirada, para conferência. A matriz fundamenta o referencial
-teórico, os trabalhos relacionados e a construção do questionário. Até o
-momento, os oito estudos da base e os doze complementares foram extraídos;
-os complementares foram lidos de forma dirigida, concentrando-se nas seções
-de método, instrumento e resultados.
+teórico, os trabalhos relacionados e a construção do questionário. Os oito
+estudos da base e os doze complementares foram extraídos; os complementares
+foram lidos de forma dirigida, concentrando-se nas seções de método,
+instrumento e resultados.
 
 %-------------------------------------------------------------
 \subsection{Questionário}
@@ -259,12 +263,17 @@ instrumento tem oito blocos:
   indisponível \parencite{alakmeh2026grasping}; capacidade de explicar o que a
   IA mudou e por quê \parencite{chen2026code}; e quais atividades conseguiria
   fazer sem IA, em múltipla escolha, com itens adaptados da escala de
-  autoeficácia em programação de Ramalingam e Wiedenbeck (1998 \textit{apud}
-  DAO, 2026), na versão curta usada por \textcite{dao2026integrating}
-  \pendente{Conferir os itens no original (Ramalingam e Wiedenbeck, 1998,
-  \textit{Journal of Educational Computing Research} 19(4):367--381, DOI
-  10.2190/C670-Y3C8-LTJ1-CT3P) e, se obtido, trocar o \textit{apud} por
-  citação direta (\texttt{ramalingam1998development}).}.
+  autoeficácia em programação de \textcite{ramalingam1998development}, também
+  usada, em versão curta, por \textcite{dao2026integrating}. A escala original
+  tem 32 itens, todos iniciados por ``eu conseguiria'', respondidos de 1
+  (``nada confiante'') a 7 (``totalmente confiante''). Os itens do
+  questionário correspondem a organizar e projetar o programa de forma
+  modular; concluir um projeto de programação; concluir um projeto tendo só o
+  manual de referência da linguagem como ajuda; e depurar um programa longo e
+  complexo. Na adaptação, a referência à linguagem C++ foi retirada, os itens
+  passaram a ser marcados ou não, sem graduar a confiança, e o item de
+  depuração foi reformulado como usar um depurador para encontrar um erro,
+  tarefa mais concreta e menos exigente do que a original.
   \item \textbf{Mudança percebida:} itens no formato ``desde que começou a usar
   IA, \ldots'', de ``diminuiu muito'' a ``aumentou muito''
   \parencite{sergeyuk2026evolving}, sobre a dependência, a capacidade de
@@ -447,4 +456,7 @@ apenas estudantes, contra 14 que trabalham com software. Por isso, os testes
 estatísticos têm pouco poder para detectar associações fracas ou moderadas, a
 ausência de significância não indica ausência de relação, e a comparação entre
 estudantes e profissionais não sustenta conclusões. A revisão usou uma única base de dados, a ACM
-Digital Library, o que pode deixar de fora estudos publicados em outras bases.
+Digital Library, o que pode deixar de fora estudos publicados em outras bases,
+e a triagem por título e resumo seguiu uma pré-classificação feita com apoio de
+IA, sem revisão humana de cada exclusão, o que pode ter deixado de fora estudos
+relevantes classificados por engano.
