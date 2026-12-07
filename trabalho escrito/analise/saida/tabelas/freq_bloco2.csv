@@ -1,0 +1,6 @@
+﻿item,texto,n,"Trabalho sozinho, sem IA",Começo sozinho e uso IA se travar,Misturo trabalho próprio e IA o tempo todo,Começo pela IA e assumo se precisar,Deixo a IA fazer e só confiro o resultado,mediana,IIQ,Autocompletar,Seleção,Conversa,Agente supervisionado,Agente com autonomia,Nunca,Raramente,Às vezes,Frequentemente,Sempre,Bem menos,Menos,O mesmo,Mais,Bem mais
+2.1,Jeito mais comum de trabalhar,17,0.0,1.0,5.0,9.0,2.0,4.0,1.0,,,,,,,,,,,,,,,
+2.2,Modo de uso mais comum,17,,,,,,4.0,1.0,0.0,1.0,4.0,9.0,3.0,,,,,,,,,,
+2.3,Pede à IA antes de tentar entender,17,,,,,,3.0,1.0,,,,,,0.0,0.0,11.0,4.0,2.0,,,,,
+2.4,Delegação em código ou tecnologia desconhecida,17,,,,,,4.0,1.0,,,,,,,,,,,0.0,0.0,1.0,8.0,8.0
+2.7,Usa porque é esperado,17,,,,,,4.0,1.0,,,,,,1.0,1.0,0.0,7.0,8.0,,,,,

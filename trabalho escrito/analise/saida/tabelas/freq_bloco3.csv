@@ -1,0 +1,11 @@
+﻿item,texto,n,Faço sem IA,"A IA ajuda, eu escrevo",Divido com a IA,"A IA faz, eu reviso","A IA faz, eu não reviso",mediana,IIQ
+3.1,Entender o problema ou requisitos,17,2,1,8,6,0,3.0,1.0
+3.2,Planejar a solução ou arquitetura,17,0,3,9,5,0,3.0,1.0
+3.3,Entender código existente,17,0,1,6,10,0,4.0,1.0
+3.4,Escrever código novo,17,0,1,5,11,0,4.0,1.0
+3.5,Modificar ou refatorar código,17,0,2,4,11,0,4.0,1.0
+3.6,Depurar e corrigir erros,17,0,1,5,11,0,4.0,1.0
+3.7,Escrever testes e verificar,17,0,2,5,10,0,4.0,1.0
+3.8,Configurar ambiente e executar comandos,17,3,2,3,9,0,4.0,2.0
+3.9,Escrever documentação,17,0,2,3,12,0,4.0,1.0
+3.10,Aprender conceito ou tecnologia nova,17,3,3,4,7,0,3.0,2.0

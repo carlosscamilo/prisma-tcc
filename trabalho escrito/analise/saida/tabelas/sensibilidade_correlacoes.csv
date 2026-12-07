@@ -1,0 +1,18 @@
+﻿hipótese,x,y,rho,p_holm,rho_sem,p_holm_sem
+H1,1.4 Frequência de uso,Delegação (bloco 3),0.18388488035198836,1.0,0.10972682663970978,1.0
+H1,7.4 Tempo de uso de IA,Delegação (bloco 3),0.16989508631366265,1.0,0.17756236949795526,1.0
+H3,6.2 Confio na ferramenta,Delegação (bloco 3),0.10490629772497458,1.0,0.1442477292972316,1.0
+H3,6.1 Acredito mesmo sem ter certeza,Delegação (bloco 3),-0.014177800742332889,1.0,0.10441382336072119,1.0
+H3,6.2 Confio na ferramenta,2.1 Jeito mais comum de trabalhar,0.28019122489314774,1.0,0.2919350731866963,1.0
+H4,Autonomia (4.2),Delegação (bloco 3),-0.03824782933024894,1.0,-0.10554471726434483,1.0
+H4,4.1 Confiança para programar sem IA,Delegação (bloco 3),-0.03630892941928594,1.0,-0.18730844687800552,1.0
+H4,Autoeficácia (4.5),Delegação (bloco 3),0.2487559584791134,1.0,0.24458990381134557,1.0
+H4,4.1 Confiança para programar sem IA,2.1 Jeito mais comum de trabalhar,-0.04823787007632909,1.0,-0.11718081448591354,1.0
+H4,2.3 Pede à IA antes de tentar entender,4.1 Confiança para programar sem IA,0.10972754339391826,1.0,0.16688369349235332,1.0
+H5,7.3 Nível autoavaliado,6.1 Acredito mesmo sem ter certeza,0.004166184497288594,1.0,0.10637552331286333,1.0
+H5,7.3 Nível autoavaliado,6.2 Confio na ferramenta,0.2684517472987707,1.0,0.3125769470483819,1.0
+H5,7.1 Anos programando,6.1 Acredito mesmo sem ter certeza,0.29899851224469,1.0,0.33877833219277964,1.0
+H5,7.1 Anos programando,6.2 Confio na ferramenta,0.11361480780320922,1.0,0.11120185995987919,1.0
+Extra,Delegação (bloco 3),5.2 Capacidade de programar sem IA,-0.031495621877012395,1.0,0.027650502066875103,1.0
+Extra,6.3 Confiança para avaliar o código da IA,6.1 Acredito mesmo sem ter certeza,-0.05608236128107625,1.0,0.06562758565924567,1.0
+Extra,4.3 Travado ou frustrado sem a IA,Delegação (bloco 3),-0.0336469302901727,1.0,0.016376789481350584,1.0
