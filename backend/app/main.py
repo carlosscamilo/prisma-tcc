@@ -39,3 +39,9 @@ app.include_router(questionario.router, prefix="/api")
 @app.get("/api/health", tags=["Status"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/api/coleta", tags=["Status"])
+def coleta() -> dict[str, bool]:
+    """Se a coleta acabou (COLETA_ENCERRADA): o site troca o cadastro e o questionário por um aviso."""
+    return {"encerrada": settings.coleta_encerrada}

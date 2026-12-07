@@ -1,5 +1,10 @@
 import { requisicao } from './api.js'
 
+// { encerrada: boolean }: depois do fim da coleta, o site não aceita cadastros nem respostas
+export function obterColeta() {
+  return requisicao('/coleta')
+}
+
 // Estrutura completa: módulos, escalas e perguntas ativas
 export function obterQuestionario() {
   return requisicao('/questionario')

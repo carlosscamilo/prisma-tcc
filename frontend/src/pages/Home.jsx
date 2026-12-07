@@ -7,7 +7,7 @@ import AppHeader from '../components/AppHeader.jsx'
 import Button from '../components/Button.jsx'
 import OverlayCarregando from '../components/OverlayCarregando.jsx'
 import { useAuth } from '../contexts/AuthContext.jsx'
-import { obterParticipacao, obterQuestionario } from '../services/questionario.js'
+import { obterColeta, obterParticipacao, obterQuestionario } from '../services/questionario.js'
 import { limparProgresso, numeroModulo, prepararQuestionario } from '../utils/questionario.js'
 
 const avisos = [
@@ -161,22 +161,40 @@ function PesquisaRespondida({ primeiroNome }) {
   )
 }
 
+// Fim da coleta, para quem não chegou a concluir: mesmo formato da tela de agradecimento
+function ColetaEncerrada({ primeiroNome }) {
+  return (
+    <section className="mx-auto max-w-2xl">
+      <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+        Olá, {primeiroNome}! A coleta foi encerrada.
+      </h1>
+      <p className="mt-3 leading-relaxed text-slate-600">
+        A pesquisa não está mais recebendo respostas. Obrigado pelo interesse em participar!
+      </p>
+      <p className="mt-3 leading-relaxed text-slate-600">
+        Respostas que ficaram pela metade não foram enviadas e não entram na análise.
+      </p>
+    </section>
+  )
+}
+
 function Home() {
   const { usuario } = useAuth()
   const primeiroNome = usuario.nome.trim().split(/\s+/)[0]
   const navigate = useNavigate()
-  // carregando | erro | respondida | pronto
+  // carregando | erro | respondida | coletaEncerrada | pronto
   const [tela, setTela] = useState({ estado: 'carregando' })
 
   const carregar = useCallback(() => {
     let ativo = true
-    Promise.all([obterParticipacao(), obterQuestionario()])
-      .then(([participacao, questionario]) => {
+    Promise.all([obterParticipacao(), obterQuestionario(), obterColeta()])
+      .then(([participacao, questionario, coleta]) => {
         if (!ativo) return
-        if (participacao.status === 'encerrada') {
-          // Já participou: não pode responder de novo; descarta qualquer rascunho que tenha sobrado
+        if (participacao.status === 'encerrada' || coleta.encerrada) {
+          // Já participou (não pode responder de novo) ou a coleta acabou: descarta qualquer
+          // rascunho que tenha sobrado
           limparProgresso(usuario.id)
-          setTela({ estado: 'respondida' })
+          setTela({ estado: participacao.status === 'encerrada' ? 'respondida' : 'coletaEncerrada' })
           return
         }
         setTela({
@@ -220,10 +238,12 @@ function Home() {
           </div>
         )}
 
-        {(tela.estado === 'respondida' || tela.estado === 'pronto') && (
+        {['respondida', 'coletaEncerrada', 'pronto'].includes(tela.estado) && (
           <div className="animate-entrar mx-auto my-auto w-full max-w-page px-4 py-[clamp(1rem,2.5dvh,2.5rem)] sm:px-6 lg:px-10">
             {tela.estado === 'respondida' ? (
               <PesquisaRespondida primeiroNome={primeiroNome} />
+            ) : tela.estado === 'coletaEncerrada' ? (
+              <ColetaEncerrada primeiroNome={primeiroNome} />
             ) : (
               <BoasVindas
                 primeiroNome={primeiroNome}

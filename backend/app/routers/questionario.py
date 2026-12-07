@@ -7,7 +7,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
-from app.deps import DbSession, UsuarioAtual
+from app.deps import DbSession, UsuarioAtual, exigir_coleta_aberta
 from app.models import Escala, Modulo, Participacao, Pergunta, Resposta, Usuario
 from app.respostas import Escolhas, RespostaInvalida, condicao_atendida, montar_linhas
 from app.schemas import EnvioRespostas, ItemMatriz, Questionario, RespostaEnvio, StatusParticipacao
@@ -130,6 +130,7 @@ def status_participacao(db: DbSession, usuario: UsuarioAtual) -> StatusParticipa
 @router.post("/iniciar", response_model=StatusParticipacao)
 def iniciar(db: DbSession, usuario: UsuarioAtual) -> StatusParticipacao:
     """Marca o início e sorteia a ordem dos grupos aleatórios. Chamar de novo não reinicia nada."""
+    exigir_coleta_aberta()
     # Trava a linha do usuário: evita iniciar de novo no mesmo instante em que outra
     # requisição encerra (e desvincula) a participação
     usuario = db.get(Usuario, usuario.id, with_for_update=True, populate_existing=True)
@@ -189,6 +190,7 @@ def salvar_respostas(dados: EnvioRespostas, db: DbSession, usuario: UsuarioAtual
     Se alguma opção escolhida encerra a participação (TCLE recusado, filtro "Não"),
     o status passa a `inelegivel`.
     """
+    exigir_coleta_aberta()
     participacao = _participacao_aberta(db, usuario)
     perguntas = {p.id: p for p in _perguntas_ativas(db)}
 
@@ -232,6 +234,7 @@ def salvar_respostas(dados: EnvioRespostas, db: DbSession, usuario: UsuarioAtual
 @router.post("/concluir", response_model=StatusParticipacao)
 def concluir(db: DbSession, usuario: UsuarioAtual) -> StatusParticipacao:
     """Confere as obrigatórias que se aplicam, registra a checagem de atenção, encerra e desvincula."""
+    exigir_coleta_aberta()
     participacao = _participacao_aberta(db, usuario)
     gravadas = _respostas_gravadas(db, participacao)
     escolhas = _escolhas(gravadas)

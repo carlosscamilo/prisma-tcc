@@ -4,6 +4,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.database import get_db
 from app.models import Usuario
 from app.security import ler_token_acesso, token_anterior_a_troca_de_senha
@@ -37,3 +38,9 @@ def get_usuario_atual(
 
 
 UsuarioAtual = Annotated[Usuario, Depends(get_usuario_atual)]
+
+
+def exigir_coleta_aberta() -> None:
+    """Depois do fim da coleta (COLETA_ENCERRADA=true), nada mais é cadastrado nem respondido."""
+    if settings.coleta_encerrada:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, detail="A coleta de respostas da pesquisa foi encerrada.")

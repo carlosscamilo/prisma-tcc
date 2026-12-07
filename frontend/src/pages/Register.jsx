@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AlertaErro from '../components/AlertaErro.jsx'
 import AuthLayout from '../components/AuthLayout.jsx'
 import Button from '../components/Button.jsx'
 import FormField from '../components/FormField.jsx'
 import { useAuth } from '../contexts/AuthContext.jsx'
+import { obterColeta } from '../services/questionario.js'
 import { cpfValido, formatCpf, onlyDigits } from '../utils/cpf.js'
 
 const initialForm = { nome: '', cpf: '', email: '', senha: '', confirmarSenha: '' }
@@ -20,7 +21,20 @@ function Register() {
   const [errors, setErrors] = useState({})
   const [erroGeral, setErroGeral] = useState('')
   const [enviando, setEnviando] = useState(false)
+  const [coletaEncerrada, setColetaEncerrada] = useState(false)
   const { cadastrar } = useAuth()
+
+  // Depois do fim da coleta, o formulário dá lugar a um aviso. Se a consulta falhar, o
+  // formulário aparece e a própria API recusa o cadastro com a mesma mensagem.
+  useEffect(() => {
+    let ativo = true
+    obterColeta()
+      .then((coleta) => ativo && setColetaEncerrada(coleta.encerrada))
+      .catch(() => {})
+    return () => {
+      ativo = false
+    }
+  }, [])
 
   function update(field) {
     return (e) => setForm({ ...form, [field]: e.target.value })
@@ -65,6 +79,22 @@ function Register() {
       setErrors(errosCampos)
       setEnviando(false)
     }
+  }
+
+  if (coletaEncerrada) {
+    return (
+      <AuthLayout
+        title="Coleta encerrada"
+        subtitle="A pesquisa não está mais recebendo novos cadastros nem respostas. Obrigado pelo interesse!"
+      >
+        <p className="text-center text-sm text-slate-500">
+          Já possui uma conta?{' '}
+          <Link to="/login" className="font-semibold text-primary hover:underline">
+            Faça login
+          </Link>
+        </p>
+      </AuthLayout>
+    )
   }
 
   return (

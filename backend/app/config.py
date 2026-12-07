@@ -28,6 +28,11 @@ class Settings(BaseSettings):
     # carrega a nova. Apague a variável depois: esquecida, não faz nada (a versão já bate).
     recarregar_questionario: str | None = None
 
+    # Fim da coleta: com COLETA_ENCERRADA=true, a API recusa cadastros e qualquer gravação de
+    # respostas (iniciar, salvar, concluir), e o site mostra o aviso de coleta encerrada.
+    # Login, recuperação de senha e leitura continuam funcionando.
+    coleta_encerrada: bool = False
+
     # E-mail. Com BREVO_API_KEY, a API envia pela API HTTP do Brevo (produção). Sem ela, usa
     # SMTP; os padrões apontam para o Mailpit do docker-compose (desenvolvimento): nada sai da
     # máquina e os e-mails aparecem em http://localhost:8025.

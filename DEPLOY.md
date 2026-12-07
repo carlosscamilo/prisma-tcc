@@ -83,6 +83,16 @@ Para trocar de versão **antes de a coleta começar** (a troca apaga todas as pa
 
 Alternativa, com acesso externo ao banco (TCP Proxy do Postgres ligado): na pasta `backend`, com `DATABASE_URL` apontando para a `DATABASE_PUBLIC_URL`, rode `.\.venv\Scripts\python -m app.recarregar_questionario` (simulação) e depois com `--confirmar`.
 
+## Encerrar a coleta
+
+Na API, em *Variables*, crie `COLETA_ENCERRADA` com o valor `true`; o Railway faz o redeploy sozinho. A partir daí:
+
+- a API recusa cadastros e qualquer gravação de respostas (iniciar, salvar e concluir), com o erro 403 "A coleta de respostas da pesquisa foi encerrada.";
+- o site mostra "Coleta encerrada" no lugar do cadastro, e na tela de início de quem ainda não tinha concluído;
+- login, recuperação de senha e a tela de agradecimento de quem já respondeu continuam funcionando.
+
+Para reabrir, apague a variável.
+
 ## Custos e dados
 
 - O Railway não tem plano gratuito permanente: há um crédito de teste, e depois o plano Hobby custa cerca de US$ 5 por mês (confira o preço atual no site).

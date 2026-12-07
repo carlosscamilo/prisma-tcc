@@ -11,6 +11,7 @@ import { useAuth } from '../contexts/AuthContext.jsx'
 import {
   concluirParticipacao,
   iniciarParticipacao,
+  obterColeta,
   obterParticipacao,
   obterQuestionario,
   salvarRespostas,
@@ -296,11 +297,11 @@ function Questionario() {
   const carregar = useCallback(() => {
     let ativo = true
     // Só consulta a situação: o início é marcado ao aceitar o termo (ver aceitarTermo)
-    Promise.all([obterQuestionario(), obterParticipacao()])
-      .then(([questionario, participacao]) => {
+    Promise.all([obterQuestionario(), obterParticipacao(), obterColeta()])
+      .then(([questionario, participacao, coleta]) => {
         if (!ativo) return
-        // Já participou: não pode responder de novo
-        if (participacao.status === 'encerrada') {
+        // Já participou, ou a coleta acabou: a tela de início mostra a situação
+        if (participacao.status === 'encerrada' || coleta.encerrada) {
           limparProgresso(usuario.id)
           navigate('/inicio', { replace: true })
           return
@@ -406,8 +407,8 @@ function Questionario() {
       limparProgresso(usuario.id)
       navigate('/concluido', { replace: true, state: { status: participacao.status } })
     } catch (erro) {
-      if (erro.status === 409) {
-        // Participação já encerrada (ex.: em outra aba): a tela de início mostra a situação
+      if (erro.status === 409 || erro.status === 403) {
+        // Participação já encerrada (ex.: em outra aba) ou coleta encerrada (403): a tela de início mostra a situação
         navigate('/inicio', { replace: true })
         return
       }
@@ -435,8 +436,8 @@ function Questionario() {
       setTermoAceitoAgora(true)
       setProgresso((p) => ({ ...p, respostas: { ...p.respostas, [termo.id]: { opcao_id: opcaoId } } }))
     } catch (erro) {
-      // 409 = já participou (ex.: concluiu em outra aba)
-      if (erro.status === 409) {
+      // 409 = já participou (ex.: concluiu em outra aba); 403 = coleta encerrada
+      if (erro.status === 409 || erro.status === 403) {
         limparProgresso(usuario.id)
         navigate('/inicio', { replace: true })
         return

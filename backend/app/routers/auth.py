@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.config import settings
 from app.cpf import somente_digitos
-from app.deps import DbSession
+from app.deps import DbSession, exigir_coleta_aberta
 from app.envio_email import enviar_link_redefinicao
 from app.limite import Limitador
 from app.models import Usuario
@@ -63,6 +63,7 @@ LINK_INVALIDO = "Este link é inválido, expirou ou já foi usado. Peça um novo
 
 @router.post("/cadastro", response_model=UsuarioPublico, status_code=status.HTTP_201_CREATED)
 def cadastrar(dados: UsuarioCadastro, db: DbSession) -> Usuario:
+    exigir_coleta_aberta()
     if db.scalar(select(Usuario).where(Usuario.cpf == dados.cpf)):
         raise HTTPException(status.HTTP_409_CONFLICT, detail="CPF já cadastrado.")
     if db.scalar(select(Usuario).where(Usuario.email == dados.email)):

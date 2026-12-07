@@ -457,3 +457,32 @@ def test_deploy_troca_versao_com_o_pedido(client, auth, estrutura, db, monkeypat
     preparar_questionario(db)
     assert "nada foi apagado" in capsys.readouterr().out
     assert db.scalar(select(Participacao)) is not None
+
+
+def test_coleta_encerrada_bloqueia_cadastro_e_respostas(client, auth, estrutura, db, monkeypatch):
+    from app.config import settings
+
+    headers = auth()  # conta criada antes do encerramento
+    client.post("/api/questionario/iniciar", headers=headers)
+    assert client.get("/api/coleta").json() == {"encerrada": False}
+
+    monkeypatch.setattr(settings, "coleta_encerrada", True)
+    assert client.get("/api/coleta").json() == {"encerrada": True}
+
+    novo = client.post(
+        "/api/auth/cadastro",
+        json={"nome": "Pedro Souza", "cpf": "111.444.777-35", "email": "pedro@exemplo.com", "senha": "senhaforte123"},
+    )
+    assert novo.status_code == 403
+    assert "encerrada" in novo.json()["detail"]
+    assert db.scalar(select(Usuario).where(Usuario.email == "pedro@exemplo.com")) is None
+
+    envio = responder_tudo(estrutura)
+    assert client.put("/api/questionario/respostas", json=envio, headers=headers).status_code == 403
+    assert client.post("/api/questionario/concluir", headers=headers).status_code == 403
+    assert client.post("/api/questionario/iniciar", headers=headers).status_code == 403
+    assert db.scalars(select(Resposta)).all() == []
+
+    # Login e leitura continuam funcionando
+    assert client.post("/api/auth/login", json={"cpf": "529.982.247-25", "senha": "senhaforte123"}).status_code == 200
+    assert client.get("/api/questionario/participacao", headers=headers).json()["status"] == "em_andamento"
