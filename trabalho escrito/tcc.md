@@ -190,8 +190,8 @@ Pendências marcadas com `\pendente` no texto em `latex-template/`.
 
 | # | Pendência | Onde | Quem faz | Depende de | Status |
 |---|---|---|---|---|---|
-| 1 | Análise temática da 5.4: codificar as respostas, confirmar os temas e contar as respostas por tema | `analise/saida/respostas_abertas_5_4.csv` e `resultados.tex` | Autor | — | Proposta de codificação em `respostas_abertas_5_4_proposta.csv` (07/12/2026); falta o autor revisar |
-| 2 | Descrever a codificação na metodologia e incluir Braun e Clarke (2006) no `.bib` | `metodologia.tex` | Claude | 1 | Aguardando |
+| 1 | Análise temática da 5.4: codificar as respostas, confirmar os temas e contar as respostas por tema | `analise/saida/respostas_abertas_5_4.csv` e `resultados.tex` | Autor | — | ✅ Feito (07/12/2026): decisões em `revisao_codificacao_5_4.md`; 6 temas, P26 não classificada; seção reescrita. Para a discussão (pendência 4): P11 e P17 falam de autonomia *com* IA |
+| 2 | Descrever a codificação na metodologia e incluir Braun e Clarke (2006) no `.bib` | `metodologia.tex` | Claude | 1 | ✅ Feito (07/12/2026): agrupamento por temas com apoio de IA e revisão humana; sem Braun e Clarke, por decisão do autor |
 | 3 | Definir autonomia percebida e autoeficácia, com base nos artigos (Ramalingam e Wiedenbeck, Bandura via eles) | `referencial-teorico.tex` | Claude | — | ✅ Feito (07/12/2026): Bandura via Ramalingam e Wiedenbeck (1998, p. 367–369, 376); autonomia percebida como autoeficácia na condição "sem IA" |
 | 4 | Conclusão com a discussão, respondendo à pergunta de pesquisa; remove também o aviso no fim dos resultados | `conclusao.tex` e `resultados.tex` | Claude (rascunho) e autor (revisão) | 1 | Aguardando |
 | 5 | Resumo em português, com os resultados e a contribuição | `resumo.tex` | Claude (rascunho) e autor (revisão) | 4 | Aguardando |

@@ -397,47 +397,81 @@ Mudança da capacidade (5.2) & 2,0 & 2,0 & $-0{,}18$ & 0,521 & 1,000 \\
 \subsection{Respostas abertas}
 \label{sec:res-abertas}
 
-\pendente{Seção provisória. Os temas abaixo vêm de uma leitura inicial das 17
-respostas ao item 5.4 e ainda precisam ser confirmados pela codificação em
-\nolinkurl{analise/saida/respostas_abertas_5_4.csv}, seguindo a análise temática
-(Braun e Clarke, 2006, a incluir nas referências). Depois da codificação,
-informar quantas respostas há em cada tema.}
+As 17 respostas ao item 5.4, que pedia para descrever como o jeito de
+programar mudou desde o início do uso de IA, foram agrupadas em seis temas
+(Tabela~\ref{tab:res-temas}). Uma resposta pode tratar de mais de um tema; por
+isso, as contagens somam mais de 17. Uma resposta (P26, ``agora não tem mais
+limite'') era curta demais para ser interpretada e não foi classificada. Com
+17 respostas, as contagens indicam o peso relativo de cada tema nesta amostra,
+não a frequência na população.
 
-Ao descrever como o jeito de programar mudou desde que começaram a usar IA,
-os participantes trataram principalmente de cinco temas.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Temas das respostas ao item 5.4}
+\label{tab:res-temas}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xc>{\raggedright\arraybackslash}X}
+\toprule
+Tema & Respostas & Participantes \\
+\midrule
+Mudança no papel e no alcance do uso & 10 & P10, P12, P13, P16, P17, P18, P21, P23, P24, P27 \\
+Velocidade e praticidade & 6 & P12, P15, P17, P19, P21, P22 \\
+Pressão para usar & 3 & P16, P20, P23 \\
+Responsabilidade e verificação & 2 & P12, P21 \\
+Apoio ao aprendizado & 2 & P11, P15 \\
+Dependência & 1 & P14 \\
+\midrule
+Não classificada & 1 & P26 \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\textbf{Velocidade e praticidade.} O ganho mais citado é de tempo, sobretudo
-na busca de informação: ``antes, eu perdia muito tempo travado em um erro
-específico pesquisando em vários fóruns; hoje, consigo entender a causa do
-problema e explorar diferentes abordagens de solução em segundos'' (P15). Um
-participante relatou ter terminado em um dia uma tarefa de mapeamento de
-tabelas em que ``facilmente sozinho eu demoraria semanas'' (P19).
-
-\textbf{Do escrever ao especificar e revisar.} Vários participantes descrevem
-uma mudança no próprio papel: ``hoje eu começo escrevendo uma especificação
+\textbf{Mudança no papel e no alcance do uso.} O tema mais frequente reúne
+duas mudanças ligadas. A primeira é no papel da pessoa, que passa de escrever
+o código a especificar e revisar: ``hoje eu começo escrevendo uma especificação
 detalhada [\ldots]. A IA gera a primeira versão a partir disso, e meu trabalho
 passa a ser revisar, testar e corrigir'' (P12); ``eu mais reviso o que a IA
 faz do que programo de fato'' (P16); ``hoje em dia é muito mais importante
-você entender de arquitetura do que codar em si'' (P17).
+você entender de arquitetura do que codar em si'' (P17). No extremo, um
+participante resume: ``não programo mais'' (P18). A segunda é no alcance do
+uso, que se estende a mais etapas e tarefas: de tirar dúvidas a usar a IA
+``quase como um \textit{pair programming}'' (P10), ``desde o começo até o
+final de um projeto'' (P13), ``desde o planejamento até mesmo testes'' (P23) e
+para refatorar, melhorar o desempenho e gerar testes (P27).
 
-\textbf{Responsabilidade e verificação.} Parte dos que delegam muito afirma
-manter para si o entendimento e a validação: ``a responsabilidade de entender
-e validar o que vai para produção continua sendo minha'' (P12); ``só não abro
-mão de uma regra: não subo código que eu não entenda'' (P21).
-
-\textbf{Dependência.} Outros relatam a mudança como perda: ``criou uma
-dependência'' (P14); ``não programo mais'' (P18).
+\textbf{Velocidade e praticidade.} O ganho de tempo aparece sobretudo na busca
+de informação: ``antes, eu perdia muito tempo travado em um erro específico
+pesquisando em vários fóruns; hoje, consigo entender a causa do problema e
+explorar diferentes abordagens de solução em segundos'' (P15). Um participante
+relatou ter terminado em um dia uma tarefa de mapeamento de tabelas em que
+``facilmente sozinho eu demoraria semanas'' (P19), e outro, em poucas horas, o
+que ``levaria dias'' (P21).
 
 \textbf{Pressão para usar.} O uso também aparece como imposição do trabalho e
 dos prazos: ``as empresas cada vez mais estão sugerindo o uso de IA em 100\%
 das soluções, ou você se adequa, ou ficará para trás'' (P20); ``é impossível
-não usar diariamente especialmente por conta de prazos e celeridade'' (P23).
+não usar diariamente especialmente por conta de prazos e celeridade'' (P23);
+``hoje eu preciso usar a IA para tudo no trabalho'' (P16). P16 e P20
+responderam ``Sempre'' ao item 2.7 (usar IA porque é esperado), e P16 disse
+que a empresa exige o uso (item 7.5). P23, ao contrário, respondeu ``Nunca''
+ao 2.7: a pressão que ele descreve vem dos prazos, não de uma expectativa
+da empresa ou do time.
 
-Em menor número, há relatos da IA como apoio ao aprendizado: um participante
-diz que, ``ao usar a IA somente como uma ajuda ao invés de um `escoro', estou
-aprendendo mais rápido'' (P11), e outro conta que a IA ``me explicou o porquê
-daquele comportamento, permitindo que eu corrigisse o bug e aprendesse o
-conceito na hora'' (P15).
+\textbf{Responsabilidade e verificação.} Dois dos que delegam muito afirmam
+manter para si o entendimento e a validação: ``a responsabilidade de entender
+e validar o que vai para produção continua sendo minha'' (P12); ``só não abro
+mão de uma regra: não subo código que eu não entenda'' (P21). Outro
+participante revisa muito, mas abre mão do entendimento detalhado: diz que
+parou de se importar com os detalhes do código e prefere ``entender somente a
+lógica por trás da resposta'', revisando várias vezes o código da IA até que
+esteja ``beirando a perfeição'' (P24).
+
+\textbf{Aprendizado e dependência.} Em menor número, os relatos sobre a
+própria capacidade vão em direções opostas. De um lado, a IA aparece como apoio
+ao aprendizado: ``ao usar a IA somente como uma ajuda ao invés de um `escoro',
+estou aprendendo mais rápido'' (P11); a IA ``me explicou o porquê daquele
+comportamento, permitindo que eu corrigisse o bug e aprendesse o conceito na
+hora'' (P15). De outro, como perda: ``criou uma dependência'' (P14).
 
 \subsection{Síntese em relação às expectativas}
 \label{sec:res-sintese}
