@@ -1,7 +1,234 @@
 %========================== CONCLUSÃO ==========================
-% TCC II. Ativar em main.tex quando houver resultados.
+% Rascunho escrito a partir de resultados.tex. Se os números mudarem, conferir
+% aqui também. A discussão está dentro da conclusão; se o orientador preferir
+% uma seção própria, as subseções "Discussão" podem ser movidas sem ajuste.
 \section{Conclusão}
 \label{sec:conclusao}
 
-\pendente{Retomar a pergunta de pesquisa e respondê-la com base nos resultados,
-separando fatos, interpretação e hipóteses; limitações; trabalhos futuros.}
+Neste trabalho, investigou-se como o tipo e a profundidade da delegação a
+agentes, em diferentes tarefas de programação, se relacionam com a autonomia
+percebida para programar sem IA, e como estudantes e profissionais percebem
+mudanças nessa autonomia. Esta seção responde à pergunta com base nos
+resultados, discute-os à luz da literatura e aponta as limitações e
+trabalhos futuros. Como o estudo é exploratório, com 17 participantes e dados
+de autorrelato coletados uma única vez, as afirmações a seguir distinguem o
+que foi observado na amostra, o que é interpretação e o que fica como
+hipótese.
+
+%-------------------------------------------------------------
+\subsection{Resposta à pergunta de pesquisa}
+
+\textbf{A delegação relatada é profunda, mas controlada.} Os participantes
+costumam começar pela IA (11 de 17 começam por ela ou deixam que ela faça e só
+conferem), e o modo de uso mais comum é o agente supervisionado (9 de 17).
+Ninguém disse trabalhar sem IA, e ninguém marcou, em nenhuma tarefa, que deixa
+a IA fazer sem revisar. Entre os que usam agentes, o controle é alto: todos
+definem restrições com frequência ou sempre, e quase nenhum deixa o agente
+decidir sozinho.
+
+\textbf{A delegação varia pouco entre as tarefas.} Em oito das dez tarefas, a
+resposta mais comum foi ``a IA faz, eu reviso''. As diferenças existem, mas
+são pequenas ($W = 0{,}14$): entender o problema e planejar a solução tendem a
+ser divididos com a IA, enquanto escrever código, modificá-lo, depurar e
+documentar são mais entregues a ela. A expectativa de mais delegação em
+configuração e testes do que em planejamento não se confirmou.
+
+\textbf{A autonomia percebida sem IA é baixa a moderada e desigual entre
+etapas.} Quase metade (8 de 17) se diz nada ou pouco confiante para programar
+sem IA. Entender código e planejar a solução sem IA parecem possíveis para a
+maioria, mas escrever o código e depurar, as etapas mais delegadas, só para
+cerca de metade. Desenvolver um projeto completo sem IA foi marcado por apenas
+5 participantes.
+
+\textbf{Na amostra inteira, não houve relação entre delegação e autonomia
+percebida} ($\rho = -0{,}04$). Separando por nível autoavaliado, porém,
+apareceu um padrão: os avançados delegam mais \emph{e} se sentem mais
+autônomos do que os iniciantes e intermediários, mas, dentro de cada grupo,
+quem delega mais tende a se sentir menos autônomo ($\rho = -0{,}81$ entre os
+avançados e $-0{,}50$ entre os demais, sem significância). O resultado mais
+consistente da comparação entre níveis é a confiança para avaliar o código da
+IA, muito maior entre os avançados.
+
+\textbf{A mudança percebida é de mais dependência e menos capacidade sem IA.}
+Quinze dos 17 sentem que a dependência aumentou, 11 que a capacidade de
+programar sem IA diminuiu e nenhum que ela aumentou. Ao mesmo tempo, 11 dizem
+aprender mais com os problemas do dia a dia. Nas respostas abertas, a mudança
+mais descrita foi no papel da pessoa, que passa de escrever o código a
+especificar e revisar, e no alcance do uso, que se estende a mais etapas.
+
+\textbf{Sobre estudantes e profissionais,} a amostra não permite uma
+comparação conclusiva: só três participantes são apenas estudantes. Esses três
+relataram menos delegação, menos autonomia e menos confiança para avaliar o
+código da IA do que os que trabalham, e foram os únicos cuja mediana não
+indica perda de capacidade sem IA. Como todos eles estão no grupo iniciante ou
+intermediário, essa diferença não pode ser separada da diferença de nível.
+
+%-------------------------------------------------------------
+\subsection{Discussão}
+
+\subsubsection{Delegar muito não significou abrir mão do controle}
+
+A profundidade da delegação observada é alta, mas fica longe do extremo do
+\textit{vibe coding}, em que a pessoa aceita o código sem ler as alterações
+\parencite{tang2026programming}. O perfil dominante é o que
+\textcite{ferino2026appropriate} chamam de controle equilibrado: o agente
+executa, mas a pessoa define restrições, pede um plano e revisa. As formas de
+controle relatadas são as mesmas observadas em sessões reais de uso, como
+restrições explícitas e arquivos de regras e de contexto
+\parencite{tang2026programming,watanabe2026use}.
+
+O motivo mais citado para não delegar uma tarefa foi não ter como verificar o
+resultado sendo responsável por ele. Isso é coerente com a
+\emph{responsabilização} do modelo de delegação seletiva de
+\textcite{ulloa2026product} e com a definição de delegação como transferência
+de responsabilidade \parencite{strunk2024delegate}: os participantes entregam
+a execução, mas a responsabilidade continua sendo deles, como dizem P12 e
+P21 nas respostas abertas. A confiança alta na ferramenta (16 de 17) também
+não se converteu em aceitar a saída sem conferir, o que ajuda a explicar por
+que confiar mais não se associou a delegar mais, ao contrário do esperado a
+partir de \textcite{lee2025impact}.
+
+Ao mesmo tempo, pedir à IA antes de tentar entender o problema é comum: todos
+fazem isso ao menos às vezes. Para \textcite{alakmeh2026grasping}, esse é o
+sinal mais forte de dependência excessiva. Ou seja, o controle relatado está
+concentrado na saída (revisar, restringir, aprovar), e não necessariamente na
+compreensão que vem antes dela.
+
+\subsubsection{A delegação parece seguir a etapa, mais do que o tipo de tarefa}
+
+A expectativa, baseada em estudos com \textit{pull requests} de agentes e com
+o Copilot, era de mais delegação em tarefas repetitivas, como testes e
+configuração, do que em lógica e planejamento
+\parencite{watanabe2026use,liu2026hype}. Na amostra, tarefas de lógica, como
+escrever código novo e depurar, estiveram entre as mais delegadas, e a
+configuração, entre as menos. A diferença que apareceu foi outra: entender e
+planejar ficam mais com a pessoa, e executar fica mais com a IA. Isso
+corresponde às etapas de \textcite{alakmeh2026grasping} e à mudança de papel
+descrita nas respostas abertas: ``hoje eu começo escrevendo uma especificação
+detalhada [\ldots] e meu trabalho passa a ser revisar, testar e corrigir''
+(P12). Uma interpretação possível é que, com agentes, a fronteira da delegação
+deixou de passar pelo tipo de tarefa (repetitiva ou complexa) e passou a
+separar pensar e executar. Como as diferenças entre tarefas foram pequenas,
+essa interpretação é uma hipótese.
+
+\subsubsection{A autonomia é mais baixa justamente nas etapas mais delegadas}
+
+As etapas em que menos participantes se dizem capazes sem IA, escrever código
+e depurar, são as mais entregues à IA. Esse paralelo é compatível com a teoria
+da autoeficácia: se as experiências de domínio são a fonte mais forte de
+autoeficácia \parencite[p.~376]{ramalingam1998development}, deixar de praticar
+uma etapa tende a enfraquecer o julgamento sobre a própria capacidade nela. O
+dado é transversal, porém, e a direção pode ser a inversa: quem já se sente
+menos capaz de escrever ou depurar pode delegar mais essas etapas.
+
+A mudança percebida aponta na mesma direção. A proporção dos que sentem a
+dependência aumentar (15 de 17) é maior do que a observada entre profissionais
+por \textcite{sergeyuk2026evolving} (61,3\%), e o fato de ninguém sentir a
+capacidade sem IA aumentar converge com a queda da confiança dos juniores em
+programar sem IA depois de uma tarefa com agente \parencite{feng2026junior}.
+Que a maioria diga aprender mais com os problemas do dia a dia não contradiz
+necessariamente esse quadro: a aprendizagem relatada pode ser sobre o domínio
+e o sistema, e não sobre a habilidade de programar sem ajuda. Também pode ser
+uma percepção que não acompanha o desempenho, como a habilidade percebida que
+aumentou sem mudança na produção em \textcite{liu2026hype} e a ``ilusão de
+competência'' observada por \textcite{prather2024widening}.
+
+\subsubsection{O nível muda a relação entre delegar e se sentir autônomo}
+
+O padrão por nível é o achado mais interessante e o mais frágil. Ele é
+coerente com a hipótese de \textcite{prather2024widening}: quem já domina usa a
+IA para acelerar, e quem tem dificuldade corre o risco de mascarar as próprias
+lacunas. Os avançados delegam mais, se sentem mais autônomos e, sobretudo,
+mais capazes de avaliar o código da IA, como os estudantes experientes que
+perceberam os erros da IA em \textcite{tahrisqalli2025eyes} e os seniores que
+concentravam a validação em \textcite{jeong2026everyday}. A capacidade de
+avaliar pode ser o que torna a delegação profunda sustentável para eles.
+
+A tendência negativa dentro de cada grupo sugere, porém, que nem para os
+avançados a delegação é neutra: entre pessoas de mesmo nível, quem delega mais
+tende a se sentir menos autônomo. Juntar os grupos anula essa tendência, o que
+mostra por que analisar só a amostra inteira, ou só estudantes contra
+profissionais, pode esconder a relação. Com grupos de 7 e 10 pessoas e
+correlações não significativas, esse padrão é uma hipótese a ser testada, não
+um resultado.
+
+\subsubsection{A delegação não é só uma escolha individual}
+
+Quinze dos 17 participantes usam IA frequentemente ou sempre porque é
+esperado que usem, e 9 relatam que a empresa ou instituição exige o uso. A
+pressão normativa encontrada por \textcite{jeong2026everyday} aparece aqui de
+forma ainda mais forte, e as respostas abertas a confirmam: ``ou você se
+adequa, ou ficará para trás'' (P20). Isso muda o sentido prático da pergunta
+de pesquisa. Se a profundidade da delegação é, em parte, definida pela
+organização, a autonomia sem IA deixa de ser só uma questão de escolha
+individual e passa a depender também do que as equipes e os cursos decidem
+preservar.
+
+Por fim, dois participantes usaram a palavra ``autonomia'' para falar do que
+conseguem fazer \emph{com} a IA: ``a autonomia que a IA me traz para resolver
+os problemas do dia a dia'' (P17); ``consigo ter mais confiança em minhas
+decisões'' (P11). Para parte dos participantes, portanto, a referência de
+autonomia pode já ser o trabalho com IA, e não sem ela. Isso não invalida o
+bloco 4, que pergunta explicitamente ``sem IA'', mas indica que esse construto
+precisa ser delimitado com cuidado nas perguntas.
+
+%-------------------------------------------------------------
+\subsection{Objetivos}
+
+Os objetivos específicos foram cumpridos, com uma exceção. A revisão da
+literatura fundamentou os conceitos e forneceu os itens adaptados no
+questionário; o questionário foi elaborado e aplicado; e as associações e
+comparações foram analisadas. O teste piloto previsto não foi realizado, e o
+questionário foi aplicado diretamente à amostra final. A comparação entre
+estudantes e profissionais foi feita, mas só de forma descritiva, porque a
+amostra teve apenas três participantes exclusivamente estudantes.
+
+%-------------------------------------------------------------
+\subsection{Limitações}
+
+As limitações do método estão detalhadas na Seção~\ref{sec:metodologia}. As
+mais importantes para ler as conclusões são três. Primeiro, o estudo mede
+percepções: a literatura mostra que o autorrelato sobre o uso de IA e sobre a
+própria capacidade pode se afastar do comportamento real
+\parencite{sergeyuk2026evolving,kazemitabaar2025exploring}, de modo que os
+resultados não indicam perda de habilidade. Segundo, a amostra é pequena,
+de conveniência e formada sobretudo por quem trabalha com software, o que
+limita o poder dos testes e impede comparar estudantes e profissionais.
+Terceiro, o questionário não passou por piloto, e as traduções não foram
+validadas.
+
+A execução acrescentou duas limitações. Todos os participantes usam IA ao
+menos diariamente, o que impediu avaliar a relação entre frequência de uso e
+delegação. E o nível autoavaliado e o vínculo se sobrepõem quase totalmente
+na amostra, o que impede separar o efeito da experiência do efeito de estudar
+ou trabalhar.
+
+%-------------------------------------------------------------
+\subsection{Trabalhos futuros}
+
+Os resultados sugerem quatro caminhos para estudos futuros. O primeiro é
+replicar o questionário com uma amostra maior e mais equilibrada, com mais
+estudantes e mais pessoas em cada nível, para testar se a relação negativa
+entre delegação e autonomia dentro de cada nível se confirma. O segundo é
+combinar o questionário com uma tarefa prática sem IA, para comparar a
+autonomia percebida com o desempenho real, como fizeram
+\textcite{kazemitabaar2025exploring}. O terceiro é acompanhar as mesmas
+pessoas ao longo do tempo, para verificar se a delegação de uma etapa antecede
+a queda da autonomia percebida nessa etapa ou se a relação é a inversa. Por
+fim, como a pressão para usar IA foi quase geral na amostra, vale investigar
+o papel das políticas das empresas e dos cursos na profundidade da delegação.
+
+%-------------------------------------------------------------
+\subsection{Considerações finais}
+
+Na amostra estudada, os agentes de programação já fazem parte do trabalho do
+dia a dia, e delegar a eles a escrita do código passou a ser regra, não a
+exceção. Os participantes relataram manter o controle sobre o que o agente
+faz, mas também relataram depender mais da IA e se sentir menos capazes de
+programar sem ela, sobretudo nas etapas que mais delegam. Além disso, a
+diferença entre os níveis sugere que o que sustenta uma delegação profunda é a
+capacidade de avaliar o que a IA produz, e essa capacidade se forma praticando
+e exercitando aquilo que se faria sem a IA. Para cursos e equipes, a questão
+deixa de ser se as pessoas vão delegar e passa a ser quais etapas convém
+continuar praticando sem IA, para que essa capacidade de avaliar continue
+existindo.

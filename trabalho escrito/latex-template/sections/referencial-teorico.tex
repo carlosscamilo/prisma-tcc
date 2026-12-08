@@ -39,12 +39,25 @@ Neste trabalho, \emph{agente de programação} designa a ferramenta que edita
 arquivos, executa comandos ou conduz várias etapas de uma tarefa a partir de
 uma instrução, como Claude Code, Codex, Cursor e o modo agente do GitHub
 Copilot. \emph{Assistente} é o termo geral para as ferramentas de IA para
-programação, incluindo autocompletar e conversa. O \textit{vibe coding} é
-tratado como uma forma extrema de uso, em que a pessoa aceita o código sem ler
-as alterações e repassa os erros à IA sem diagnosticá-los
-\parencite{tang2026programming}.
-\pendente{Conferir a definição de \textit{vibe coding} nas fontes primárias
-(\#103, \#474).}
+programação, incluindo autocompletar e conversa.
+
+O termo \textit{vibe coding}, cunhado por Andrej Karpathy em 2025, descreve um
+estilo de desenvolvimento conduzido por instruções em linguagem natural, em
+que ler e editar o código passa a ser opcional \parencite{chou2026building}.
+\textcite{fawzy2026vibe} o definem como a prática de produzir software
+sobretudo descrevendo objetivos em linguagem natural e pedindo ajustes
+sucessivos, com revisão mínima do código gerado, e observam que ele prioriza a
+velocidade em relação ao entendimento. O termo, porém, virou um guarda-chuva:
+há quem o trate como sinônimo de programação totalmente agêntica e quem inclua
+nele a inspeção e a edição manual do código. Em vídeos de sessões reais,
+\textcite{chou2026building} encontraram um espectro de práticas, de pessoas
+que dependiam quase só da IA, sem inspecionar o código, a pessoas que
+examinavam e adaptavam o que ela gerava. Neste trabalho, \textit{vibe coding}
+é usado no sentido estrito, como uma forma extrema de uso em que a pessoa
+aceita o código sem ler as alterações e repassa os erros à IA sem
+diagnosticá-los \parencite{chou2026building,tang2026programming}. Nesse
+sentido, o agente com autonomia, descrito adiante, não equivale a
+\textit{vibe coding}: a pessoa define restrições e revisa o resultado no fim.
 
 %-------------------------------------------------------------
 \subsection{Delegação: tipos e profundidade}
@@ -130,7 +143,27 @@ corresponde ao perfil de delegação por continuação de
 \textcite{ferino2026appropriate}. O \emph{tipo} é a etapa delegada, seguindo
 \textcite{alakmeh2026grasping}: entender o código ou o problema, planejar a
 solução, escrever o código, depurar e verificar o resultado.
-\pendente{Validar os dois níveis de agente com o orientador.}
+
+Os cinco níveis são cumulativos: cada um transfere à IA uma parte a mais do
+trabalho. Nos três primeiros, cresce a parcela do código que a IA escreve; na
+conversa, ela já gera a solução inteira, mas é a pessoa quem a aplica ao
+projeto e a executa. No agente supervisionado, a execução também passa à IA,
+que edita os arquivos e roda os comandos depois da aprovação de cada passo; no
+agente com autonomia, a pessoa deixa de aprovar passo a passo e só revisa o
+resultado no fim. Esse critério segue a escala clássica de níveis de automação
+de \textcite{parasuraman2000model}, em que níveis mais altos representam mais
+autonomia do sistema em relação ao humano. Nela, a conversa corresponde ao
+nível em que o sistema sugere uma alternativa e o humano decide se a executa
+(nível 4); o agente supervisionado, ao nível em que o sistema executa a
+sugestão se o humano aprovar (nível 5); e o agente com autonomia, ao nível em
+que o sistema executa automaticamente e depois necessariamente informa o
+humano (nível 7) \parencite[p.~287]{parasuraman2000model}. Os autores também
+tratam a execução da ação como uma função à parte, que pode ser automatizada
+em graus diferentes \parencite[p.~289]{parasuraman2000model}, o que corresponde
+à passagem da conversa para o agente. O nível mais alto deste trabalho fica,
+portanto, abaixo do topo da escala, em que o sistema decide tudo e age sem
+considerar o humano; esse extremo se aproxima do \textit{vibe coding} no
+sentido estrito.
 
 %-------------------------------------------------------------
 \subsection{Autonomia, autoeficácia e dependência}
